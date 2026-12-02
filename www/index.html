@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말씨앗 토론 연습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정하고 놀이 같은, 아이가 직접 눌러도 되는 연습 앱
+   IDEA: 화분에 심은 씨앗 – 말할수록 싹이 자라고 승급하면 꽃이 핀다
+   PICTURE: 아이별 화분, 큰 원형 타이머
+   COLOUR and TYPE: 잎 초록, 햇살 노랑, 흙 갈색 / Jua + Noto Sans KR
+   LAYOUT: 한 열, 폰 우선, 큰 버튼 */
+:root{color-scheme:light dark;--bg:light-dark(#f3f7ea,#121c0f);--ink:light-dark(#1c2a16,#ecf3e3);--mut:light-dark(#55654f,#a9b8a0);--card:light-dark(#ffffff,#1b2a16);--line:light-dark(#d6e2c8,#2f4428);--leaf:light-dark(#357f2f,#79c56c);--leaf2:light-dark(#2c6b28,#8fd283);--on:light-dark(#ffffff,#0f1a0c);--sun:#ffc928;--soil:light-dark(#9a6240,#b8794f);--soil2:light-dark(#7b4a2e,#8f5a39);--hero:light-dark(#2f7a2a,#22401d);--star:light-dark(#8f5b00,#ffc928)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+#app{max-width:760px;margin:0 auto}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
+h1,h2,.nm,.topic,.stars,#num,.btn,.dr b,.hint,.chip{font-family:Jua,'Noto Sans KR',sans-serif;font-weight:400}
+h1{font-size:clamp(34px,7vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:8px 0 6px;text-wrap:balance}
+p{margin:6px 0}
+.hero{background:var(--hero);color:#fff;border-radius:0 0 28px 28px}
+.lead{font-size:18px;opacity:.92}
+.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pl,.dr,.chk,.opt{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:22px;cursor:pointer;text-align:left}
+.pl{display:flex;flex-direction:column;align-items:center;padding:12px 10px 16px;gap:2px}
+.pl svg{width:100%;max-width:170px;height:auto}
+.nm{font-size:26px}.lv{color:var(--mut);font-size:14px}
+.sun{fill:var(--sun)}.stem{stroke:var(--leaf2);stroke-width:6;stroke-linecap:round;fill:none}.leaf{fill:var(--leaf)}.bud{fill:var(--leaf2)}.fl ellipse{fill:#ff8fa3}.fc{fill:var(--sun)}.pot{fill:var(--soil)}.rim{fill:var(--soil2)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--leaf2);color:var(--on);font-size:20px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--sun)}
+[tabindex="-1"]:focus{outline:none}
+.back{background:none;border:0;color:var(--mut);font:inherit;padding:8px 0;min-height:44px;cursor:pointer}
+.me{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;align-items:center}
+.me svg{width:100%;height:auto}
+.meter{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.drills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.dr{padding:16px;min-height:100px;display:flex;flex-direction:column;gap:4px}
+.dr b{font-size:23px}.dr span{color:var(--mut);font-size:14px}.dr.lock{opacity:.55}
+.how{color:var(--mut)}
+.topic{font-size:clamp(24px,5vw,30px);line-height:1.3;background:var(--card);border:3px dashed var(--line);border-radius:22px;padding:22px;text-align:center;margin-top:14px;text-wrap:balance}
+.topic.small{font-size:20px;padding:12px;border-width:2px}
+.quote{font-family:'Noto Sans KR',sans-serif;font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 16px;font-size:22px}
+.ring{position:relative;width:min(250px,68vw);aspect-ratio:1;margin:12px auto}
+.ring svg{width:100%;height:100%}
+.trk{stroke:var(--line);stroke-width:14;fill:none}.arc{stroke:var(--sun);stroke-width:14;fill:none;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+#num{position:absolute;inset:0;display:grid;place-items:center;font-size:70px}
+.hint{font-size:30px;color:var(--leaf2);text-align:center;min-height:46px;margin:4px 0}
+.checks,.opts{display:grid;gap:10px;margin-top:14px}
+.chk,.opt{padding:14px 18px;min-height:58px;font-size:18px}
+.chk[aria-pressed=true],.opt.good{background:var(--leaf);color:var(--on);border-color:var(--leaf)}
+.opt.bad{background:#c0392b;color:#fff;border-color:#c0392b}
+.fb{background:var(--card);border-radius:22px;padding:18px;margin-top:14px;border:2px solid var(--line)}
+.fb span{display:block;font-weight:700;margin:6px 0}
+.stars{font-size:56px;color:var(--star);letter-spacing:6px;text-align:center;line-height:1}
+.mid{width:180px;margin:6px auto}.mid svg{width:100%;height:auto}
+.center{text-align:center}.center .row{justify-content:center}
+.guide{margin-top:24px;background:var(--card);border-radius:18px;padding:14px 18px;border:2px solid var(--line)}
+.guide summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.guide li{margin:6px 0}
+.recard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+.recard input{font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:10em;margin-left:6px}
+.log{list-style:none;padding:0;margin:10px 0 0}.log li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.log li span{color:var(--mut);white-space:nowrap;width:3.5em}.log li b{margin-left:auto;color:var(--star);white-space:nowrap}
+.note{color:var(--mut);font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.show{opacity:1}
+.opt.cg{border-left:12px solid var(--leaf)}.opt.co{border-left:12px solid var(--sun)}.opt.cr{border-left:12px solid #d9574a}
+.vrow{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;align-items:center;margin-top:12px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tri button,.tl button,.cue{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;cursor:pointer}
+.tri button{min-height:52px;font-size:16px}
+.stat{grid-column:1/-1;color:var(--mut);font-size:14px;margin-top:-4px}
+.rv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.why{font-family:Jua,sans-serif;font-size:64px;text-align:center;color:var(--leaf2);margin:6px 0;line-height:1.1}
+.cues{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cue{padding:8px 14px;font-size:15px;min-height:44px;border-radius:999px;text-align:left}
+.tl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.tl b{width:4.2em;font-weight:700}.tl button{min-height:44px;padding:0 10px;font-size:16px}
+.sec{font-family:Jua,sans-serif;font-size:20px;margin:20px 0 4px}
+.ex{display:block;color:var(--leaf2);font-size:13px;line-height:1.35;margin-top:4px}
+.tree{display:grid;gap:8px;margin-top:14px}.tree>div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}.tree small{display:block;color:var(--mut);font-size:12px}.tree .l1{margin-left:16px}.tree .l2{margin-left:32px}.tree .l3{margin-left:48px;border-color:var(--leaf)}
+.scene{width:min(240px,70%);display:block;margin:12px auto;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px}
+.tri button[aria-pressed=true]{background:var(--leaf);color:var(--on);border-color:var(--leaf)}
+.poster{background:var(--card);border:4px solid var(--leaf);border-radius:24px;padding:20px 22px;margin-top:14px}.poster ol{padding-left:1.3em;margin:6px 0}.poster li{margin:10px 0;font-size:19px}.poster li.own{color:var(--soil2);font-weight:700}
+.recard label{display:block;margin-top:8px}
+@media(max-width:600px){.me{grid-template-columns:110px minmax(0,1fr)}.drills{grid-template-columns:minmax(0,1fr)}.dr{min-height:0}}
+@media(prefers-reduced-motion:reduce){.arc,#toast{transition:none}}
+/* ===== 디자인 고도화 v2: 경로형 메뉴 · 큰 아이콘 · 눌리는 버튼 · 하단 탭 · 마스코트 ===== */
+:root{--leaf3:light-dark(#1f4d1b,#4a8a40);--seedc:light-dark(#ecd09a,#caa86c);--ch:light-dark(#e6f1d6,#233a1d)}
+.btn{box-shadow:0 5px 0 var(--leaf3);transition:transform .08s,box-shadow .08s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--leaf3)}
+.btn.ghost{box-shadow:0 4px 0 var(--line)}.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.row{padding-bottom:6px}
+.chk,.opt,.dr,.pl{box-shadow:0 4px 0 var(--line)}.chk:active,.opt:active,.dr:active,.pl:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.dr{flex-direction:row;align-items:flex-start;gap:14px;min-height:0}
+.dr .ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--ch);display:grid;place-items:center;font-size:26px;line-height:1}
+.dr .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dr.lock{opacity:.6;box-shadow:none}
+.drills.one{grid-template-columns:minmax(0,1fr)}
+.sh{font-family:Jua,'Noto Sans KR',sans-serif;font-size:21px;margin:26px 0 0}
+.next{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:#fff;background:var(--hero);border:0;border-radius:24px;padding:16px 18px;margin-top:18px;cursor:pointer;box-shadow:0 6px 0 var(--leaf3)}
+.next:active{transform:translateY(3px);box-shadow:0 3px 0 var(--leaf3)}
+.next .ic{flex:none;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:30px}
+.next small{display:block;font-size:13px;opacity:.9}.next b{font-family:Jua,sans-serif;font-weight:400;font-size:24px;display:block;line-height:1.2}
+.next .go{margin-left:auto;font-family:Jua,sans-serif;font-size:20px;white-space:nowrap}
+.mascot{display:flex;align-items:center;gap:12px}.mascot svg{flex:none;width:78px;height:78px}.mascot.sm svg{width:56px;height:56px}
+.bub{position:relative;margin:0;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:8px 14px;font-size:15px}
+.bub:before{content:"";position:absolute;left:-9px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--line);border-left:0}
+.hh{display:flex;align-items:center;gap:14px}.hh svg{flex:none;width:84px;height:84px}
+.wk{display:inline-block;margin-top:12px;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:15px}
+.seed-body{fill:var(--seedc)}.seed-dark{fill:#3a2a18}.seed-cheek{fill:#f19a8e;opacity:.7}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--leaf);border-radius:99px;transition:width .3s}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#tabs[hidden]{display:none}
+#tabs button{font:inherit;color:var(--mut);background:none;border:0;border-radius:16px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;font-size:13px}
+#tabs button span{font-size:24px;line-height:1.1}#tabs button[aria-current=page]{color:var(--leaf2);background:var(--ch);font-weight:700}
+body.hastabs #app{padding-bottom:84px}body.hastabs #toast{bottom:92px}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes fall{0%{transform:translateY(-12vh) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(540deg);opacity:0}}
+.stars{animation:pop .55s ease-out both}
+.opt.bad{animation:shake .4s}.opt.good{animation:pulse .4s}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}.confetti i{position:absolute;top:0;width:10px;height:14px;border-radius:3px;animation:fall 2.4s ease-in forwards}
+@media(max-width:600px){.dr .ic{width:44px;height:44px;font-size:24px}.next b{font-size:21px}.hh svg{width:68px;height:68px}}
+@media(prefers-reduced-motion:reduce){.stars,.opt.bad,.opt.good{animation:none}.confetti{display:none}.btn,.prog i{transition:none}}
+
+.hero{position:relative}.snd{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.2);font-size:22px;cursor:pointer;color:#fff}
+.alb{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:14px}.alb h3{font-family:Jua,sans-serif;font-weight:400;font-size:21px;margin:0 0 6px}
+.alb ul{list-style:none;padding:0;margin:0}.alb li{padding:6px 0;border-top:1px solid var(--line)}.alb li:first-child{border-top:0}
+.tx-area{width:100%;min-height:90px;font:inherit;font-size:13px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px}
+.recard input#pg{width:6em}
+
+/* ===== 첫 화면: 게임 로비 느낌 ===== */
+body.lob{background:linear-gradient(180deg,light-dark(#5cc6ff,#16254f) 0,light-dark(#bfeaff,#2c4a86) 46%,light-dark(#b6ef8f,#244a2e) 46.2%,light-dark(#7fd464,#1b3b24) 100%) fixed}
+.lobby{position:relative;padding:14px max(4vw,14px) 26px;overflow:hidden}
+.sky{position:absolute;inset:0;pointer-events:none}.cl{position:absolute;background:#fff;border-radius:99px;opacity:.9;animation:drift 14s ease-in-out infinite alternate}
+.cl:before,.cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{top:70px;left:-20px;width:110px;height:34px}.c1:before{width:50px;height:50px;left:16px;top:-24px}.c1:after{width:38px;height:38px;left:56px;top:-16px}
+.c2{top:150px;right:-30px;width:90px;height:28px;animation-duration:18s}.c2:before{width:42px;height:42px;left:12px;top:-20px}.c2:after{width:30px;height:30px;left:46px;top:-12px}
+.c3{top:330px;left:40%;width:70px;height:24px;opacity:.7;animation-duration:22s}.c3:before{width:32px;height:32px;left:10px;top:-16px}.c3:after{width:26px;height:26px;left:36px;top:-10px}
+@keyframes drift{to{transform:translateX(26px)}}
+.hud{position:relative;display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.pill{font-family:Jua,sans-serif;background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:6px 14px;font-size:18px;border:2px solid rgba(255,255,255,.5)}
+.pill.gold{background:#ffb81c;color:#4a2d00;border-color:#fff}
+.hud .snd{position:static;width:44px;height:44px;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.5)}
+.hud .pill:first-child{margin-right:auto}
+.logo{position:relative;text-align:center;margin-top:6px}.logo h1{margin:0;display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo .l1{font-size:clamp(64px,19vw,96px);color:#fff;-webkit-text-stroke:9px #1f6b2a;paint-order:stroke fill;text-shadow:0 7px 0 #14501d,0 12px 14px rgba(0,0,0,.25);letter-spacing:2px}
+.logo .l2{margin-top:6px;font-size:clamp(22px,6vw,30px);color:#fff7c2;-webkit-text-stroke:6px #b8660b;paint-order:stroke fill;text-shadow:0 4px 0 #8a4a06}
+.mascot.big{position:relative;justify-content:center;margin-top:8px}.mascot.big svg{width:86px;height:86px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.stage{position:relative;margin-top:8px}.lobby .players{gap:10px}
+.lobby .pl{background:transparent;border:0;box-shadow:none;padding:0;gap:0;position:relative;align-items:center}
+.lobby .pl:active{transform:none;box-shadow:none}
+.lobby .sun{display:none}
+.isl{display:block;width:100%;max-width:176px;position:relative}.isl:after{content:"";position:absolute;left:6%;right:6%;bottom:-2px;height:26px;background:radial-gradient(ellipse at center,#6fcf4c 0,#4ea933 65%,rgba(0,0,0,0) 68%);z-index:0}
+.isl svg{position:relative;z-index:1;width:100%;max-width:176px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}
+.lobby .pl.on .isl{animation:bob 2s ease-in-out infinite}
+.arrow{position:absolute;top:-6px;left:50%;margin-left:-12px;font-size:26px;color:#ffd21f;-webkit-text-stroke:3px #7a4a00;paint-order:stroke fill;animation:bob 1s ease-in-out infinite}
+.plate{display:flex;flex-direction:column;align-items:center;background:#fff;color:#1c2a16;border:3px solid #1f6b2a;border-radius:16px;padding:3px 14px 4px;margin-top:6px;min-width:120px;box-shadow:0 4px 0 #14501d}
+.lobby .pl.on .plate{background:#fff7c2;border-color:#b8660b;box-shadow:0 4px 0 #8a4a06}
+.plate .nm{font-size:24px;line-height:1.1}.plate .lvl{font-size:12px;font-weight:700;color:#2c6b28;line-height:1.2}
+.xp{display:block;width:80%;max-width:150px;height:12px;background:rgba(0,0,0,.28);border:2px solid #fff;border-radius:99px;overflow:hidden;margin-top:8px}.xp i{display:block;height:100%;background:linear-gradient(#ffe36a,#ffb81c);border-radius:99px}
+.gp{font-family:Jua,sans-serif;color:#fff;-webkit-text-stroke:4px #7a4a00;paint-order:stroke fill;font-size:20px;margin-top:2px}
+.cta{display:grid;gap:12px;margin-top:16px}
+.play{font-family:Jua,'Noto Sans KR',sans-serif;font-size:34px;line-height:1.25;color:#fff;-webkit-text-stroke:6px #14661f;paint-order:stroke fill;background:linear-gradient(#5ee85a,#25b13f);border:4px solid #14661f;border-radius:24px;min-height:78px;cursor:pointer;box-shadow:0 8px 0 #0f4d17,0 14px 16px rgba(0,0,0,.2);text-shadow:0 3px 0 rgba(0,0,0,.2);transition:transform .08s,box-shadow .08s;padding:6px 16px}
+.play small{display:block;margin-top:6px;line-height:1.3;font-size:15px;-webkit-text-stroke:4px #14661f;paint-order:stroke fill;font-family:'Noto Sans KR',sans-serif;font-weight:700}
+.play:active{transform:translateY(5px);box-shadow:0 3px 0 #0f4d17}
+.play.blue{background:linear-gradient(#6cc4ff,#2f8ef0);border-color:#1b5fb0;-webkit-text-stroke:6px #1b5fb0;box-shadow:0 8px 0 #134682,0 14px 16px rgba(0,0,0,.2);font-size:28px;min-height:66px}
+.play.blue:active{box-shadow:0 3px 0 #134682}
+.qbox{margin-top:18px;background:rgba(255,255,255,.92);color:#1c2a16;border:3px solid #1f6b2a;border-radius:22px;padding:12px 14px;box-shadow:0 5px 0 #14501d}
+.qh{display:flex;justify-content:space-between;font-family:Jua,sans-serif;font-size:20px}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.qc{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:#eef7e0;border:2px solid #cfe3b8;border-radius:14px;padding:8px 4px;font-size:13px;line-height:1.25}.qc.ok{background:#dff6c6;border-color:#5fb542;font-weight:700}
+.qi{font-size:26px;line-height:1}.qn{margin:8px 0 0;text-align:center;color:#4a5c43}
+.mini{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.mini button{font:inherit;font-size:15px;color:#fff;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+@keyframes growup{0%{transform:scale(.72) translateY(10px)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,201,40,0))}50%{filter:drop-shadow(0 0 14px rgba(255,201,40,.95))}}
+.mid.grow svg{transform-origin:50% 100%;animation:growup .8s ease-out both}
+.mid.lvup svg{animation:growup .9s ease-out both,glow 1.2s ease-in-out 2}
+.lvmsg{font-family:Jua,sans-serif;font-size:22px;color:var(--leaf2);margin:4px 0}
+@media(prefers-reduced-motion:reduce){.mid.grow svg,.mid.lvup svg{animation:none}.cl,.mascot.big svg,.lobby .pl.on .isl,.arrow{animation:none}.play{transition:none}}
+
+/* ===== 길 홈 ===== */
+body.pth{background:light-dark(#fffdf4,#101a0c)}
+.pth{position:relative;padding:0 0 24px;max-width:520px;margin:0 auto}
+.ptop{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;padding:8px 2px;background:light-dark(#fffdf4,#101a0c);border-bottom:2px solid var(--line)}
+.kids{display:flex;gap:6px;flex:1;min-width:0}
+.kc{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px 8px 4px 4px;min-height:48px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.kc.on{border-color:var(--leaf);background:var(--tint);box-shadow:0 3px 0 var(--leaf3)}
+.kc:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.ks{flex:none;width:34px;height:34px;display:block}.ks svg{width:100%;height:100%;display:block}.ks .sun{display:none}
+.kt{display:flex;flex-direction:column;min-width:0;text-align:left;gap:3px}.kt b{font-family:Jua,sans-serif;font-size:16px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt i{display:block;height:7px;border-radius:99px;background:var(--line);overflow:hidden}.kt u{display:block;height:100%;background:linear-gradient(#ffe36a,#ffb81c);border-radius:99px;text-decoration:none}
+.ptop .sb{font:inherit;font-size:20px;width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--line);cursor:pointer;flex:none}
+.pmsg{padding:10px 4px 2px}
+.pstrip{display:flex;align-items:center;gap:8px;margin:6px 2px 0;padding:8px 12px;background:var(--card);border:2px solid var(--line);border-radius:16px;font-size:14px}
+.pstrip b{font-family:Jua,sans-serif;font-size:16px}.pstrip span{font-size:22px;line-height:1;filter:grayscale(.8);opacity:.7}.pstrip span.ok{filter:none;opacity:1}.pstrip small{margin-left:auto;color:var(--mut);font-size:13px}
+.un{margin-top:18px}
+.ub{display:flex;align-items:center;gap:10px;background:var(--c);color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 5px 0 var(--cd)}
+.ub>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.ub small{font-size:13px;font-weight:700;opacity:.9}.ub b{font-family:Jua,sans-serif;font-size:24px;line-height:1.15}.ub span{font-size:13px;line-height:1.35}
+.ub i{font-style:normal;font-family:Jua,sans-serif;font-size:16px;background:rgba(0,0,0,.2);border-radius:999px;padding:4px 10px;flex:none}
+.un.lk .ub{background:light-dark(#b9bdb4,#3a4237);box-shadow:0 5px 0 light-dark(#8e938a,#272d25)}
+.pr{position:relative;display:flex;justify-content:center;padding:14px 0 6px}
+.nd{position:relative;transform:translateX(var(--x));width:76px;height:76px;border-radius:50%;font-size:34px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;font-family:inherit;transition:transform .08s,box-shadow .08s}
+.nd.big{width:88px;height:88px;font-size:40px}
+.nd.cu{background:var(--c);box-shadow:0 8px 0 var(--cd),0 0 0 8px light-dark(rgba(53,185,74,.22),rgba(121,197,108,.25));animation:pulse 1.8s ease-in-out infinite}
+.nd.dn{background:#ffc928;box-shadow:0 8px 0 #c98f0a}
+.nd.op{background:var(--tint2);box-shadow:0 8px 0 light-dark(#cfc9f5,#14123a);border:3px solid light-dark(#b9b2f2,#5b55c9)}
+.nd.lk{background:light-dark(#e3e5df,#2a3228);box-shadow:0 8px 0 light-dark(#b2b6ad,#1a201a);font-size:28px;filter:grayscale(1);opacity:.9}
+.nd:active{transform:translateX(var(--x)) translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.nd:focus-visible{outline:4px solid #1b5fb0;outline-offset:4px}
+.ck{position:absolute;right:-4px;top:-4px;width:26px;height:26px;border-radius:50%;background:#fff;color:#1c8230;font-style:normal;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #ffc928}
+@keyframes pulse{50%{transform:translateX(var(--x)) scale(1.06)}}
+.mk{position:absolute;top:50%;margin-top:-26px}.mk svg{width:62px;height:62px;display:block;animation:bob 2.4s ease-in-out infinite}
+.mk.r{left:calc(50% + var(--x) + 50px)}.mk.l{right:calc(50% - var(--x) + 50px)}
+.pop{position:relative;margin:14px 4px 4px;background:var(--c,#35b94a);color:#fff;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 5px 0 var(--cd,#1c8230)}
+.pop:before{content:"";position:absolute;top:-10px;left:calc(50% + var(--x) - 10px);border:10px solid transparent;border-top:0;border-bottom-color:var(--c,#35b94a)}
+.pop b{font-family:Jua,sans-serif;font-size:22px;line-height:1.15}.pop span{font-size:14px}.pop small{font-size:13px;line-height:1.4;background:rgba(0,0,0,.16);border-radius:10px;padding:6px 10px}.pop em{font-style:normal;font-size:14px;font-weight:700}
+.pop.lk{background:light-dark(#d3d6cf,#333c31);color:var(--ink);box-shadow:0 5px 0 light-dark(#9fa49a,#222820)}.pop.lk:before{border-bottom-color:light-dark(#d3d6cf,#333c31)}
+.gb{font-family:Jua,sans-serif;font-size:22px;color:var(--cd,#1c8230);background:#fff;border:0;border-radius:14px;min-height:48px;margin-top:6px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}.gb:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.pend{margin-top:26px;text-align:center}.ver{margin:0 0 6px;font-size:12px;color:var(--mut)}.lobby .ver{color:#fff;text-align:center;margin-top:12px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pth .mini button{color:var(--ink);background:var(--card);border:2px solid var(--line)}
+.fcur{position:fixed;right:14px;bottom:96px;z-index:6;font-family:Jua,sans-serif;font-size:16px;color:#fff;background:#2f8ef0;border:0;border-radius:999px;min-height:48px;padding:0 16px;box-shadow:0 4px 0 #1b5fb0,0 8px 14px rgba(0,0,0,.2);cursor:pointer}.fcur[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.nd.cu,.mk svg{animation:none}.nd{transition:none}}
+/* ===== 길 홈 단순화: 테두리·상자·장식 줄이고 여백과 색 하나로 구분 ===== */
+body.pth{background:light-dark(#ffffff,#0f170c)}
+.pth{max-width:480px;padding:0 6px 28px}
+.ptop{background:light-dark(#ffffff,#0f170c);border-bottom:0;padding:10px 2px 6px;gap:10px}
+.kids{gap:4px}
+.kc{background:transparent;border:0;box-shadow:none;border-radius:14px;padding:6px 10px 6px 6px;min-height:46px;color:var(--mut)}
+.kc.on{background:var(--tint);box-shadow:none;color:var(--ink)}
+.kc:active{transform:none;box-shadow:none}
+.kt i{height:5px;background:light-dark(#e6ebe0,#2a3a24)}
+.kt b{font-size:17px}
+.ptop .hp{background:none;border:0;padding:0 4px;font-size:18px}
+.pq{margin:4px 4px 0;font-size:13px;color:var(--mut);text-align:center}
+.un{margin-top:34px}
+.ub{background:none;color:var(--ink);box-shadow:none;border-radius:0;padding:0 4px 10px;border-bottom:3px solid var(--c);align-items:flex-end}
+.ub small{color:light-dark(var(--cd),var(--c));font-size:13px;opacity:1}
+.ub b{font-size:26px}.ub span{color:var(--mut);font-size:13px}
+.ub i{background:none;color:var(--mut);padding:0;font-size:15px}
+.un.lk .ub{background:none;box-shadow:none;border-bottom-color:light-dark(#d8dcd3,#334030)}
+.un.lk .ub small,.un.lk .ub b{color:var(--mut)}
+.pr{padding:18px 0 4px}
+.nd{width:68px;height:68px;font-size:30px}
+.nd.big{width:80px;height:80px;font-size:36px}
+.nd.cu{box-shadow:0 6px 0 var(--cd);animation:none}
+.nd.dn{box-shadow:0 6px 0 #c98f0a}
+.nd.op{border:0;background:light-dark(#eef2e8,#1f2c1a);box-shadow:0 6px 0 light-dark(#d7dfcc,#142010)}
+.nd.lk{box-shadow:0 6px 0 light-dark(#cfd3ca,#1a201a);opacity:.7}
+.ck{width:22px;height:22px;font-size:13px;border-width:2px;right:-2px;top:-2px}
+.pop{margin:18px 10px 2px;background:light-dark(#f5f8f0,#16210f);color:var(--ink);box-shadow:none;border-radius:16px;padding:14px 16px;gap:6px}
+.pop:before{border-bottom-color:light-dark(#f5f8f0,#16210f);top:-9px}
+.pop b{font-size:21px}.pop span{color:var(--mut)}
+.pop small{background:none;padding:0;color:var(--mut);font-size:13px}
+.pop em{color:var(--mut)}
+.pop.lk{background:light-dark(#f2f3f0,#1a211a);color:var(--ink);box-shadow:none}.pop.lk:before{border-bottom-color:light-dark(#f2f3f0,#1a211a)}
+.gb{color:#fff;background:var(--cd);box-shadow:0 4px 0 rgba(0,0,0,.35);min-height:50px;font-size:21px}
+.pend{margin-top:40px}
+.pth .mini{gap:6px}
+.pth .mini button{background:none;border:0;color:var(--mut);font-size:14px;min-height:44px;padding:8px 12px}
+.fcur{background:var(--ink);color:var(--on);box-shadow:0 6px 14px rgba(0,0,0,.2);font-size:15px}
+
+
+/* 처음 화면 */
+.one .cen{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 12px 8px;gap:4px}
+.bigseed{width:min(46vw,190px)}.bigseed svg{width:100%;display:block}.bigseed .sun{display:none}
+.one .lv{margin:6px 0 0;font-size:13px;color:var(--mut);font-weight:700}
+.one .lab{margin:30px 0 0;font-size:13px;color:light-dark(var(--cd),var(--c));font-weight:700}
+.one h2{margin:2px 0 0;font-family:Jua,sans-serif;font-size:32px;line-height:1.2}
+.one .sub{margin:2px 0 0;color:var(--mut);font-size:15px}
+.one .ex{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--mut);max-width:30em}
+.gb.big{align-self:stretch;margin-top:22px;min-height:64px;font-size:28px;border-radius:20px}
+.one .pq{margin-top:26px}.one .mini{margin-top:18px}.one .ver{text-align:center;margin:8px 0 0}
+/* ===== 혼자 메뉴·연습 화면도 로비처럼: 하늘 배경 + 테두리 패널 + 별 표시줄 ===== */
+body.bsky{background:linear-gradient(180deg,light-dark(#5cc6ff,#16254f) 0,light-dark(#bfeaff,#2c4a86) 40%,light-dark(#b6ef8f,#244a2e) 40.2%,light-dark(#7fd464,#1b3b24) 100%) fixed}
+body.bsky #app{padding:10px 10px 6px}
+body.bsky #app>.band{background:light-dark(#fffdf4,#16230f);border:3px solid light-dark(#1f6b2a,#4a8a40);border-radius:26px;box-shadow:0 6px 0 light-dark(#14501d,#0b1a08);padding:clamp(14px,4vw,28px)}
+.hud2{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin:-4px 0 6px}
+.hp{font-family:Jua,sans-serif;font-size:17px;line-height:1;background:light-dark(#fff1b0,#3b3a18);color:var(--ink);border:2px solid light-dark(#b8660b,#d6a13a);border-radius:999px;padding:6px 12px}
+body.bsky .sh{display:inline-block;background:light-dark(#fff1b0,#3b3a18);color:var(--ink);border:2px solid light-dark(#b8660b,#d6a13a);border-radius:999px;padding:4px 16px;margin-top:22px;box-shadow:0 3px 0 light-dark(#b8660b,#7a5a14)}
+body.bsky .dr{border-width:3px}
+body.bsky .dr .ic{width:54px;height:54px;font-size:30px;background:light-dark(#fff1b0,#3b3a18);border:2px solid light-dark(#b8660b,#d6a13a)}
+body.bsky .btn.ghost{background:var(--card)}
+@media(max-width:600px){body.bsky .dr .ic{width:46px;height:46px;font-size:25px}}
+
+/* ===== v26: 처음 화면 진행 점 + 다른 화면도 같은 단순 스타일 ===== */
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.dots i{width:10px;height:10px;border-radius:50%;background:light-dark(#e3e6df,#2c3629)}
+.dots i.d{background:#ffc928}.dots i.c{background:var(--c);box-shadow:0 0 0 3px light-dark(rgba(53,185,74,.25),rgba(121,197,108,.3))}
+body.bsky{background:light-dark(#ffffff,#0f170c)}
+body.bsky #app{padding:6px 12px 6px}
+body.bsky #app>.band{background:none;border:0;border-radius:0;box-shadow:none;padding:4px 0 24px;max-width:520px;margin:0 auto}
+body.bsky .hud2{margin:0 0 2px}
+body.bsky .hp{background:none;border:0;padding:0 4px;font-size:18px}
+body.bsky .band h2{font-family:Jua,sans-serif;font-size:28px;line-height:1.2;margin:6px 0 4px}
+body.bsky .sh{display:block;background:none;border:0;border-bottom:3px solid var(--leaf);border-radius:0;box-shadow:none;padding:0 2px 8px;margin-top:30px}
+body.bsky .dr{border-width:2px}
+body.bsky .dr .ic{background:var(--tint);border:0}
+body.bsky .me .sun{display:none}
+
+/* v27: 혼자 메뉴 "오늘의 한 걸음"도 옅은 카드로 */
+body.bsky .next{color:var(--ink);background:var(--tint2);box-shadow:none;border-radius:16px;padding:14px 16px}
+body.bsky .next .ic{background:var(--card)}
+body.bsky .next small{color:var(--mut);opacity:1}
+body.bsky .next b{word-break:keep-all;overflow-wrap:anywhere}
+body.bsky .next .go{color:var(--on);background:var(--leaf2);border-radius:14px;padding:10px 16px;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+
+/* ===== v28 디자인 정리: 얇은 테두리·한 가지 글씨 위계·큰 여백 ===== */
+body.bsky .dr{border:1px solid var(--line);box-shadow:none;border-radius:18px;padding:16px;align-items:center;position:relative;background:var(--card)}
+body.bsky .dr:active{transform:scale(.985);box-shadow:none}
+body.bsky .dr::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-52%);font-size:26px;color:var(--mut);line-height:1}
+body.bsky .dr .tx{padding-right:22px;gap:3px}
+body.bsky .dr b{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:18px;line-height:1.3;color:var(--ink)}
+body.bsky .dr .tx>span{font-size:14px;color:var(--mut)}
+body.bsky .dr .ex{font-size:12.5px;line-height:1.45;color:var(--mut);opacity:.85;margin-top:2px}
+body.bsky .dr .ic{width:46px;height:46px;font-size:24px;background:var(--tint);border:0}
+body.bsky .drills{gap:10px}
+body.bsky .sh{border-bottom:0;margin-top:28px;padding:0 2px 4px;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:15px;color:var(--mut);letter-spacing:.02em}
+body.bsky .band h2{font-weight:800;font-family:'Noto Sans KR',sans-serif;font-size:26px;letter-spacing:-.01em}
+body.bsky .how{font-size:15px;line-height:1.6;color:var(--mut);margin:2px 0 14px}
+body.bsky .back{font-size:15px;font-weight:700;color:var(--mut);min-height:44px}
+/* 연습 화면: 주제 카드를 크게, 버튼은 위=주 행동, 아래=보조 */
+body.bsky .topic{font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:24px;line-height:1.4;text-align:center;background:var(--tint2);border:0;border-radius:22px;padding:34px 20px;min-height:150px;display:grid;place-items:center;color:var(--ink);margin:6px 0 18px}
+body.bsky .topic.small{font-size:18px;padding:16px;min-height:0}
+body.bsky .band>.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+body.bsky .band>.row .btn:not(.ghost){grid-column:1/-1;order:-1;min-height:60px;font-size:20px;border-radius:16px}
+body.bsky .btn.ghost{min-height:50px;border-radius:14px;border:1.5px solid var(--line);box-shadow:none;background:var(--card);font-size:16px;font-family:'Noto Sans KR',sans-serif;font-weight:700}
+body.bsky .btn{font-family:'Noto Sans KR',sans-serif;font-weight:800}
+body.bsky .center{text-align:center}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.sides>div{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card)}
+.sides small{display:block;font-size:12px;color:var(--mut)}.sides b{font-size:19px}
+/* 탭바: 선 아이콘, 가벼운 선택 표시 */
+#tabs{border-top:1px solid var(--line);padding-top:4px}
+#tabs button{font-size:12px;font-weight:700;gap:2px;min-height:58px;background:none}
+#tabs .ti{display:block}
+#tabs button[aria-current=page]{background:none;color:var(--leaf2)}
+#tabs button[aria-current=page] .ti{stroke-width:2.6}
+/* 홈: 큰 씨앗, 보조 행동은 한 줄, 나머지는 접기 */
+.one{padding-bottom:110px}
+.bigseed{width:min(56vw,230px)}
+.one h2{font-size:34px}
+.one .ex{background:var(--tint2);border-radius:14px;padding:10px 16px;color:var(--ink);font-size:14px;margin-top:14px}
+.one .alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.one .alt button{font:inherit;font-weight:700;font-size:15px;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.one .pq{margin-top:20px;text-align:center;font-weight:700;color:var(--mut)}
+.one .more{margin-top:6px;text-align:center}
+.one .more summary{display:inline-block;list-style:none;cursor:pointer;color:var(--mut);font-size:14px;padding:12px 16px;min-height:44px}
+.one .more summary::-webkit-details-marker{display:none}
+.one .more .mini{margin-top:0}
+.topic{word-break:keep-all}
+body.bsky .band>.row{gap:14px 10px}
+.bigseed{width:min(44vw,176px)}
+.one .cen{padding-top:12px}
+.one .lab{margin-top:20px}
+.one h2{font-size:32px}
+.one .gb.big,.one .gb{margin-top:16px}
+.one .pq{margin-top:14px}
+.one .alt{margin-top:10px}
+body.bsky .chk,body.bsky .opt{border:1px solid var(--line);box-shadow:none;border-radius:16px;word-break:keep-all;font-size:16px;padding:14px 16px}
+body.bsky .chk[aria-pressed=true],body.bsky .opt.on{border-color:var(--leaf);background:var(--tint)}
+
+.frame{margin:4px 0 12px;padding:12px 16px;border-radius:14px;background:light-dark(#fff8dc,#2e2a12);color:var(--ink);font-size:15px;line-height:1.7;text-align:center;word-break:keep-all}
+.btn[aria-disabled=true]{opacity:.55}.btn:disabled{opacity:.45;cursor:default}
+.stamp{width:84px;height:84px;margin:6px auto;border-radius:50%;border:5px solid #d6453a;color:#d6453a;display:grid;place-items:center;font-size:46px;font-weight:900;transform:rotate(-10deg)}
+ul.left{text-align:left;max-width:30em;margin:6px auto 12px}
+.one .alt .w{grid-column:1/-1}
+
+/* ===== v33: kidsui(OpenKids, MIT)의 디자인 어휘를 참고해 직접 구현 — 스프링 움직임·선택 반응·단계 표시. 코드는 가져오지 않음 ===== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes tick{0%{transform:scale(0) rotate(-25deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes okglow{0%{box-shadow:0 0 0 0 rgba(53,185,74,.55)}100%{box-shadow:0 0 0 16px rgba(53,185,74,0)}}
+@keyframes soft{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes stampdown{0%{transform:scale(2.3) rotate(-26deg);opacity:0}60%{transform:scale(.9) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-10deg)}}
+@keyframes tabpop{0%{transform:translateY(5px) scale(.78)}100%{transform:none}}
+/* 화면 들어올 때 살짝 떠오름(끝난 뒤 transform을 붙잡지 않도록 backwards) */
+body.bsky #app>.band>:is(h2,.how,.topic,.sides,.checks,.row,.stp,.note){animation:rise .42s var(--spring) backwards}
+body.bsky #app>.band>.drills>.dr{animation:rise .42s var(--spring) backwards}
+body.bsky .drills>.dr:nth-child(2){animation-delay:.04s}body.bsky .drills>.dr:nth-child(3){animation-delay:.08s}body.bsky .drills>.dr:nth-child(4){animation-delay:.12s}body.bsky .drills>.dr:nth-child(5){animation-delay:.16s}body.bsky .drills>.dr:nth-child(n+6){animation-delay:.2s}
+/* 버튼: 스프링 눌림, 포커스 링 */
+.btn,.gb,.dr,.chk,.opt,.one .alt button{transition:transform .28s var(--spring),box-shadow .12s,background-color .15s,border-color .15s}
+.btn:active:not(:disabled),.gb:active{transform:translateY(3px) scale(.97)}
+:is(.btn,.gb,.dr,.chk,.opt,.alt button,#tabs button,.kc,.nd):focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media(hover:hover){body.bsky .dr:hover{transform:translateY(-2px)}.btn:hover:not(:disabled){filter:brightness(1.05)}}
+/* 체크 항목: 동그란 체크 + 팝 */
+.chk{display:flex;align-items:center;gap:12px}
+.chk::before{content:'';flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:16px;font-weight:900;color:#fff;line-height:1}
+.chk[aria-pressed=true]::before{content:'✓';background:var(--leaf);border-color:var(--leaf);animation:tick .3s var(--spring)}
+/* 선택지: 정답=✓+초록 빛, 오답=✕+흔들림 (색만으로 알리지 않음) */
+.opt.good::before{content:'✓';display:inline-block;margin-right:8px;font-weight:900;animation:tick .35s var(--spring)}
+.opt.bad::before{content:'✕';display:inline-block;margin-right:8px;font-weight:900}
+.opt.good{animation:pulse .4s,okglow .7s ease-out}
+/* 단계 표시 */
+.stp{display:flex;gap:8px;justify-content:center;margin:2px 0 10px}
+.stp i{width:26px;height:8px;border-radius:99px;background:var(--line);transition:width .3s var(--spring),background .2s}
+.stp i.d{background:var(--leaf)}.stp i.c{background:var(--sun);width:44px}
+/* 타이머: 끝나기 5초 전엔 부드러운 호박색(빨강·경고음 없이) */
+.ring.warn .arc{stroke:#f2a007;animation:soft 1s ease-in-out infinite}
+/* 결과: 도장 쿵, 별 스프링 */
+.stamp{animation:stampdown .6s var(--spring) both}
+.stars{animation:pop .6s var(--spring) both}
+/* 홈 점: 하나씩 톡 */
+.dots i.d,.dots i.c{animation:tick .35s var(--spring) backwards}
+/* 탭: 선택한 아이콘 톡 */
+#tabs button[aria-current=page] .ti{animation:tabpop .4s var(--spring)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== v34: kidsui(OpenKids, MIT) 색감 — 값은 공개된 토큰을 참고, 글꼴(Jua/Noto)은 한글이라 유지 ===== */
+:root{--bg:light-dark(#FDFCFF,#12102b);--ink:light-dark(#1E1B4B,#ECEAFE);--mut:light-dark(#585487,#B7B3DE);--card:light-dark(#FFFFFF,#1c1a3f);--line:light-dark(#E0DAF5,#35306a);
+ --leaf:light-dark(#4F46E5,#8E88F7);--leaf2:light-dark(#4338CA,#A9A4FA);--leaf3:light-dark(#3730A3,#5b55c9);--on:light-dark(#FFFFFF,#12102b);
+ --sun:#F5A623;--star:light-dark(#9a5b00,#F5A623);--hero:light-dark(#4F46E5,#2c2788);
+ --grow:light-dark(#357f2f,#79c56c);--grow2:light-dark(#2c6b28,#8fd283);
+ --ok:#10B964;--bad:#EF4444;--pink:#F43F7A;--info:#06B6D4;
+ --tint:light-dark(rgba(79,70,229,.10),rgba(142,136,247,.20));--tint2:light-dark(#EDEBFD,#201d4d);--ch:light-dark(#E8E5FC,#2a2660);
+ --r-sm:10px;--r-md:16px;--r-lg:24px;--sh-sm:0 2px 8px rgba(30,27,75,.08);--sh-md:0 4px 16px rgba(30,27,75,.10);--sh-lg:0 8px 30px rgba(30,27,75,.14)}
+body.bsky,body.pth{background:var(--bg)}
+/* 식물·신호등 초록은 '자라는 것'의 색으로 유지 */
+.stem{stroke:var(--grow2)}.leaf{fill:var(--grow)}.bud{fill:var(--grow2)}.opt.cg{border-left-color:var(--ok)}
+/* 버튼: 딱딱한 3D 밑줄 대신 부드러운 그림자 */
+.btn{box-shadow:0 4px 16px rgba(79,70,229,.32)}.btn:active:not(:disabled){box-shadow:0 1px 4px rgba(79,70,229,.3)}
+.btn.ghost,body.bsky .btn.ghost{box-shadow:none;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.next{box-shadow:var(--sh-md)}.next:active{box-shadow:var(--sh-sm)}
+/* 카드·선택지: 얇은 인디고 테두리 + 작은 그림자, 둥글기 16/24 */
+body.bsky .dr{border-radius:var(--r-md);box-shadow:var(--sh-sm)}
+body.bsky .chk,body.bsky .opt{border-radius:var(--r-md);box-shadow:var(--sh-sm)}
+body.bsky .topic{border-radius:var(--r-lg);background:var(--tint2);color:var(--ink)}
+body.bsky .chk[aria-pressed=true],body.bsky .opt.on{border-color:var(--leaf);background:var(--tint)}
+.chk[aria-pressed=true]::before{background:var(--leaf);border-color:var(--leaf)}
+.sides>div{border-radius:var(--r-md);box-shadow:var(--sh-sm)}
+.frame{background:rgba(245,166,35,.14);border:1px solid rgba(245,166,35,.45);border-radius:var(--r-md)}
+/* 정답=초록 틴트+✓, 오답=빨강 틴트+✕ (kidsui 방식, 글자는 진하게 유지해 대비 확보) */
+.opt.good,body.bsky .opt.good{background:rgba(16,185,100,.18);border-color:var(--ok);color:var(--ink)}
+.opt.bad,body.bsky .opt.bad{background:rgba(239,68,68,.14);border-color:var(--bad);color:var(--ink)}
+.opt.good::before{color:light-dark(#0a8f4e,#3ddc97)}.opt.bad::before{color:light-dark(#c62828,#ff8a80)}
+@keyframes okglow{0%{box-shadow:0 0 0 0 rgba(16,185,100,.55)}100%{box-shadow:0 0 0 16px rgba(16,185,100,0)}}
+/* 진행·단계·타이머 */
+.prog i,.stp i.d{background:var(--leaf)}.stp i.c{background:var(--sun)}
+.arc{stroke:var(--sun)}.ring.warn .arc{stroke:var(--pink)}
+/* 탭·제목 밑줄 */
+#tabs{background:var(--card);box-shadow:0 -2px 12px rgba(30,27,75,.06)}
+#tabs button[aria-current=page]{color:var(--leaf2)}
+body.bsky .sh{border-bottom-color:transparent;color:var(--mut)}
+/* 도장·별 */
+.stamp{border-color:var(--pink);color:var(--pink)}
+/* 홈 큰 시작 버튼·아이콘 원: 회색 3D 밑줄 대신 부드러운 그림자 */
+.gb,.one .gb{box-shadow:0 6px 18px rgba(30,27,75,.28)}.gb:active{box-shadow:0 2px 6px rgba(30,27,75,.25)}
+body.bsky .dr .ic{background:var(--tint)}
+
+/* v37: 로비·길 화면을 처음 화면(혼자 메뉴)과 같은 흰 카드 + 인디고로 */
+body.lob,body.pth{background:var(--bg)}
+.lobby{padding-top:10px}.lobby .sky{display:none}
+.lobby .pill{background:var(--tint);color:var(--ink);border:1px solid var(--line);font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:15px;padding:6px 12px}
+.lobby .pill.gold{background:var(--card);color:var(--ink)}
+.lobby .hud .snd{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.lobby .logo{margin-top:14px}
+.lobby .logo .l1{color:var(--ink);-webkit-text-stroke:0;text-shadow:none;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(40px,12vw,54px);letter-spacing:-1px}
+.lobby .logo .l2{color:var(--leaf2);-webkit-text-stroke:0;text-shadow:none;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:16px;margin-top:6px}
+.lobby .isl:after{background:radial-gradient(ellipse at center,var(--tint) 0,var(--tint) 62%,rgba(0,0,0,0) 66%)}
+.lobby .isl svg{filter:none}
+.lobby .arrow{color:var(--leaf);-webkit-text-stroke:0;font-size:20px}
+.lobby .plate{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:14px;padding:4px 14px 5px}
+.lobby .pl.on .plate{background:var(--tint);border:2px solid var(--leaf);box-shadow:none;padding:3px 13px 4px}
+.lobby .plate .nm{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:20px}
+.lobby .plate .lvl{color:var(--leaf2)}
+.lobby .xp{background:var(--line);border:0;height:7px}
+.lobby .gp{color:var(--ink);-webkit-text-stroke:0;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:16px}
+.lobby .cta{gap:10px;margin-top:20px}
+.lobby .play{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:22px;color:var(--on);-webkit-text-stroke:0;text-shadow:none;background:var(--leaf);border:0;border-radius:var(--r2,16px);min-height:64px;box-shadow:0 6px 18px rgba(30,27,75,.28)}
+.lobby .play small{font-size:13px;font-weight:400;-webkit-text-stroke:0;margin-top:2px;opacity:.85;font-family:'Noto Sans KR',sans-serif}
+.lobby .play:active{transform:translateY(3px) scale(.98);box-shadow:0 2px 6px rgba(30,27,75,.25)}
+.lobby .play.blue{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;font-size:18px;min-height:56px}
+.lobby .qbox{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:16px}
+.lobby .qh{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:16px}
+.lobby .qc{background:var(--tint2);border:1px solid var(--line);border-radius:12px}
+.lobby .qc.ok{background:light-dark(#E7F8EE,#12301F);border-color:var(--ok)}
+.lobby .qn{color:var(--mut)}
+.lobby .ver{color:var(--mut);text-shadow:none}
+.lobby .mini button{color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.lobby .mascot.big svg{animation:none}
+.pop{background:var(--tint2)}.pop:before{border-bottom-color:var(--tint2)}
+.pop.lk{background:light-dark(#F4F3FA,#1a1840)}.pop.lk:before{border-bottom-color:light-dark(#F4F3FA,#1a1840)}
+.nd.op{background:var(--tint);box-shadow:0 6px 0 light-dark(#D9D3F7,#14123a)}
+.nd.lk{background:light-dark(#ECEBF3,#26244a);box-shadow:0 6px 0 light-dark(#D3D1E2,#14123a)}
+.nd.cu{box-shadow:0 6px 0 var(--cd)}
+.un.lk .ub{border-bottom-color:light-dark(#DAD7EA,#34315f)}
+.ptop{background:var(--bg)}
+.ptop .back2{background:none;border:0;color:var(--leaf2);font-size:24px;font-weight:700;width:40px;flex:none;cursor:pointer}
+.kt i{background:var(--line)}
+.hud2 .hhome{margin-right:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;color:var(--leaf2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px;min-height:36px;cursor:pointer}
+.hud2 .hhome:active{transform:scale(.96)}
+.hud2 .hhome:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* v39 하루치 카드 */
+.day{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.day .dt{flex:1;min-width:150px;display:flex;flex-direction:column;gap:8px}
+.day .dt b{font-size:15px;line-height:1.3}
+.day .dd{display:flex;gap:6px}.day .dd i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--card);transition:background-color .25s,border-color .25s,transform .3s var(--spring)}
+.day .dd i.d{background:var(--leaf);border-color:var(--leaf);transform:scale(1.1)}
+.day.due{border-color:var(--leaf);background:var(--tint)}
+.day.ok{border-color:var(--ok);background:light-dark(#E7F8EE,#12301F)}
+.day .btn{margin:0;min-height:44px;padding:0 16px;font-size:15px;flex:none}
+.day .dk{font-size:13px;font-weight:700;color:var(--ok)}
+.pth .day{margin:6px 6px 0}
+.mlist{text-align:left;margin:6px auto 12px;padding-left:20px;max-width:340px}.mlist li{margin:4px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<nav id="tabs" aria-label="주 메뉴" hidden><button data-t="home"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>홈</button><button data-t="menu"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>혼자</button><button data-t="tog"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5"/><path d="M14 18c.3-2 1.8-3.5 3.5-3.5 2 0 3.5 1.5 3.5 3.5"/></svg>함께</button><button data-t="rec"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-7"/></svg>기록</button><button data-t="set"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button></nav>
+<script>
+{
+const KEY='malssiat-v1', GOAL=15;
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const blank=n=>({name:n,stars:0,passed:false,passed2:false,log:[],dn:{}});
+const LV=p=>p.passed2?'L3 말나무':p.passed?'L2 말새싹':'L1 말씨앗';
+if(!S||!Array.isArray(S.players)) S={cur:0,players:[blank('Ryan'),blank('Jayden')]};
+S.players.forEach(p=>{if(typeof p.passed2!=='boolean')p.passed2=false;if(!Array.isArray(p.log))p.log=[]});S.players.forEach(p=>{p.dn=(p.dn&&typeof p.dn==='object')?p.dn:{};p.log.forEach(l=>{if(l.d&&l.drill&&!(p.dn[l.drill]>=l.d))p.dn[l.drill]=l.d})});if(S.view!=='lob')S.view='path';if(!['one','path','lob'].includes(S.hv))S.hv='one';
+if(!['auto','light','dark'].includes(S.theme))S.theme='auto';const applyTheme=()=>{const r=document.documentElement;if(S.theme==='auto'){r.removeAttribute('data-theme');r.style.colorScheme='light dark'}else{r.dataset.theme=S.theme;r.style.colorScheme=S.theme}try{let m=document.querySelector('meta[name=color-scheme]');if(!m){m=document.createElement('meta');m.name='color-scheme';document.head.appendChild(m)}m.content=S.theme==='auto'?'light dark':S.theme}catch(e){}};applyTheme();
+if(!S.fam)S.fam={promise:null,talks:0};
+if(!Array.isArray(S.fam.tours))S.fam.tours=[];if(!Array.isArray(S.fam.refl))S.fam.refl=[];if(!S.fam.reflN)S.fam.reflN=0;
+['votes','qlog','assess','maps'].forEach(k=>{if(!Array.isArray(S.fam[k]))S.fam[k]=[]});if(S.fam.vote===undefined)S.fam.vote=null;
+{const RN={'첫째':'Ryan','둘째':'Jayden'},rn=o=>{if(Array.isArray(o))o.forEach((v,i)=>{if(typeof v==='string'&&RN[v])o[i]=RN[v];else rn(v)});else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{const v=o[k];if(typeof v==='string'&&RN[v])o[k]=RN[v];else rn(v)})};rn(S.players);rn(S.fam)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=()=>S.players[S.cur];
+const app=document.getElementById('app'), toastEl=document.getElementById('toast');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jong=s=>{const c=String(s).trim().slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28>0};
+const ga=n=>n+(jong(n)?'이':'가'),eun=n=>n+(jong(n)?'은':'는');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let timer=null, H={}, armed=false, skipLock=0;
+const stop=()=>{if(timer){clearInterval(timer);timer=null}};
+const toast=t=>{toastEl.textContent=t;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),2200)};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;speechSynthesis.speak(u)}catch(e){toast('이 기기에서는 읽어 주기가 안 돼요')}};
+
+/* 접근성: 화면이 바뀌면 제목으로 포커스를 옮기고, 별 모양 글자에 읽을 이름을 붙인다 */
+let firstPaint=true;
+const a11y=()=>{
+ app.querySelectorAll('.stars,.log li b').forEach(el=>{
+  if(el.getAttribute('aria-label'))return;
+  const t=el.textContent,n=(t.match(/★/g)||[]).length,tot=n+(t.match(/☆/g)||[]).length;
+  el.setAttribute('role','img');el.setAttribute('aria-label',tot>n?`별 ${tot}개 중 ${n}개`:`별 ${n}개`);
+ });
+ if(firstPaint){firstPaint=false;return}
+ const h=app.querySelector('h1,h2');
+ if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}
+};
+try{new MutationObserver(a11y).observe(app,{childList:true})}catch(e){}
+app.addEventListener('click',e=>{if(e.target.closest('[data-gohome]')){stop();home();return}const b=e.target.closest('[data-a]');if(b&&H[b.dataset.a])H[b.dataset.a](b)});
+
+const TOPICS=['아침밥은 꼭 먹어야 할까?','강아지와 고양이 중 키운다면?','쉬는 시간이 20분이 되면 좋을까?','여름과 겨울 중 더 좋은 계절은?','하루 동안 동물이 된다면 무슨 동물?','무인도에 딱 하나만 가져간다면?','투명 인간이 되면 좋을까, 나쁠까?','우리 집에 로봇이 생기면 무슨 일을 시킬까?','하루만 어른이 된다면 뭘 할까?','급식에 꼭 있어야 하는 반찬은?','좋은 친구의 조건 딱 하나는?','바다와 산 중 놀러 간다면?','용돈은 일주일마다? 필요할 때마다?','숙제는 꼭 필요할까?','형제가 있어서 좋은 점 하나는?','우리 가족 규칙을 하나 만든다면?','비 오는 날이 좋을까, 맑은 날이 좋을까?','책과 영화 중 이야기를 즐기기 좋은 건?','운동선수에게 제일 필요한 건?','10년 뒤의 나에게 하나 묻는다면?','주말에 꼭 하고 싶은 일 하나는?','반장에게 제일 필요한 능력은?','게임 시간은 누가 정해야 할까?','이기는 것과 즐기는 것 중 더 중요한 건?'];
+const POOLS={과일:['사과','바나나','포도','수박'],탈것:['버스','기차','자전거','비행기'],동물:['고양이','코끼리','토끼','사자'],학용품:['연필','지우개','공책','자'],운동:['축구','야구','수영','농구'],음식:['김밥','라면','피자','떡볶이']};
+const OPTS=[['ok','반칙 없음'],['why','"그냥/몰라" (이유 없음)'],['blur','말끝 흐리기'],['person','사람 공격'],['off','딴 얘기로 돌리기']];
+const FOULS=[
+{t:'피자가 좋아. 그냥 좋아.',k:'why',b:'피자! 치즈가 쭉 늘어나서 좋아.'},
+{t:'몰라, 아무거나.',k:'why',b:'나는 김밥! 간단하게 먹을 수 있거든.'},
+{t:'숙제는 필요 없는 것 같기도 하고… 아닌가?',k:'blur',b:'숙제는 줄여야 해. 쉬는 시간이 부족하거든.'},
+{t:'쉬는 시간이 길면 좋을 수도 있고 아닐 수도 있고…',k:'blur',b:'쉬는 시간은 길어야 해. 친구랑 놀 시간이 생기거든.'},
+{t:'너는 원래 맨날 틀리잖아.',k:'person',b:'그 부분은 생각이 달라. 왜냐하면…'},
+{t:'그건 바보 같은 생각이야.',k:'person',b:'그 생각에는 이런 문제가 있어. 왜냐하면…'},
+{t:'동생이니까 잘 모르잖아.',k:'person',b:'네 말은 ~라는 거지? 나는 조금 달라.'},
+{t:'강아지가 더 좋아. 근데 어제 게임에서 내가 이겼다?',k:'off',b:'강아지가 더 좋아. 산책을 같이 할 수 있거든.'},
+{t:'그 얘기는 됐고, 오늘 급식 뭐였지?',k:'off',b:'그 얘기 끝까지 들어 볼게. 네 이유는 뭐야?'},
+{t:'여름이 좋아. 왜냐하면 수영을 할 수 있거든.',k:'ok',b:'결론 먼저, 이유까지! 좋은 말이에요.'},
+{t:'아침밥은 먹어야 해. 배가 고프면 집중이 안 되거든.',k:'ok',b:'결론과 이유가 분명해요.'},
+{t:'네 말은 방학이 길어서 여름이 좋다는 거지? 그건 나도 맞아.',k:'ok',b:'요약하고 인정하기 – 우군을 만드는 말이에요.'}];
+
+const ELE={name:'엘리베이터 30초',how:'결론 단어를 먼저! → 왜냐하면 → 다시 결론. 예) "떡볶이! 매콤해서 좋아. 그래서 떡볶이가 최고야."',think:10,speak:30,
+ topic:()=>pick(TOPICS),hints:[[0,'결론 단어 먼저!'],[9,'왜냐하면…'],[21,'그래서 다시 결론!']],
+ checks:['결론 단어를 먼저 말했다','이유를 하나 말했다','끝에 다시 결론을 말했다']};
+const TWO={name:'이유 숫자 붙이기',how:'"이유는 두 가지야. 첫째… 둘째…" 이렇게 숫자를 먼저 말해요.',think:15,speak:40,
+ topic:()=>pick(TOPICS),hints:[[0,'결론 단어 먼저!'],[6,'이유는 두 가지야'],[12,'첫째…'],[24,'둘째…'],[34,'그래서…']],
+ checks:['이유 개수를 먼저 말했다','첫째, 둘째로 나눠 말했다','결론으로 끝냈다']};
+const GRP={name:'묶어 말하기',how:'낱말 9개를 세 묶음으로 나눠 소개해요. "크게 세 종류가 있어. 첫째는 ○○ 묶음이야."',think:20,speak:40,
+ topic:()=>{const cats=shuffle(Object.keys(POOLS)).slice(0,3);return shuffle(cats.flatMap(c=>shuffle(POOLS[c]).slice(0,3)))},
+ show:t=>`<div class="chips">${t.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div>`,
+ say:t=>t.join(', '),hints:[[0,'"크게 세 종류가 있어"'],[8,'첫째 묶음은…'],[19,'둘째 묶음은…'],[30,'셋째 묶음은…']],
+ checks:['묶음 개수를 먼저 말했다','묶음마다 이름을 붙였다','낱말을 모두 넣었다']};
+
+function seed(stars,passed){
+ const g=Math.min(stars,GOAL)/GOAL,h=14+g*86,top=148-h,n=Math.min(4,Math.floor(g*5));
+ let leaves='';
+ for(let i=0;i<n;i++){const y=146-(i+1)*h/(n+1),s=i%2?1:-1,x=100+s*16;leaves+=`<ellipse cx="${x}" cy="${y}" rx="17" ry="8" transform="rotate(${s*-25} ${x} ${y})" class="leaf"/>`}
+ const head=passed?`<g class="fl">${[0,72,144,216,288].map(a=>`<ellipse cx="100" cy="${top-12}" rx="7" ry="13" transform="rotate(${a} 100 ${top})"/>`).join('')}<circle cx="100" cy="${top}" r="8" class="fc"/></g>`:`<ellipse cx="100" cy="${top}" rx="9" ry="12" class="bud"/>`;
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="160" cy="36" r="20" class="sun"/><path d="M100 148 V${top}" class="stem"/>${leaves}${head}<path d="M52 150 H148 L136 196 H64Z" class="pot"/><rect x="46" y="142" width="108" height="14" rx="6" class="rim"/></svg>`;
+}
+const award=(n,drill,who)=>{const p=who||P();p.stars+=n;p.log.unshift({d:Date.now(),drill,n});p.log=p.log.slice(0,60);p.dn=p.dn||{};p.dn[drill]=Date.now();save();if(n>0)sfx(n>=3?'win':'star')};
+let AC=null;
+const SEQ={ok:[[660,0,.12],[880,.1,.16]],bad:[[220,0,.22]],star:[[523,0,.1],[659,.1,.1],[784,.2,.18]],win:[[523,0,.1],[659,.1,.1],[784,.2,.1],[1047,.3,.32]]};
+function sfx(k){if(S.sound===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();(SEQ[k]||[]).forEach(([f,t,d])=>{const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+t;o.type='sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.18,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.start(t0);o.stop(t0+d+.05)})}catch(e){}}
+app.addEventListener('click',e=>{const b=e.target.closest('.opt[data-a=ans]');if(b)sfx(b.classList.contains('bad')?'bad':'ok')});
+
+/* ===== 디자인 v2 도우미 ===== */
+const mascotSvg=()=>`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 22c-4-9-16-10-19-2 7-1 14 0 19 5z" class="leaf"/><path d="M40 22c4-9 16-10 19-2-7-1-14 0-19 5z" class="leaf"/><path d="M40 24c-17 0-26 14-26 28 0 13 11 23 26 23s26-10 26-23c0-14-9-28-26-28z" class="seed-body"/><circle cx="31" cy="50" r="3.6" class="seed-dark"/><circle cx="49" cy="50" r="3.6" class="seed-dark"/><circle cx="25" cy="58" r="4" class="seed-cheek"/><circle cx="55" cy="58" r="4" class="seed-cheek"/><path d="M34 58q6 6 12 0" fill="none" stroke="#3a2a18" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+const mascotSay=(t,sm)=>`<div class="mascot${sm?' sm':''}">${mascotSvg()}<p class="bub">${t}</p></div>`;
+const confetti=()=>{const c=['#ffc928','#ff8fa3','#79c56c','#6ab7ff','#ff9a52'];return `<div class="confetti" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*4.7+3)%100}%;background:${c[i%5]};animation-delay:${(i%7)*.12}s"></i>`).join('')}</div>`};
+const weekInfo=()=>{
+ const off=new Date().getTimezoneOffset()*6e4,wk=t=>Math.floor((Math.floor((t-off)/864e5)+3)/7),set=new Set();
+ S.players.forEach(p=>p.log.forEach(l=>{if(l.d)set.add(wk(l.d))}));S.fam.refl.forEach(e=>{if(e.d)set.add(wk(e.d))});
+ const cur=wk(Date.now()),done=set.has(cur);let n=0,k=done?cur:cur-1;while(set.has(k)){n++;k--}
+ return {n,done,msg:done?'이번 주에도 씨앗이 자랐어요! 더 해도 좋아요.':n?`${n}주째 이어 오고 있어요. 이번 주 한 걸음만 해 볼까요?`:'말할수록 씨앗이 자라요. 오늘은 누가 연습할까요?'};
+};
+const DMETA={ele:['🛗'],two:['2️⃣'],grp:['🧺'],gen:['🔍'],rea:['⚖️'],evi:['🗂️'],qmk:['❓'],map:['🌿'],foul:['🔔'],sum:['📝'],rst:['👂'],ally:['🤝'],test2:['🎖️'],reb:['🛡️'],evd:['📚'],test:['🏅']};
+const TMETA={sw:'🔄',al:'📖',pr:'📜',tk:'💬',rf:'🪞',vt:'🗳️',sp:'✂️',bk:'🙈',tn:'🤝',as:'📏'};
+const lastDone=(p,d)=>{const i=p.log.findIndex(l=>l.drill===d.name);return i<0?1e9:i};
+const recommend=(p,locked,open)=>{
+ if(open&&!p.passed)return DRILLS.find(d=>d.id==='test');
+ let best=null,bs=-1;DRILLS.forEach(d=>{if(d.id==='test'||d.id==='test2'||locked(d))return;const sc=lastDone(p,d);if(sc>bs){bs=sc;best=d}});
+ return best;
+};
+
+const wkOf=t=>Math.floor((Math.floor((t-new Date().getTimezoneOffset()*6e4)/864e5)+3)/7);
+const quests=()=>{const cur=wkOf(Date.now()),logs=S.players.flatMap(p=>p.log).filter(l=>l.d&&wkOf(l.d)===cur),fam=[...S.fam.refl,...S.fam.tours,...S.fam.votes,...S.fam.maps].filter(e=>e.d&&wkOf(e.d)===cur).length;
+ return [['🎤','연습 한 번 하기',logs.length>=1],['⭐','별 3개 모으기',logs.reduce((a,l)=>a+(l.n||0),0)>=3],['👨‍👩‍👦','함께 모드 한 번',fam>=1]]};
+function lobby(o){
+ stop();armed=false;
+ const w=weekInfo(),q=quests(),qd=q.filter(x=>x[2]).length,total=S.players.reduce((a,p)=>a+p.stars,0);
+ app.innerHTML=`<section class="lobby" data-tab="home" data-view="lob">
+ <div class="sky" aria-hidden="true"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i></div>
+ <div class="hud"><span class="pill" role="status" aria-label="주간 연속 ${w.n}주">🌱 ${w.n?`${w.n}주 연속`:'새 시작'}</span><span class="pill gold" aria-label="모은 별 ${total}개">⭐ ${total}</span><button class="snd" data-a="snd" aria-pressed="${S.sound!==false}" aria-label="소리 효과">${S.sound!==false?'🔊':'🔇'}</button></div>
+ <div class="logo"><h1><span class="l1">말씨앗</span><span class="l2">토론 연습</span></h1></div>
+ <div class="mascot big">${mascotSvg()}<p class="bub">${w.msg}</p></div>
+ <div class="stage"><div class="players">${S.players.map((p,i)=>{const on=i===S.cur,g=Math.min(1,p.stars/GOAL);return `<button class="pl${on?' on':''}" data-a="sel" data-i="${i}" aria-pressed="${on}">${on?'<span class="arrow" aria-hidden="true">▼</span>':''}<span class="isl">${seed(p.stars,p.passed)}</span><span class="plate"><span class="nm">${esc(p.name)}</span><span class="lvl">${LV(p)}</span></span><span class="xp" aria-hidden="true"><i style="width:${p.passed?100:Math.max(8,g*100)}%"></i></span><span class="gp">⭐ ${p.stars}</span></button>`}).join('')}</div></div>
+ <div class="cta"><button class="play" data-a="play">▶ 놀러 가기<small>${esc(P().name)}</small></button><button class="play blue" data-a="tog">👨‍👩‍👦 함께 놀기</button></div>
+ <div class="qbox"><div class="qh"><b>이번 주 퀘스트</b><span>${qd}/3</span></div><div class="qs">${q.map(x=>`<div class="qc${x[2]?' ok':''}"><span class="qi" aria-hidden="true">${x[2]?'✅':x[0]}</span><span>${x[1]}</span></div>`).join('')}</div><p class="note qn">${qd===3?'이번 주 퀘스트를 모두 해냈어요! 🎉':'쉬어도 괜찮아요. 하고 싶을 때 해요.'}</p></div>
+ <p class="ver">${APP_VER}</p><div class="mini"><button data-a="vw">처음 화면</button><button data-a="rec">📊 기록 · 이름 바꾸기</button><button data-a="par">🔒 어른 전용</button></div></section>`;
+ H={sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');lobby()},play:menu,rec:record,tog:together,par:parent,vw:()=>{S.hv='one';save();sfx('ok');home()},snd:()=>{S.sound=S.sound===false;save();if(S.sound)sfx('ok');lobby()}};
+}
+
+
+/* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
+const APP_VER='말씨앗 토론 연습 v39 · 2026-12-02';const KEEP={};let popId=null;
+const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
+
+const UNITS=[
+ {t:'말하기 근육',n:'L1',c:'#4F46E5',d:'#3730A3',ids:['ele','two','grp'],s:'결론부터, 이유와 함께 또박또박'},
+ {t:'생각 근육',n:'L1',c:'#06B6D4',d:'#0E7490',ids:['gen','rea','evi','qmk','map','foul','test'],s:'토론거리·이유·증거를 알아보고 승급'},
+ {t:'우군 만들기',n:'L2',c:'#F43F7A',d:'#BE185D',ids:['sum','rst','ally','test2'],s:'들어 주고 인정하며 내 편 만들기'},
+ {t:'말나무',n:'L3',c:'#10B964',d:'#047857',ids:['reb','evd'],s:'받아치고 근거를 대며 말하기'}];
+const XS=[0,46,72,46,0,-46,-72,-46];
+const lockWhy=(p,d)=>{const open=p.stars>=GOAL||p.passed;
+ if(d.id==='test2'&&p.passed2)return '';
+ if(d.id==='test'&&!open)return `별 ${GOAL-p.stars}개를 더 모으면 열려요`;
+ if(d.lv===2&&!p.passed)return '승급 시험을 통과하면 열려요';
+ if(d.lv===3&&!p.passed2)return 'L2 승급 시험을 통과하면 열려요';
+ return ''};
+function pathHome(o){
+ stop();armed=false;if(o!==KEEP)popId=null;
+ const p=P(),w=weekInfo(),q=quests(),qd=q.filter(x=>x[2]).length,total=S.players.reduce((a,x)=>a+x.stars,0),open=p.stars>=GOAL||p.passed;
+ const doneOf=d=>d.id==='test'?p.passed:d.id==='test2'?p.passed2:lastTs(p,d)>0;
+ const why=d=>lockWhy(p,d);
+ const all=UNITS.flatMap(u=>u.ids.map(id=>DRILLS.find(x=>x.id===id)));
+ const cur=all.find(d=>!why(d)&&!doneOf(d))||recommend(p,d=>!!why(d),open)||all[0];
+ const pop=(d,x,L,dn)=>{const t2=d.id==='test2'&&p.passed2;
+  return `<div class="pop${L?' lk':''}" style="--x:${x}px"><b>${d.name}</b><span>${d.sub}</span>${L?`<em>🔒 ${L}</em>`:t2?'<em>이미 L3 말나무예요!</em>':`<small>예) ${d.ex}</small><button class="gb" data-a="go" data-id="${d.id}">${dn?'다시 연습하기':'시작!'}</button>`}</div>`};
+ const body=UNITS.map((u,ui)=>{
+  const ds=u.ids.map(id=>DRILLS.find(x=>x.id===id)),ul=why(ds[0]),udone=ds.filter(doneOf).length;
+  const rows=ds.map((d,k)=>{
+   const x=XS[k%8],L=why(d),dn=doneOf(d),isC=d===cur,st=L?'lk':dn?'dn':isC?'cu':'op',big=d.id==='test'||d.id==='test2';
+   const state=L?'잠김':dn?'완료':isC?'지금 할 차례':'열림';
+   return `<div class="pr" style="--x:${x}px"><button class="nd ${st}${big?' big':''}"${isC?' id="curnd"':''} data-a="node" data-id="${d.id}" aria-label="${d.name}, ${state}">${L?'🔒':DMETA[d.id][0]}${dn?'<i class="ck" aria-hidden="true">✓</i>':''}</button></div>${(popId||cur.id)===d.id?pop(d,x,L,dn):''}`}).join('');
+  return `<section class="un${ul?' lk':''}" style="--c:${u.c};--cd:${u.d}"><div class="ub"><div><small>단원 ${ui+1} · ${u.n}</small><b>${u.t}</b><span>${ul?'🔒 '+ul:esc(u.s)}</span></div><i aria-label="${udone}/${ds.length}">${udone}/${ds.length}</i></div>${rows}</section>`}).join('');
+ app.innerHTML=`<section class="pth" data-tab="home" data-view="pth">
+ <div class="ptop"><button class="sb back2" data-a="vw" aria-label="처음 화면으로">←</button><div class="kids">${S.players.map((x,i)=>{const on=i===S.cur,g=x.passed?100:Math.max(6,Math.min(1,x.stars/GOAL)*100);return `<button class="kc${on?' on':''}" data-a="sel" data-i="${i}" aria-pressed="${on}"><span class="ks" aria-hidden="true">${seed(x.stars,x.passed)}</span><span class="kt"><b>${esc(x.name)}</b><i><u style="width:${g}%"></u></i></span></button>`}).join('')}</div><span class="hp" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
+ ${dayCard(p)}<p class="pq">이번 주 퀘스트 ${qd}/3${w.n?` · ${w.n}주 연속`:''}</p>
+ ${body}
+ <div class="pend"><p class="ver">${APP_VER}</p><p class="note">${qd===3?'이번 주 퀘스트를 모두 해냈어요! 🎉':'쉬어도 괜찮아요. 하고 싶을 때 해요.'}</p><div class="mini"><button data-a="snd" aria-pressed="${S.sound!==false}">${S.sound!==false?'🔊 소리 켜짐':'🔇 소리 꺼짐'}</button><button data-a="vw">처음 화면</button><button data-a="rec">기록 · 이름</button><button data-a="par">어른 전용</button></div></div>
+ <button class="fcur" data-a="cur" hidden>📍 지금 할 차례</button></section>`;
+ H={dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');pathHome()},
+  node:b=>{const id=b.dataset.id;popId=(popId||cur.id)===id&&popId?null:id;sfx('ok');pathHome(KEEP)},
+  go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=why(d);if(L){toast(L);return}if(d.id==='test2'&&p.passed2){toast('이미 L3 말나무예요!');return}d.run()},
+  cur:()=>{const el=document.getElementById('curnd');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
+  vw:()=>{S.hv='one';save();sfx('ok');home()},rec:record,par:parent,
+  snd:()=>{S.sound=S.sound===false;save();if(S.sound)sfx('ok');pathHome(KEEP)}};
+ try{const el=document.getElementById('curnd'),f=app.querySelector('.fcur');
+  if(el&&f&&window.IntersectionObserver)new IntersectionObserver(es=>{f.hidden=es[0].isIntersecting}).observe(el);
+  if(o!==KEEP&&el&&el.getBoundingClientRect().top>innerHeight*.7&&el.scrollIntoView)requestAnimationFrame(()=>el.scrollIntoView({block:'center'}))}catch(e){}
+}
+
+/* ===== 처음 화면(기본): 오늘의 연습 하나만 ===== */
+function homeOne(){
+ stop();armed=false;popId=null;
+ const p=P(),w=weekInfo(),q=quests(),qd=q.filter(x=>x[2]).length,total=S.players.reduce((a,x)=>a+x.stars,0),open=p.stars>=GOAL||p.passed;
+ const all=UNITS.flatMap(u=>u.ids.map(id=>DRILLS.find(x=>x.id===id)));
+ const done=d=>d.id==='test'?p.passed:d.id==='test2'?p.passed2:lastTs(p,d)>0;
+ const base=all.find(d=>!lockWhy(p,d)&&!done(d))||recommend(p,d=>!!lockWhy(p,d),open)||all[0];
+ let cur=base,review=false;
+ if(p.log.length%4===3){const old=all.filter(d=>d.id!=='test'&&d.id!=='test2'&&!lockWhy(p,d)&&lastTs(p,d)>0&&Date.now()-lastTs(p,d)>7*864e5).sort((a,b)=>lastTs(p,a)-lastTs(p,b))[0];if(old&&old!==base){cur=old;review=true}}
+ const u=UNITS.find(x=>x.ids.includes(cur.id)),nd=all.filter(done).length;
+ app.innerHTML=`<section class="pth one" data-tab="home" data-view="pth" style="--c:${u.c};--cd:${u.d}">
+ <div class="ptop"><div class="kids">${S.players.map((x,i)=>{const on=i===S.cur,g=x.passed?100:Math.max(6,Math.min(1,x.stars/GOAL)*100);return `<button class="kc${on?' on':''}" data-a="sel" data-i="${i}" aria-pressed="${on}"><span class="ks" aria-hidden="true">${seed(x.stars,x.passed)}</span><span class="kt"><b>${esc(x.name)}</b><i><u style="width:${g}%"></u></i></span></button>`}).join('')}</div><span class="hp" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
+ ${dayCard(p)}
+ <div class="cen"><div class="bigseed" aria-hidden="true">${seed(p.stars,p.passed)}</div>
+ <p class="lv">${LV(p)}</p>
+ <div class="dots" role="img" aria-label="연습 ${nd}/${all.length}개 해 봤어요">${all.map(d=>`<i class="${done(d)?'d':d===base?'c':''}"></i>`).join('')}</div>
+ <p class="lab">${review?'복습 연습':'오늘의 연습'}</p><h2>${cur.name}</h2><p class="sub">${cur.sub}</p><p class="ex">예) ${cur.ex}</p>
+ <button class="gb big" data-a="go" data-id="${cur.id}">시작!</button></div>
+ <p class="pq">${qd===3?'이번 주 퀘스트 모두 완료! 🎉':`이번 주 퀘스트 ${qd}/3`}${w.n?` · ${w.n}주 연속`:''}</p>
+ <div class="alt"><button data-a="menu2">다른 연습 고르기</button><button data-a="path">길 전체 보기</button><button class="w" data-a="swh">🔄 입장 바꿔 말하기 · 따로 연습</button></div><details class="more"><summary>설정 · 어른</summary><div class="mini"><button data-a="snd" aria-pressed="${S.sound!==false}">${S.sound!==false?'🔊 소리 켜짐':'🔇 소리 꺼짐'}</button><button data-a="lob">로비 보기</button><button data-a="par">어른 전용</button></div><p class="ver">${APP_VER}</p></details></section>`;
+ H={dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');homeOne()},
+  go:()=>{const L=lockWhy(p,cur);if(L){toast(L);return}if(cur.id==='test2'&&p.passed2){toast('이미 L3 말나무예요!');return}cur.run()},
+  menu2:menu,swh:soloHub,path:()=>{S.hv='path';save();sfx('ok');home()},lob:()=>{S.hv='lob';save();sfx('ok');home()},par:parent,
+  snd:()=>{S.sound=S.sound===false;save();if(S.sound)sfx('ok');homeOne()}};
+}
+const home=o=>S.hv==='lob'?lobby(o):S.hv==='path'?pathHome(o):homeOne(o);
+
+const DRILLS=[
+ {id:'ele',name:'엘리베이터 30초',sub:'결론 → 왜냐하면 → 다시 결론',ex:'떡볶이! 매콤해서 좋아. 그래서 떡볶이가 최고야.',run:()=>speakDrill(ELE)},
+ {id:'two',name:'이유 숫자 붙이기',sub:'"이유는 두 가지야"',ex:'여름이 좋아. 이유는 두 가지야. 첫째 수영, 둘째 방학.',run:()=>speakDrill(TWO)},
+ {id:'grp',name:'묶어 말하기',sub:'낱말 9개를 세 묶음으로',ex:'크게 세 종류야. 첫째는 과일 묶음이야.',run:()=>speakDrill(GRP)},
+ {id:'gen',name:'토론거리 판별',sub:'사실? 취향? 토론거리?',ex:'"하루는 24시간" → 사실 / "숙제는 줄여야 한다" → 토론거리',run:()=>mcq(GEN)},
+ {id:'rea',name:'이유만 평가하기',sub:'동의 말고 이유만 봐요',ex:'"게임은 30분만. 눈이 아프거든" → 좋은 이유',run:()=>mcq(REA)},
+ {id:'evi',name:'증거 카드',sub:'어느 편에 도움이 될까?',ex:'"단 음료는 이가 썩기 쉬워요" → 반대 쪽에 도움',run:()=>mcq(EVI)},
+ {id:'qmk',name:'질문 만들기',sub:'사실 · 이유 · 가정 질문',ex:'"만약 우산을 못 빌렸다면?" → 가정 질문',run:()=>qmake()},
+ {id:'map',name:'논증 지도',sub:'주장 · 이유 · 반박 · 내 답',ex:'주장 → 이유 둘 → 반박 하나 → 내 답',run:()=>amap()},
+ {id:'sum',lv:2,name:'요약하기',sub:'핵심 한 문장 고르기',ex:'긴 이야기 → 이유와 결과를 묶은 한 문장',run:()=>mcq(SUMM)},
+ {id:'rst',lv:2,name:'들었어',sub:'상대 말 바꿔 말하기',ex:'네 말은 걸어가는 게 좋다는 거지?',run:()=>speakDrill(RST)},
+ {id:'ally',lv:2,name:'우군 만들기',sub:'들었어→맞아→그런데→그럼 같이',ex:'맞아, 쉬는 건 중요해. 그럼 30분만 같이 할까?',run:()=>speakDrill(ALLY)},
+ {id:'test2',lv:2,name:'L2 승급 시험',sub:'세 가지를 무작위로 한 번씩 · 모두 만점이면 L3',ex:'요약하기 3문제 · 들었어 · 우군 만들기를 모두 만점으로',run:()=>test2()},
+ {id:'reb',lv:3,name:'반박 받아치기',sub:'맞아 → 그런데로 답하기',ex:'맞아, 재밌긴 해. 그런데 오래 하면 눈이 아파. 그래서 30분이 좋아.',run:()=>speakDrill(REB)},
+ {id:'evd',lv:3,name:'근거 대기',sub:'이유 + 예 + 출처, 어른이 도와주는 질문',ex:'게임은 30분만! 눈이 아프거든. 예를 들면 오래 하면 눈이 뻑뻑해져. 이건 보건 선생님께 들었어.',run:()=>evid()},
+ {id:'foul',name:'반칙 벨 퀴즈',sub:'이 말에 반칙이 있을까?',ex:'"그냥 좋아" → 이유가 없는 반칙',run:()=>quiz()},
+ {id:'test',name:'승급 시험',sub:'별 15개면 열려요',ex:'엘리베이터 30초를 3번, 매번 체크 3개를 모두 받기',run:()=>test()}];
+
+/* ===== L2 말새싹 ===== */
+const SUMM={title:'요약하기',how:'이야기를 읽고 핵심을 가장 잘 담은 한 문장을 골라요.',
+ show:f=>`<div class="topic quote">${esc(f.t)}</div><ol class="log" style="margin-top:12px"><li><span>가</span>${esc(f.x)}</li><li><span>나</span>${esc(f.y)}</li><li><span>다</span>${esc(f.z)}</li></ol>`,
+ opts:[['a','가'],['b','나'],['c','다']],items:[
+ {t:'민준이는 아침마다 강아지와 공원을 한 바퀴 돌아요. 비가 오는 날에도 우비를 입고 나가요. 강아지가 산책을 아주 좋아하기 때문이에요.',x:'민준이는 강아지가 산책을 좋아해서 매일 아침 함께 걸어요.',y:'민준이는 우비를 가지고 있어요.',z:'공원에는 강아지가 많아요.',k:'a',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'우리 반은 쉬는 시간에 교실에서 책을 읽기로 했어요. 운동장이 너무 더웠기 때문이에요. 물을 마시며 쉬는 아이도 있었어요.',x:'우리 반은 책을 많이 읽는 반이에요.',y:'더워서 우리 반은 쉬는 시간에 교실에서 쉬기로 했어요.',z:'물은 시원할수록 좋아요.',k:'b',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'분리배출을 하면 쓰레기를 다시 쓸 수 있어요. 병과 종이는 새 물건으로 바뀌어요. 그래서 우리 동네는 분리배출 요일을 정했어요.',x:'병은 깨지기 쉬워요.',y:'종이는 나무로 만들어요.',z:'다시 쓰려고 우리 동네는 분리배출 요일을 정했어요.',k:'c',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'지아는 줄넘기를 처음에 열 번도 못 넘었어요. 매일 십 분씩 연습했더니 한 달 뒤에는 오십 번을 넘었어요.',x:'지아는 매일 연습해서 줄넘기를 훨씬 잘하게 됐어요.',y:'줄넘기는 어려운 운동이에요.',z:'지아는 한 달에 오십 번 넘었어요.',k:'a',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'도서관에서는 조용히 해야 해요. 다른 사람이 책을 읽고 있기 때문이에요. 이야기할 일이 있으면 밖에서 해요.',x:'도서관에는 책이 많아요.',y:'읽는 사람을 위해 도서관에서는 조용히 하고 이야기는 밖에서 해요.',z:'밖에서는 이야기해도 돼요.',k:'b',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'우리 집 화분은 햇빛이 드는 창가에 두었어요. 그랬더니 잎이 초록색으로 진해지고 새 잎도 났어요.',x:'화분 물은 아침에 줘요.',y:'잎은 원래 초록색이에요.',z:'햇빛 드는 창가에 두니 화분이 잘 자랐어요.',k:'c',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'형은 동생에게 자전거를 가르쳐 주었어요. 처음에는 넘어졌지만 형이 뒤에서 잡아 주어서 동생은 곧 혼자 탈 수 있었어요.',x:'형이 도와줘서 동생이 자전거를 탈 수 있게 됐어요.',y:'동생은 자주 넘어져요.',z:'형은 자전거를 잘 타요.',k:'a',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'급식 시간에 줄을 서지 않고 뛰어가면 부딪혀서 다칠 수 있어요. 그래서 우리 학교는 한 줄로 걷기로 약속했어요.',x:'급식은 맛있어요.',y:'다치지 않으려고 급식 줄은 한 줄로 걷기로 했어요.',z:'우리 학교는 약속이 많아요.',k:'b',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'서하네 반은 화단에 꽃씨를 심었어요. 날마다 물을 주었더니 2주 뒤에 싹이 났어요. 서하는 싹을 보고 아주 기뻐했어요.',x:'서하네 반은 꽃씨에 날마다 물을 주어서 싹이 났어요.',y:'서하는 꽃을 좋아해요.',z:'화단은 학교 앞에 있어요.',k:'a',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'준우는 시험 전날 늦게까지 놀았어요. 다음 날 졸려서 문제를 제대로 읽지 못했어요. 준우는 다음에는 일찍 자기로 했어요.',x:'시험은 어려워요.',y:'준우는 친구가 많아요.',z:'준우는 늦게까지 놀아서 졸렸고, 다음에는 일찍 자기로 했어요.',k:'c',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'우리 동네 놀이터 그네가 고장 났어요. 다친 친구는 없었어요. 구청에 알렸더니 이틀 뒤에 고쳐 주었어요.',x:'그네는 놀이터에서 인기가 많아요.',y:'고장 난 그네를 알렸더니 이틀 뒤에 고쳐졌어요.',z:'구청은 놀이터 옆에 있어요.',k:'b',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'하은이는 동생과 블록을 서로 쓰겠다고 다투었어요. 엄마가 번갈아 쓰자고 하자 둘은 웃으며 같이 놀았어요.',x:'번갈아 쓰기로 하자 하은이와 동생의 다툼이 풀렸어요.',y:'하은이는 블록을 많이 가지고 있어요.',z:'엄마는 블록을 좋아해요.',k:'a',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'체육 시간에 비가 와서 운동장에 나갈 수 없었어요. 그래서 선생님은 체육관에서 피구를 하기로 했어요.',x:'체육관은 운동장보다 넓어요.',y:'선생님은 피구를 좋아해요.',z:'비가 와서 체육 시간에 체육관에서 피구를 하기로 했어요.',k:'c',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'소율이는 책을 빌리고 반납일을 잊어서 열흘 늦게 돌려주었어요. 그래서 한 주 동안 책을 빌릴 수 없었어요. 소율이는 달력에 반납일을 적기로 했어요.',x:'소율이는 책을 좋아해요.',y:'반납이 늦어 책을 못 빌렸고, 소율이는 반납일을 적기로 했어요.',z:'도서관에는 달력이 있어요.',k:'b',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'아빠는 주말마다 가족과 산책을 해요. 걸으면서 이야기하면 서로의 하루에 있었던 일을 더 많이 알게 돼요.',x:'산책은 주말에만 할 수 있어요.',y:'아빠는 걷는 걸 좋아해요.',z:'가족과 걸으며 이야기하면 서로의 하루를 더 알게 돼요.',k:'c',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'},
+ {t:'현우네 모둠은 발표 준비를 나눠서 했어요. 한 명은 자료, 한 명은 그림, 한 명은 말하기를 맡아서 일이 빨리 끝났어요.',x:'현우네 모둠은 그림을 잘 그려요.',y:'현우네 모둠은 일을 나눠서 발표 준비가 빨리 끝났어요.',z:'발표는 어려운 일이에요.',k:'b',b:'핵심은 이야기의 이유와 결과를 한 문장으로 묶은 것이에요. 나머지는 일부 내용이거나 이야기에 없는 말이에요.'}]};
+const HEARD=['나는 학교에 갈 때 걸어가는 게 좋아. 걸으면서 친구를 만날 수 있거든.','나는 방학이 길면 좋겠어. 여행도 가고 늦잠도 잘 수 있으니까.','나는 숙제를 저녁에 하는 게 좋아. 낮에는 놀고 싶거든.','나는 반장이 되고 싶어. 친구들 이야기를 잘 들어 줄 수 있어.','나는 주말에 집에 있고 싶어. 쉬어야 월요일에 힘이 나.','나는 고양이가 더 좋아. 조용하고 혼자서도 잘 지내거든.'];
+const RST={name:'들었어',how:'어른이 읽어 준 말을 "네 말은 ~라는 거지?"로 바꿔 말해요. 내 생각은 섞지 않아요.',think:5,speak:20,
+ topic:()=>pick(HEARD),say:t=>t,show:t=>`<div class="topic quote">어른이 천천히 읽어 주세요<br><small class="note">${esc(t)}</small></div>`,
+ hints:[[0,'네 말은…'],[8,'핵심 + 이유를 넣어요'],[15,'맞는지 물어봐요: ~라는 거지?']],
+ checks:['"네 말은 ~라는 거지?"로 시작했다','주장과 이유를 둘 다 말했다','내 생각을 섞지 않았다']};
+const REBS=[
+{c:'게임은 하루 30분만 해야 해.',r:'30분은 너무 짧아. 게임이 재밌는데 왜 못 해?'},
+{c:'쉬는 시간에는 교실에서 책을 읽자.',r:'쉬는 시간엔 운동장에서 뛰어놀아야지. 책은 수업 때 읽잖아.'},
+{c:'용돈은 매주 받는 게 좋아.',r:'필요할 때 바로 받는 게 더 편하잖아.'},
+{c:'강아지가 고양이보다 키우기 좋아.',r:'강아지는 산책을 시켜야 해서 너무 힘들어.'},
+{c:'숙제는 조금 줄이면 좋겠어.',r:'숙제를 안 하면 공부를 못하게 될 거야.'},
+{c:'급식은 남기지 않고 먹어야 해.',r:'먹기 싫은 걸 억지로 먹는 건 좋지 않아.'},
+{c:'주말에는 가족이 같이 산책하자.',r:'주말엔 집에서 쉬는 게 제일 좋아.'},
+{c:'우리 반 규칙은 같이 정해야 해.',r:'규칙은 선생님이 정하는 게 빠르고 편해.'},
+{c:'점심시간에 친구와 같이 앉아서 먹고 싶어.',r:'자리는 번호대로 앉는 게 공평하잖아.'},
+{c:'청소는 돌아가며 하는 게 좋아.',r:'청소는 잘하는 사람이 하면 더 깨끗해져.'},
+{c:'학교에 올 때 가방은 가볍게 챙기자.',r:'혹시 필요할지 모르니까 다 가져와야 해.'},
+{c:'새 친구가 오면 먼저 말을 걸어 주자.',r:'모르는 사람한테 말 거는 건 부담스러워.'},
+{c:'동생과 장난감은 번갈아 쓰자.',r:'내 장난감인데 왜 나눠 줘야 해?'},
+{c:'우리 집 저녁은 가끔 같이 만들어 먹자.',r:'만드는 건 어른이 하는 게 빠르고 안전해.'},
+{c:'쉬는 시간에 복도에서는 걸어 다니자.',r:'조금 뛰는 건 괜찮아. 어차피 금방 가잖아.'},
+{c:'책을 읽고 나면 한 줄 느낌을 적어 보자.',r:'읽는 것만 해도 힘든데 쓰기까지 하면 재미없어.'}];
+const REB={name:'반박 받아치기',how:'상대가 내 주장에 반박했어요. 이기려 하지 말고 "맞아 → 그런데" 순서로 답해요. 사람 말고 생각만 이야기해요.',think:15,speak:40,
+ topic:()=>pick(REBS),say:t=>`내 주장은 ${t.c} 상대의 반박은 ${t.r}`,
+ show:t=>`<div class="topic">내 주장: “${esc(t.c)}”<br>상대의 반박: “${esc(t.r)}”<div class="note" style="margin-top:6px">예) 맞아, 재밌긴 해. 그런데 오래 하면 눈이 아파. 그래서 30분이 좋아.</div></div>`,
+ hints:[[0,'맞아: 상대 말 중 맞는 부분'],[10,'그런데: 내 이유 하나'],[25,'그래서: 내 주장을 다시 한 번 말해요'],[33,'"어떻게 생각해?" 물어봐도 좋아요']],
+ checks:['"맞아"로 상대 말 중 맞는 부분을 인정했다','"그런데"로 내 이유를 말했다','사람이 아니라 생각만 이야기했다','끝에 내 주장을 다시 말했다']};
+const OPPO=['게임은 평일에도 해도 돼.','쉬는 시간에는 운동장에 꼭 나가야 해.','용돈은 필요할 때마다 받는 게 좋아.','숙제는 없어지면 좋겠어.','급식은 먹기 싫은 건 안 먹어도 돼.','주말 늦잠은 하루 종일 자도 돼.'];
+const ALLY={name:'우군 만들기',how:'반대 의견을 이기려 하지 말고 우군으로 만들어요. 들었어 → 맞아 → 그런데 → 그럼 같이.',think:15,speak:40,
+ topic:()=>pick(OPPO),show:t=>`<div class="topic">상대: "${esc(t)}"<div class="note" style="margin-top:6px">예) 네 말은 쉬고 싶다는 거지? 맞아, 쉬는 건 중요해. 그런데 오래 하면 눈이 아파. 그럼 30분만 같이 할까?</div></div>`,
+ hints:[[0,'들었어: 네 말은 ~라는 거지?'],[10,'맞아: 맞는 부분을 인정해요'],[20,'그런데: 내 생각 하나'],[30,'그럼 같이: 함께 정할 방법']],
+ checks:['상대 말을 먼저 바꿔 말했다','상대 말에서 맞는 부분을 인정했다','"그런데"로 내 생각을 말했다','"그럼 같이"로 함께 정할 방법을 말했다']};
+
+function menu(){
+ stop();const p=P(),open=p.stars>=GOAL||p.passed;
+ const locked=d=>(d.id==='test'&&!open)||(d.lv===2&&!p.passed)||(d.lv===3&&!p.passed2)||(d.id==='test2'&&p.passed2);
+ const rec=recommend(p,locked,open);
+ const card=d=>{const L=locked(d);return `<button class="dr${L?' lock':''}" data-a="go" data-id="${d.id}"${L?' aria-disabled="true"':''}><span class="ic" aria-hidden="true">${L?'🔒':DMETA[d.id][0]}</span><span class="tx"><b>${d.name}</b><span>${d.sub}</span><small class="ex">예) ${d.ex}</small></span></button>`};
+ const secs=[['🎤 말하기 근육',['ele','two','grp'],''],['🧠 생각 근육',['gen','rea','evi','qmk','map','foul'],''],['🤝 우군 만들기 · L2',['sum','rst','ally','test2'],'승급 시험을 통과하면 열려요'],['🌳 말나무 · L3',['reb','evd'],'L2 승급 시험을 통과하면 열려요'],['🏅 승급 시험',['test'],'']];
+ app.innerHTML=`<section class="band" data-tab="menu"><button class="back" data-a="home">← 처음으로</button>
+ <div class="me"><div>${seed(p.stars,p.passed)}</div><div><h2>${esc(p.name)}의 화분</h2>
+ <p>${p.passed2?'승급 성공! 지금은 L3 말나무예요.':p.passed?'지금은 L2 말새싹이에요. L2 승급 시험에 도전해 봐요!':open?'승급 시험이 열렸어요!':`승급 시험까지 별 ${GOAL-p.stars}개`}</p>
+ <div class="meter"><i style="width:${Math.min(100,p.stars/GOAL*100)}%"></i></div></div></div>
+ ${rec?`<button class="next" data-a="go" data-id="${rec.id}"><span class="ic" aria-hidden="true">${DMETA[rec.id][0]}</span><span><small>오늘의 한 걸음</small><b>${rec.name}</b><small>${rec.sub}</small></span><span class="go">시작 ▶</span></button>`:''}
+ <h3 class="sh">🔄 입장 바꾸기 · 따로 연습</h3><div class="drills"><button class="dr" data-a="swh"><span class="ic" aria-hidden="true">🔄</span><span class="tx"><b>입장 바꿔 말하기</b><span>연습 ${swp(p).tot}번 · 부모님 확인 ${p.sw.v}번</span><small class="ex">예) 내 입장 → 반대편 입장 → "그럼 같이 ~"</small></span></button></div>
+ ${secs.map(([t,ids,why])=>{const ds=ids.map(id=>DRILLS.find(d=>d.id===id));const all=ds.every(locked)&&why;return `<h3 class="sh">${t}</h3>${all?`<p class="note">🔒 ${why}</p>`:`<div class="drills">${ds.map(card).join('')}</div>`}`}).join('')}</section>`;
+ H={home,swh:soloHub,go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id);if(d.id==='test'&&!open){toast('별 15개를 모으면 열려요');return}if(d.lv===2&&!p.passed){toast('승급 시험을 통과하면 열려요');return}if(d.lv===3&&!p.passed2){toast('L2 승급 시험을 통과하면 열려요');return}if(d.id==='test2'&&p.passed2){toast('이미 L3 말나무예요!');return}d.run()}};
+}
+
+function speakDrill(o,fin){
+ let topic=o.topic();
+ const shown=t=>o.show?o.show(t):`<div class="topic">${esc(t)}</div>`;
+ const show=()=>{
+  stop();
+  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(o.name)}</h2><p class="how">${esc(o.how)}</p>${shown(topic)}
+  <div class="row"><button class="btn ghost" data-a="tts">읽어 주기</button>${fin?'':'<button class="btn ghost" data-a="nxt">다른 질문</button>'}<button class="btn" data-a="start">시작 · 생각 ${o.think}초</button></div></section>`;
+  H={menu,tts:()=>say(o.say?o.say(topic):topic),nxt:()=>{topic=o.topic();show()},
+   start:()=>count(o.think,'생각하는 시간',null,shown(topic),()=>count(o.speak,'말하는 시간',o.hints,shown(topic),()=>check(o.checks,n=>fin?fin(n):result(n,o.name,()=>speakDrill(o)))))};
+ };
+ show();
+}
+
+function count(sec,label,hints,topicHtml,next){
+ stop();let t=sec;const lock=skipLock;skipLock=0;const C=2*Math.PI*88;
+ app.innerHTML=`<section class="band center"><h2>${label}</h2><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" class="trk"/><circle id="arc" cx="100" cy="100" r="88" class="arc" stroke-dasharray="${C}" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg><b id="num" role="timer">${t}</b></div>
+ <p id="hint" class="hint" aria-live="polite">${hints?hints[0][1]:'키워드만 떠올려요'}</p>${topicHtml}<div class="row"><button class="btn" data-a="skip"${lock?' disabled':''}>${lock?'조금 더 말해 봐요':hints?'다 말했어요':'바로 말할래요'}</button></div></section>`;
+ const num=document.getElementById('num'),arc=document.getElementById('arc'),hint=document.getElementById('hint');
+ H={skip:()=>{stop();next()}};
+ timer=setInterval(()=>{
+  t--;if(sec>=20&&t<=5){const rg=app.querySelector('.ring');if(rg)rg.classList.add('warn')}if(lock&&sec-t>=sec*lock){const sb=app.querySelector('[data-a=skip]');if(sb&&sb.disabled){sb.disabled=false;sb.textContent=hints?'다 말했어요':'바로 말할래요'}}num.textContent=Math.max(t,0);arc.style.strokeDashoffset=C*(1-Math.max(t,0)/sec);
+  if(hints){const el=sec-t;let h=hints[0][1];for(const [s,x] of hints)if(el>=s)h=x;hint.textContent=h}
+  if(t<=0){stop();setTimeout(next,600)}
+ },1000);
+}
+
+function chkArr(checks,msg,done){
+ stop();const on=checks.map(()=>false);
+ app.innerHTML=`<section class="band"><h2>체크해 볼까요?</h2><p class="how">${esc(msg)}</p>
+ <div class="checks">${checks.map((c,i)=>`<button class="chk" data-a="tg" data-i="${i}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
+ <div class="row"><button class="btn" data-a="ok">확인</button></div></section>`;
+ H={tg:b=>{const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]))},ok:()=>done(on.slice())};
+}
+function check(checks,done){
+ stop();const on=checks.map(()=>false);
+ app.innerHTML=`<section class="band"><h2>잘했어요! 체크해 볼까요?</h2><p class="how">부모님(또는 스스로) 해낸 것을 눌러 주세요.</p>
+ <div class="checks">${checks.map((c,i)=>`<button class="chk" data-a="tg" data-i="${i}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
+ <div class="row"><button class="btn" data-a="ok">별 받기</button></div></section>`;
+ H={tg:b=>{const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]))},ok:()=>done(on.filter(Boolean).length)};
+}
+
+const STG=['씨앗','작은 싹','자라는 줄기','잎이 난 줄기','튼튼한 줄기'];
+const stg=p=>Math.max(0,Math.min(4,Math.floor(Math.min(p.stars,GOAL)/GOAL*5)));
+function result(n,name,again){
+ n=Math.min(3,n);const p=P(),b4=stg(p);award(n,name);const up=stg(p)>b4;
+ const msg=['괜찮아, 다음엔 더 잘할 수 있어!','좋아, 하나씩 늘려 가자!','거의 다 왔어!','완벽해!'][n];
+ app.innerHTML=`<section class="band center">${n===3||up?confetti():''}<div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h2>${msg}</h2>${mascotSay(up?'우와, 화분이 한 단계 자랐어요!':n?'오늘도 말씨앗이 쑥 자랐어요!':'쉬어 가도 괜찮아요. 다시 하면 돼요!',true)}<div class="mid${n?' grow':''}${up?' lvup':''}">${seed(p.stars,p.passed)}</div>${up?`<p class="lvmsg" role="status">🌱 ${STG[b4]} → ${STG[stg(p)]}</p>`:''}
+ <p>모은 별 ${p.stars}개${p.stars>=GOAL&&!p.passed?' · 승급 시험이 열렸어요!':''}</p>
+ <div class="row"><button class="btn ghost" data-a="menu">메뉴</button><button class="btn" data-a="again">한 번 더</button></div></section>`;
+ H={menu,again};
+}
+
+function quiz(){
+ stop();const qs=shuffle(FOULS).slice(0,5);let i=0,ok=0;
+ const q=()=>{
+  const f=qs[i];
+  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>반칙 벨 ${i+1}/5</h2><div class="prog" aria-hidden="true"><i style="width:${i/5*100}%"></i></div><p class="how">이 말에 반칙이 있을까요? 있으면 어떤 반칙일까요?</p>
+  <div class="topic quote">“${esc(f.t)}”</div><div class="opts">${OPTS.map(o=>`<button class="opt" data-a="ans" data-k="${o[0]}">${o[1]}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></section>`;
+  H={menu,tts:()=>say(f.t),ans:b=>{
+   const right=b.dataset.k===f.k;if(right)ok++;
+   app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k===f.k)x.classList.add('good');else if(x===b)x.classList.add('bad')});
+   document.getElementById('fb').innerHTML=`<div class="fb"><b>${right?'딩동댕!':'아쉬워요!'}</b>${f.k==='ok'?'':' 이렇게 바꿔 말해요.'}<span>${esc(f.b)}</span><button class="btn" data-a="nx">${i<4?'다음':'결과 보기'}</button></div>`;
+   H.nx=()=>{i++;if(i<5)q();else result(ok>=4?3:ok===3?2:ok>=1?1:0,'반칙 벨 퀴즈',quiz)};
+  }};
+ };
+ q();
+}
+
+function test(){
+ let round=0,pass=0;
+ const go=()=>speakDrill({...ELE,name:`승급 시험 ${round+1}/3`,how:'체크 3개를 모두 받으면 통과! 3번 모두 통과하면 승급해요. 녹음해 두면 좋아요.'},n=>{round++;if(n===3)pass++;if(round<3)go();else finish()});
+ const finish=()=>{
+  const p=P(),won=pass===3;if(won)p.passed=true;award(won?3:1,'승급 시험');
+  app.innerHTML=`<section class="band center"><div class="stars">${'★'.repeat(pass)}${'☆'.repeat(3-pass)}</div><h2>${won?'승급 성공! L2 말새싹이 되었어요':`${pass}번 통과! 조금만 더 연습해요`}</h2>
+  <div class="mid">${seed(p.stars,p.passed)}</div><p>${won?'이제 요약하기·들었어·우군 만들기가 열렸어요!':'엘리베이터 30초를 몇 번 더 하고 다시 도전해요.'}</p>
+  <div class="row"><button class="btn" data-a="menu">메뉴</button></div></section>`;
+  H={menu};
+ };
+ go();
+}
+
+function test2(){
+ const kinds=shuffle(['sum','rst','ally']);let round=0;const res=[];
+ const next=ok=>{res.push(ok);round++;if(round<3)go();else finish()};
+ const go=()=>{
+  const k=kinds[round],tag=`L2 시험 ${round+1}/3`;
+  if(k==='sum')mcq({...SUMM,title:`${tag} 요약하기 · 문제`},c=>next(c===3),3);
+  else{const o=k==='rst'?RST:ALLY;speakDrill({...o,name:`${tag} · ${o.name}`,how:`체크를 모두 받으면 이번 라운드 통과! 세 라운드를 모두 통과하면 L3로 승급해요. ${o.how}`},n=>next(n===o.checks.length))}
+ };
+ const finish=()=>{
+  const p=P(),pass=res.filter(Boolean).length,won=pass===3;if(won)p.passed2=true;award(won?3:1,'L2 승급 시험');
+  app.innerHTML=`<section class="band center"><div class="stars">${'★'.repeat(pass)}${'☆'.repeat(3-pass)}</div><h2>${won?'승급 성공! L3 말나무가 되었어요':`${pass}번 통과! 조금만 더 연습해요`}</h2>
+  <div class="mid">${seed(p.stars,p.passed)}</div><p>${won?'L3 메뉴 반박 받아치기와 근거 대기가 열렸어요!':'요약하기·들었어·우군 만들기를 몇 번 더 하고 다시 도전해요. 시험은 몇 번이든 볼 수 있어요.'}</p>
+  <div class="row"><button class="btn" data-a="menu">메뉴</button></div></section>`;
+  H={menu};
+ };
+ go();
+}
+
+/* ===== L3 근거 대기: 이유 + 예 + 출처, 어른이 던지는 도움 카드 ===== */
+const CLAIMS=[
+{c:'학교에 간식 시간이 있으면 좋겠어.',ex:'간식 시간이 있으면 좋아. 이유는 배가 고프면 집중이 어렵기 때문이야. 예를 들면 4교시에 배가 꼬르륵하면 수업이 안 들려. 이건 내가 직접 겪었어.'},
+{c:'우리 반에 식물을 키우면 좋겠어.',ex:'식물을 키우면 좋아. 이유는 교실이 푸근해지기 때문이야. 예를 들면 우리 집 화분을 보면 기분이 좋아져. 이건 내가 집에서 본 거야.'},
+{c:'책은 종이책으로 읽는 게 좋아.',ex:'종이책이 좋아. 이유는 눈이 덜 피곤하기 때문이야. 예를 들면 화면은 오래 보면 눈이 뻑뻑해. 이건 학교 보건 선생님께 들었어.'},
+{c:'주말에 한 시간은 가족이 같이 운동하면 좋겠어.',ex:'같이 운동하면 좋아. 이유는 몸이 튼튼해지기 때문이야. 예를 들면 같이 걸으면 이야기도 많이 하게 돼. 이건 지난 주말에 우리가 해 봤어.'},
+{c:'친구와 다툰 뒤에는 먼저 사과하는 게 좋아.',ex:'먼저 사과하는 게 좋아. 이유는 화가 더 커지지 않기 때문이야. 예를 들면 내가 먼저 미안하다고 했더니 금방 다시 놀았어. 이건 내가 겪은 일이야.'},
+{c:'급식 메뉴를 학생이 한 번씩 골라 보면 좋겠어.',ex:'골라 보면 좋아. 이유는 남기는 음식이 줄어들 수 있기 때문이야. 예를 들면 내가 고른 반찬은 더 맛있게 먹게 돼. 이건 내 경험이야.'},
+{c:'등교할 때 걸어가는 게 좋아.',ex:'걸어가는 게 좋아. 이유는 몸을 움직일 수 있기 때문이야. 예를 들면 걸으면서 친구를 만나 이야기도 해. 이건 내가 매일 보는 일이야.'},
+{c:'하루에 10분은 조용히 책 읽는 시간이 있으면 좋겠어.',ex:'조용한 독서 시간이 좋아. 이유는 마음이 차분해지기 때문이야. 예를 들면 읽고 나면 수업을 더 잘 듣게 돼. 이건 우리 반에서 해 본 적이 있어.'},
+{c:'학교 앞 횡단보도에서는 꼭 손을 들고 건너면 좋겠어.',ex:'손을 들고 건너면 좋아. 이유는 운전하는 분이 우리를 더 잘 보기 때문이야. 예를 들면 손을 들면 차가 먼저 멈춰 줘. 이건 학교 앞에서 내가 본 일이야.'},
+{c:'자기 전에 하루 중 좋았던 일 하나를 말해 보면 좋겠어.',ex:'좋았던 일을 말하면 좋아. 이유는 기분 좋게 잠들 수 있기 때문이야. 예를 들면 오늘 친구가 나를 도와준 일을 떠올리면 웃음이 나. 이건 내가 해 본 일이야.'},
+{c:'교실에서 쓰레기는 바로바로 버리면 좋겠어.',ex:'바로 버리면 좋아. 이유는 교실이 깨끗하게 유지되기 때문이야. 예를 들면 책상 밑에 종이가 없으면 물건 찾기가 쉬워. 이건 우리 반에서 내가 본 일이야.'},
+{c:'우리 가족은 휴대폰 없이 밥을 먹으면 좋겠어.',ex:'휴대폰 없이 먹으면 좋아. 이유는 서로 이야기를 더 많이 하기 때문이야. 예를 들면 지난번에 치워 뒀더니 오늘 있었던 일을 다 말했어. 이건 우리 집에서 해 본 일이야.'},
+{c:'친구가 틀렸을 때는 웃지 말고 도와주면 좋겠어.',ex:'도와주면 좋아. 이유는 틀린 친구가 창피하지 않기 때문이야. 예를 들면 내가 틀렸을 때 친구가 알려 줘서 고마웠어. 이건 내가 겪은 일이야.'},
+{c:'비 오는 날에는 우산을 미리 챙겨 두면 좋겠어.',ex:'미리 챙기면 좋아. 이유는 갑자기 비가 와도 젖지 않기 때문이야. 예를 들면 가방에 작은 우산이 있으면 걱정이 없어. 이건 내가 우산이 없어서 젖어 본 적이 있거든.'}];
+const HECKS=[['예를 들면?','"예를 들면 어떤 때야?"'],['출처는?','"그걸 어디서 알았어?"'],['왜 그래?','"왜 그렇게 생각해?"'],['정말 그래?','"모든 경우에 그럴까?"'],['다른 방법은?','"다른 방법도 있지 않을까?"']];
+const EVD={name:'근거 대기',how:'주장 → 이유 → 예 → 출처 순서로 말해요. 출처는 "내가 겪은 일", "책에서 읽었어", "선생님께 들었어"처럼 어디서 알았는지예요. 모르는 걸 아는 척하지 않아요.',think:15,speak:45,
+ topic:()=>pick(CLAIMS),say:t=>t.c,
+ show:t=>`<div class="topic">내 주장: “${esc(t.c)}”<div class="note" style="margin-top:6px">예) ${esc(t.ex)}</div></div>`,
+ hints:[[0,'주장을 먼저 말해요'],[8,'이유: 왜냐하면…'],[20,'예: 예를 들면…'],[33,'출처: 이건 …에서 알았어']],
+ checks:['주장 뒤에 이유를 말했다','"예를 들면"으로 예를 들었다','어디서 알았는지(출처)를 말했다','도움 카드에 화내지 않고 한 문장으로 답했다']};
+function evid(){
+ const o={...EVD};let topic=o.topic();
+ const shown=t=>o.show(t);
+ const show=()=>{
+  stop();
+  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(o.name)}</h2><p class="how">${esc(o.how)}</p>${shown(topic)}
+  <p class="note">말이 끝나면 어른이 도움 카드를 읽어 줘요. 틀리게 하려는 질문이 아니에요. 말을 더 단단하게 만드는 질문이에요.</p>
+  <div class="row"><button class="btn ghost" data-a="tts">읽어 주기</button><button class="btn ghost" data-a="nxt">다른 주장</button><button class="btn" data-a="start">시작 · 생각 ${o.think}초</button></div></section>`;
+  H={menu,tts:()=>say(o.say(topic)),nxt:()=>{topic=o.topic();show()},
+   start:()=>count(o.think,'생각하는 시간',null,shown(topic),()=>count(o.speak,'말하는 시간',o.hints,shown(topic),heck))};
+ };
+ const heck=()=>{
+  stop();const cards=shuffle(HECKS).slice(0,3),done=new Set();
+  app.innerHTML=`<section class="band"><h2>도움 카드 시간</h2><p class="how">어른이 카드를 하나 골라 눌러 읽어 주세요. 아이는 한 문장으로 답해요. 모르면 "그건 더 알아볼게"라고 말해도 좋아요.</p>
+  <div class="topic small">“${esc(topic.c)}”</div>
+  <div class="opts">${cards.map((c,i)=>`<button class="opt" data-a="hk" data-i="${i}"><b>${esc(c[0])}</b><br><span class="note">${esc(c[1])}</span></button>`).join('')}</div>
+  <p class="note" id="hc" aria-live="polite">카드를 하나 이상 던져 봐요 (0/3)</p>
+  <div class="row"><button class="btn" data-a="nx">답했어요 · 체크하기</button></div></section>`;
+  H={hk:b=>{const i=+b.dataset.i;say(cards[i][1].replace(/"/g,''));done.add(i);b.classList.add('good');document.getElementById('hc').textContent=`던진 카드 ${done.size}/3`},
+   nx:()=>{if(!done.size){toast('카드를 하나 이상 던져 봐요');return}check(o.checks,n=>result(n,o.name,evid))}};
+ };
+ show();
+}
+
+const WEEK=7*864e5,WKN=['이번 주','1주 전','2주 전','3주 전'];
+function recent4(p){
+ const now=Date.now(),b=[0,0,0,0];
+ p.log.forEach(l=>{const k=Math.floor((now-l.d)/WEEK);if(k>=0&&k<4)b[k]+=l.n});
+ const qs=S.fam.qlog.filter(q=>q.name===p.name&&now-q.d<4*WEEK),qc=t=>qs.filter(q=>q.t===t).length;
+ let as=null;for(let i=S.fam.assess.length-1;i>=0;i--){const e=S.fam.assess[i];if(e.name===p.name&&now-e.d<4*WEEK){as=e;break}}
+ const mx=Math.max(1,...b),tot=b.reduce((a,c)=>a+c,0);
+ const asTxt=as?`${as.phase} 측정지(${new Date(as.d).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}): ${strAvg(as.s).map((v,i)=>`${STR[i]} ${v.toFixed(1)}`).join(' · ')}`:'최근 4주 안에 한 측정지가 없어요. (함께 모드 → 사전·사후 측정지)';
+ return `<p class="sec">최근 4주 요약</p>
+ ${b.map((v,i)=>`<div class="rv"><span>${WKN[i]}</span><span style="flex:1;margin:0 8px;align-self:center"><span class="meter" style="display:block;margin:0"><i style="width:${v/mx*100}%"></i></span></span><b>별 ${v}개</b></div>`).join('')}
+ <p class="note">4주 동안 별 ${tot}개${tot?'':' · 이번 주부터 하나씩 모아 봐요'}</p>
+ <p>만든 질문 ${qs.length}개${qs.length?` (사실 ${qc('f')} · 이유 ${qc('r')} · 가정 ${qc('h')})`:''}</p>
+ <p class="note">${asTxt}</p>`;
+}
+function record(){
+ stop();
+ app.innerHTML=`<section class="band" data-tab="rec"><button class="back" data-a="home">← 처음으로</button><h2>기록</h2>
+ ${S.players.map((p,i)=>`<div class="recard"><label>이름<input id="nm${i}" value="${esc(p.name)}" maxlength="8"></label><p>별 ${p.stars}개 · ${LV(p)}</p>
+ ${(()=>{const c=S.fam.qlog.filter(q=>q.name===p.name).length;return c?`<p class="note">지금까지 만든 질문 ${c}개</p>`:''})()}${recent4(p)}<p class="sec">최근 기록</p><ol class="log">${p.log.slice(0,8).map(l=>`<li><span>${new Date(l.d).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}</span>${esc(l.drill)}<b>${'★'.repeat(l.n)||'–'}</b></li>`).join('')||'<li>아직 기록이 없어요</li>'}</ol></div>`).join('')}
+ <div class="row"><button class="btn" data-a="sv">이름 저장</button></div>
+ <p class="note">기록은 이 기기의 이 브라우저에만 저장돼요. 별 기록은 최근 60개까지만 남아요.</p></section>`;
+ H={home,sv:()=>{S.players.forEach((p,i)=>{const v=document.getElementById('nm'+i).value.trim();if(v)p.name=v});save();toast('이름을 저장했어요')}};
+}
+
+/* ===== 혼자 드릴: 토론거리 판별 · 이유만 평가하기 ===== */
+function mcq(cfg,fin,N){
+ N=N||5;stop();const qs=shuffle(cfg.items).slice(0,N);let i=0,ok=0;
+ const q=()=>{
+  const f=qs[i];
+  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${cfg.title} ${i+1}/${N}</h2><div class="prog" aria-hidden="true"><i style="width:${i/N*100}%"></i></div><p class="how">${cfg.how}</p>${cfg.show(f)}
+  <div class="opts">${cfg.opts.map(o=>`<button class="opt" data-a="ans" data-k="${o[0]}">${o[1]}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></section>`;
+  H={menu,ans:b=>{
+   const right=b.dataset.k===f.k;if(right)ok++;
+   app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k===f.k)x.classList.add('good');else if(x===b)x.classList.add('bad')});
+   document.getElementById('fb').innerHTML=`<div class="fb"><b>${right?'딩동댕!':'아쉬워요!'}</b><span>${esc(f.b)}</span><button class="btn" data-a="nx">${i<N-1?'다음':'결과 보기'}</button></div>`;
+   H.nx=()=>{i++;if(i<N)q();else if(fin)fin(ok);else result(ok>=4?3:ok===3?2:ok>=1?1:0,cfg.title,()=>mcq(cfg))};
+  }};
+ };
+ q();
+}
+const GEN={title:'토론거리 판별',how:'이 말은 어떤 말일까요? 토론은 찬성과 반대 모두 이유를 댈 수 있는 말로 해요.',show:f=>`<div class="topic quote">“${esc(f.t)}”</div>`,
+ opts:[['def','당연한 사실 · 반대할 수 없어요'],['taste','내 취향 · 사람마다 달라도 돼요'],['arg','토론거리 · 찬성도 반대도 이유가 있어요']],
+ items:[
+ {t:'고양이는 동물이다.',k:'def',b:'고양이가 동물이라는 건 정해진 사실이라 반대할 수 없어요.'},
+ {t:'하루는 24시간이다.',k:'def',b:'약속으로 정해진 사실이라 토론할 필요가 없어요.'},
+ {t:'삼각형은 변이 세 개다.',k:'def',b:'삼각형의 뜻 자체라서 반대할 수 없어요.'},
+ {t:'2 더하기 3은 5다.',k:'def',b:'계산으로 정해진 답이라 토론거리가 아니에요.'},
+ {t:'나는 초코맛 아이스크림이 제일 좋아.',k:'taste',b:'좋아하는 맛은 사람마다 달라서 누가 틀린 게 아니에요.'},
+ {t:'빨간색이 예쁘다.',k:'taste',b:'예쁘다고 느끼는 건 취향이라 이유를 대며 겨룰 일이 아니에요.'},
+ {t:'나는 라면이 맛있어.',k:'taste',b:'내가 느끼는 맛이라서 반대하기 어려워요. 토론은 "초등학생도 라면을 먹어도 될까?"처럼 바꾸면 돼요.'},
+ {t:'초등학생도 휴대폰을 가져도 된다.',k:'arg',b:'찬성(연락이 편해요)과 반대(공부에 방해돼요) 모두 이유를 댈 수 있어요.'},
+ {t:'숙제는 줄여야 한다.',k:'arg',b:'줄이자는 쪽과 그대로 두자는 쪽 모두 이유가 있어요.'},
+ {t:'급식을 남기면 안 된다.',k:'arg',b:'음식을 아끼자는 이유와 억지로 먹기 싫다는 이유가 부딪혀요.'},
+ {t:'아파트에서도 반려동물을 키워도 된다.',k:'arg',b:'반려동물의 행복과 이웃의 불편이 서로 다른 이유가 돼요.'},
+ {t:'게임은 하루 30분만 해야 한다.',k:'arg',b:'시간을 정하자는 쪽과 스스로 조절하자는 쪽의 이유가 달라요.'}]};
+const REA={title:'이유만 평가하기',how:'주장에 찬성이든 반대든 상관없어요. 이유만 보고 골라요.',
+ show:f=>`<div class="topic quote">주장: “${esc(f.c)}”<br>이유: ${f.r?`“${esc(f.r)}”`:'(이유를 말하지 않았어요)'}</div>`,
+ opts:[['none','이유가 없어요'],['weak','이유가 약해요 · 주장과 잘 안 이어져요'],['good','좋은 이유예요 · 주장을 받쳐 줘요']],
+ items:[
+ {c:'학교에 교복은 없어져야 해.',r:'',k:'none',b:'주장만 있고 이유가 없어요. 이유가 있어야 토론을 시작할 수 있어요.'},
+ {c:'우리 집에 로봇이 필요해.',r:'왜냐하면 로봇이 필요하니까.',k:'none',b:'주장을 다시 말했을 뿐 새 이유가 아니에요. 이런 걸 "빙빙 도는 이유"라고 해요.'},
+ {c:'게임은 하루 30분만 해야 해.',r:'왜냐하면 오래 하면 눈이 아프고 숙제할 시간이 줄어들거든.',k:'good',b:'눈과 시간이라는 구체적인 이유가 주장을 잘 받쳐 줘요.'},
+ {c:'숙제는 없어져야 해.',r:'왜냐하면 숙제 때문에 쉬는 시간이 줄어서 놀면서 배울 기회가 없어지거든.',k:'good',b:'이 주장에 반대하더라도 이유는 주장과 이어져 있어요. 이유의 질과 동의 여부는 달라요.'},
+ {c:'강아지가 고양이보다 낫다.',r:'왜냐하면 우리 반 친구가 고양이를 싫어해.',k:'weak',b:'친구의 취향은 강아지가 나은 이유가 되기 어려워요. 주장과 잘 안 이어져요.'},
+ {c:'여름이 가장 좋은 계절이야.',r:'왜냐하면 여름은 덥거든.',k:'weak',b:'덥다는 건 좋은 점이라고 하기 어려워요. 수영을 할 수 있다는 식으로 이어져야 해요.'},
+ {c:'용돈은 매주 받는 게 좋아.',r:'왜냐하면 정해진 날에 받으면 계획을 세워서 쓸 수 있거든.',k:'good',b:'계획을 세울 수 있다는 이유가 주장과 잘 이어져요.'},
+ {c:'아침밥은 꼭 먹어야 해.',r:'왜냐하면 나는 먹는 걸 좋아해.',k:'weak',b:'내가 좋아한다는 건 꼭 먹어야 한다는 이유가 되기 어려워요.'},
+ {c:'쉬는 시간은 길어져야 해.',r:'왜냐하면 선생님이 그렇게 말했어.',k:'weak',b:'누가 말했는지보다 왜 그런지가 필요해요. 선생님의 이유를 같이 말하면 좋아져요.'}]};
+
+/* ===== 함께 모드 ===== */
+const RULES=[
+{t:'상대 말이 끝날 때까지 기다렸다가 말해요',k:'g',w:'끝까지 들어야 무슨 말인지 알고 제대로 답할 수 있어요.'},
+{t:'생각이 다르면 "왜냐하면"으로 이유를 말해요',k:'g',w:'이유가 있어야 서로의 생각을 견줄 수 있어요.'},
+{t:'이해가 안 되면 "무슨 뜻이야?" 하고 물어요',k:'g',w:'모르는 채로 반박하면 엉뚱한 싸움이 돼요.'},
+{t:'좋은 이유를 들으면 생각을 바꿔도 돼요',k:'g',w:'생각을 바꾸는 건 지는 게 아니라 배우는 거예요.'},
+{t:'모두 한 번씩은 꼭 말할 기회를 가져요',k:'g',w:'한 사람만 말하면 같이 생각하는 게 아니에요.'},
+{t:'상대 말을 내 말로 한 번 바꿔 말해 줘요',k:'g',w:'잘 들었다는 증거가 되고 오해도 줄어요.'},
+{t:'끝날 때 같이 정한 것을 한 문장으로 말해요',k:'g',w:'무엇을 정했는지 모두가 같이 알 수 있어요.'},
+{t:'말이 길어지면 타이머를 켜요',k:'o',w:'모두에게 기회를 주려는 약속이지만, 말을 끊는 도구로 쓰면 안 돼요. 부드럽게 쓰는 게 중요해요.'},
+{t:'모르겠으면 "잘 모르겠어"라고 말해요',k:'o',w:'솔직해서 좋아요. 다만 그다음에 같이 알아보거나 생각해 봐야 해요.'},
+{t:'틀린 말은 바로 고쳐 줘요',k:'o',w:'사실이 틀렸으면 알려 주는 게 좋아요. 하지만 말투와 때에 따라 상처가 될 수 있어요.'},
+{t:'나이 많은 사람이 먼저 말해요',k:'o',w:'순서를 정할 땐 편하지만, 동생의 생각이 늘 뒤로 밀리지 않게 가끔은 바꿔야 해요.'},
+{t:'의견이 갈리면 투표로 정해요',k:'o',w:'빠르지만, 투표 전에 이유를 충분히 듣지 않으면 숫자 싸움이 돼요.'},
+{t:'말하기 전에 조용히 10초 생각해요',k:'o',w:'생각을 정리하는 데 도움이 되지만, 너무 길어지면 대화가 끊겨요.'},
+{t:'목소리가 큰 사람 의견으로 정해요',k:'r',w:'이유가 아니라 힘으로 정하는 거예요. 작은 목소리에도 좋은 생각이 있어요.'},
+{t:'나와 생각이 다르면 말을 끊어도 돼요',k:'r',w:'끝까지 듣지 않으면 상대 생각을 알 수 없어요.'},
+{t:'형이나 누나가 정하면 동생은 따라요',k:'r',w:'누가 말했는지보다 어떤 이유인지가 중요해요.'},
+{t:'이기려고 상대 말을 일부러 다르게 전해요',k:'r',w:'속이면 신뢰를 잃고, 우군도 만들 수 없어요.'},
+{t:'말하는 사람의 말투를 흉내 내며 놀려요',k:'r',w:'사람을 놀리면 생각을 나누는 자리가 사라져요.'},
+{t:'"그냥 싫어"라고만 말해도 돼요',k:'r',w:'이유가 없으면 상대가 이해하고 답할 수 없어요.'},
+{t:'한 번 말한 의견은 절대 바꾸면 안 돼요',k:'r',w:'새로 알게 된 걸 받아들이지 못하면 생각이 자라지 않아요.'}];
+
+const TALKS=[
+{name:'말하기에 대한 생각',sub:'정답 없는 문장 8개',list:[
+ {t:'친구가 말할 때는 끝까지 듣는 게 좋다.',ty:'arg'},
+ {t:'의견이 다를 때는 목소리 큰 사람 말을 따라야 한다.',ty:'arg'},
+ {t:'이유를 말하면 내 생각이 더 잘 전달된다.',ty:'arg'},
+ {t:'생각을 바꾸는 건 지는 것이다.',ty:'arg'},
+ {t:'모른다고 말하는 건 부끄러운 일이다.',ty:'arg'},
+ {t:'혼자 생각할 때보다 같이 이야기할 때 더 좋은 생각이 나온다.',ty:'arg'},
+ {t:'말을 잘하려면 목소리가 커야 한다.',ty:'arg'},
+ {t:'화가 날 때는 말하기 전에 숨을 한 번 쉬는 게 도움이 된다.',ty:'arg'}]},
+{name:'동물과 자연',sub:'사실, 틀린 말, 정답 없는 문장',list:[
+ {t:'고래는 물고기가 아니라 포유류다.',ty:'fact',e:'맞아요. 고래는 새끼에게 젖을 먹이는 포유류예요.'},
+ {t:'박쥐는 새의 한 종류다.',ty:'err',e:'박쥐는 날 수 있지만 새끼에게 젖을 먹이는 포유류예요.'},
+ {t:'지구는 태양 주위를 돈다.',ty:'fact',e:'맞아요. 지구는 태양 둘레를 일 년에 한 바퀴 돌아요.'},
+ {t:'다 자란 곤충은 다리가 여섯 개다.',ty:'fact',e:'맞아요. 곤충은 가슴에 다리가 여섯 개 있어요.'},
+ {t:'거미는 곤충이다.',ty:'err',e:'거미는 다리가 여덟 개라서 곤충이 아니라 거미류예요.'},
+ {t:'동물원의 동물은 자연에 사는 동물보다 행복하다.',ty:'arg'},
+ {t:'키우는 동물에게는 꼭 이름을 붙여 줘야 한다.',ty:'arg'},
+ {t:'반려동물은 가족이다.',ty:'arg'}]},
+{name:'학교와 집',sub:'생활 속 토론 문장 8개',list:[
+ {t:'숙제가 없어도 공부는 잘할 수 있다.',ty:'arg'},
+ {t:'쉬는 시간은 20분으로 길어져야 한다.',ty:'arg'},
+ {t:'게임 시간은 아이가 스스로 정해도 된다.',ty:'arg'},
+ {t:'용돈은 심부름을 해야 받을 수 있다.',ty:'arg'},
+ {t:'형제는 방을 따로 쓰는 게 좋다.',ty:'arg'},
+ {t:'우리 집 규칙은 아이들도 함께 정해야 한다.',ty:'arg'},
+ {t:'1 더하기 1은 2다.',ty:'fact',e:'맞아요. 이런 문장은 반대할 이유가 없어서 토론거리가 아니에요.'},
+ {t:'하루는 25시간이다.',ty:'err',e:'하루는 24시간이에요. 사실이 틀렸을 때는 이유를 대기보다 바로잡으면 돼요.'}]}];
+const CUES=['내 생각은 …야. 왜냐하면…','왜 그렇게 생각해?','네 말은 …라는 거지?','더 말해 줄래?','나는 생각이 달라. 왜냐하면…','듣고 보니 생각이 바뀌었어. 왜냐하면…'];
+const CAT=[['q','❓','좋은 질문',1],['r','💡','이유 말하기',1],['l','👂','잘 들어 줌',1],['o','🤝','상대 입장 다룸',1],['d','🔭','다른 각도',1],['c','🔄','생각 바꿈',3]];
+
+function together(){
+ stop();armed=false;
+ app.innerHTML=`<section class="band" data-tab="tog"><button class="back" data-a="home">← 처음으로</button><h2>함께 모드</h2><p class="how">폰을 식탁 가운데 두고 아이 둘과 어른이 같이 해요. 한 사람이 화면을 눌러 주세요.</p>
+ <div class="drills">${[
+ ['pr','약속 만들기',S.fam.promise?'우리가 만든 약속 보기':'말하기 약속을 같이 골라요','"끝까지 듣기"는 초록, "비웃기"는 빨강'],
+ ['tk','생각 문장 토크','맞아 · 아니야 · 잘 모르겠어를 동시에','"게임은 평일에도 해도 된다" → 맞아/아니야 → 왜?'],
+ ['sw','입장 바꿔 말하기',(S.fam.swaps&&S.fam.swaps.length)?`지금까지 ${S.fam.swaps.length}번 했어요`:'상대 입장을 상대보다 잘 말해 봐요','"네 생각은 ~지? 그럼 같이 ~할까?"'],
+ ['rf','1분 성찰',S.fam.reflN?`지금까지 ${S.fam.reflN}번 했어요`:'대화 뒤에 되돌아봐요','"오늘 상대 말을 잘 들었나?" 고르고 한 줄'],
+ ['vt','숙성 투표',S.fam.vote?'진행 중인 투표가 있어요':'일주일 뒤 비밀투표로 정해요','가훈 안 셋을 내고 일주일 뒤 투표'],
+ ['sp','쪼개기·보고','형제끼리 3분 의논 뒤 대표가 보고','둘이 의논 → "우리 결론은 ~야"'],
+ ['bk','등 돌리고 설명하기','말만으로 그림을 전해요','"왼쪽 위에 빨간 별이 있어"'],
+ ['tn','가족 우군 토너먼트',S.fam.tours.length?`지금까지 ${S.fam.tours.length}번 했어요`:'이기기 말고 우군 만들기 3라운드','"네 말은 ~지? 맞아. 그럼 같이 ~할까?"'],
+ ['al','가족 앨범','우리가 함께 만든 것 모아 보기','약속 · 투표 결과 · 성찰 한 줄'],
+ ['as','사전·사후 측정지','금·은·동으로 말하기 실력 보기',S.fam.assess.length?`기록 ${S.fam.assess.length}번`:'한 달 뒤 사후와 비교']
+].map(c=>`<button class="dr" data-a="${c[0]}"><span class="ic" aria-hidden="true">${TMETA[c[0]]}</span><span class="tx"><b>${c[1]}</b><span>${c[2]}</span><small class="ex">예) ${c[3]}</small></span></button>`).join('')}</div>
+ <details class="guide"><summary>어른을 위한 말하기 코칭 5가지</summary><ul>
+ <li><b>바꿔 말해 주기:</b> 아이 말을 "네 말은 ~라는 거지?"로 다시 말해 주세요. 잘 들었다는 신호가 돼요.</li>
+ <li><b>되짚기:</b> 중간에 "지금까지 정한 게 뭐지?" 하고 한 번 정리해 주세요.</li>
+ <li><b>정답보다 왜?:</b> 맞는지 틀린지 말하기 전에 "왜 그렇게 생각했어?"를 먼저 물어요.</li>
+ <li><b>기다리기:</b> 질문 뒤에 3초 기다려요. 어른도 가끔 "듣고 보니 생각이 바뀌었어"를 보여 주세요.</li>
+ <li><b>엉뚱해도 먼저 환영하기:</b> 이상한 의견이 나와도 먼저 "재밌네, 왜?"로 받아 주세요.</li>
+ </ul></details></section>`;
+ H={home,sw:swapTalk,pr:()=>S.fam.promise?poster():sortRules(),tk:talkMenu,rf:reflect,vt:ripen,sp:split,bk:backExp,tn:tourney,as:assess,al:album};
+}
+
+function sortRules(){
+ const cards=shuffle(RULES),mine={};let i=0;
+ const lab={g:'초록',o:'주황',r:'빨강'};
+ const q=()=>{
+  const r=cards[i];
+  app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>약속 카드 ${i+1}/${cards.length}</h2><p class="how">셋이 의논해서 골라요. 누르기 전에 한 명씩 생각을 말해 보세요.</p>
+  <div class="topic quote">“${esc(r.t)}”</div>
+  <div class="opts"><button class="opt cg" data-a="pk" data-k="g">초록 · 좋은 약속</button><button class="opt co" data-a="pk" data-k="o">주황 · 상황에 따라 달라요</button><button class="opt cr" data-a="pk" data-k="r">빨강 · 안 좋은 약속</button></div><div id="fb" aria-live="polite"></div></section>`;
+  H={tog:together,pk:b=>{
+   const k=b.dataset.k;mine[r.t]=k;
+   app.querySelectorAll('.opt').forEach(x=>{x.disabled=true});
+   document.getElementById('fb').innerHTML=`<div class="fb"><b>${k===r.k?'우리 생각과 같아요!':`저는 ${lab[r.k]}이라고 생각해요. 다른 생각도 있을 수 있어요.`}</b><span>${esc(r.w)}</span><button class="btn" data-a="nx">${i<cards.length-1?'다음 카드':'약속 고르기'}</button></div>`;
+   H.nx=()=>{i++;if(i<cards.length)q();else choose(mine)};
+  }};
+ };
+ q();
+}
+
+function choose(mine){
+ const cand=RULES.filter(r=>r.k!=='r'&&mine[r.t]==='g');
+ RULES.filter(r=>r.k==='g'&&!cand.includes(r)).forEach(r=>{if(cand.length<6)cand.push(r)});
+ const sel=new Set();
+ app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>우리 약속 만들기</h2><p class="how">초록 카드 중 <b>4개</b>를 고르고, 우리 집만의 약속을 직접 써요.</p>
+ <div class="checks">${cand.map((r,i)=>`<button class="chk" data-a="tg" data-i="${i}" aria-pressed="false">${esc(r.t)}</button>`).join('')}</div>
+ <p class="note" id="cnt" aria-live="polite">0/4 골랐어요</p>
+ <div class="recard"><label>우리 집 약속 1<input id="o1" maxlength="40" placeholder="예) 밥 먹을 땐 폰 없이 말해요" style="width:100%;margin:6px 0 0"></label>
+ <label>우리 집 약속 2 (선택)<input id="o2" maxlength="40" style="width:100%;margin:6px 0 0"></label></div>
+ <div class="row"><button class="btn" data-a="mk">포스터 만들기</button></div></section>`;
+ H={tog:together,tg:b=>{const i=+b.dataset.i;if(sel.has(i)){sel.delete(i);b.setAttribute('aria-pressed','false')}else if(sel.size<4){sel.add(i);b.setAttribute('aria-pressed','true')}else{toast('4개까지만 고를 수 있어요')}document.getElementById('cnt').textContent=`${sel.size}/4 골랐어요`},
+  mk:()=>{const o=[document.getElementById('o1').value.trim(),document.getElementById('o2').value.trim()].filter(Boolean);
+   if(sel.size!==4){toast('카드를 4개 골라 주세요');return}if(!o.length){toast('우리 집 약속을 하나 써 주세요');return}
+   S.fam.promise={picks:[...sel].sort((a,b)=>a-b).map(i=>cand[i].t),own:o,d:Date.now()};save();poster()}};
+}
+
+function poster(){
+ armed=false;const p=S.fam.promise,all=[...p.picks,...p.own];
+ app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>우리 가족 말하기 약속</h2>
+ <div class="poster"><ol>${p.picks.map(t=>`<li>${esc(t)}</li>`).join('')}${p.own.map(t=>`<li class="own">${esc(t)}</li>`).join('')}</ol>
+ <p class="note">${new Date(p.d).toLocaleDateString('ko-KR')} · ${S.players.map(x=>esc(x.name)).join(', ')}, 어른이 함께 정했어요</p></div>
+ <p class="note">화면을 캡처하거나 프린트해서 식탁 옆에 붙여요.</p>
+ <div class="row"><button class="btn" data-a="rd">소리 내어 읽기</button><button class="btn ghost" data-a="rm">${armed?'':'다시 만들기'}</button></div></section>`;
+ H={tog:together,rd:()=>say(all.join('. ')),rm:()=>{if(!armed){armed=true;toast('한 번 더 누르면 새로 만들어요');return}armed=false;S.fam.promise=null;save();sortRules()}};
+}
+
+function talkMenu(){
+ app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>생각 문장 토크</h2><p class="how">문장을 보고 셋이 동시에 맞아·아니야·잘 모르겠어를 골라요. 생각이 갈리면 이유를 들어요. 시간제한은 없어요.</p>
+ <div class="drills">${TALKS.map((s,i)=>`<button class="dr" data-a="ts" data-i="${i}"><b>${esc(s.name)}</b><span>${esc(s.sub)}</span></button>`).join('')}</div>
+ <details class="guide"><summary>이렇게 진행해요</summary><ul>
+ <li>한 사람이 폰을 들고, 문장을 읽은 뒤 셋이 동시에 눌러요.</li>
+ <li>이기는 게 목적이 아니에요. 서로의 이유를 듣고 생각이 바뀌어도 좋아요.</li>
+ <li>대화 중 좋은 말이 나오면 칭찬 버튼을 눌러 주세요. 칭찬만 모아서 보여 줘요.</li>
+ <li>끝나면 아이 둘에게 별이 올라가요.</li></ul></details></section>`;
+ H={tog:together,ts:b=>talk(TALKS[+b.dataset.i])};
+}
+
+function talk(set){
+ const names=[S.players[0].name,S.players[1].name,'어른'];
+ const T=names.map(()=>({q:0,r:0,l:0,o:0,d:0,c:0})),list=shuffle(set.list);
+ const VT={y:'맞아',n:'아니야',m:'잘 모르겠어'};
+ let i=0,v=[null,null,null];
+ const quit=()=>{const any=T.some(t=>t.q+t.r+t.l+t.o+t.d+t.c);if(i===0&&!any)together();else finish()};
+ const vote=()=>{
+  stop();v=[null,null,null];const st=list[i];
+  app.innerHTML=`<section class="band"><button class="back" data-a="qt">← 그만하기</button><h2>생각 문장 ${i+1}/${list.length}</h2><p class="how">셋이 동시에 눌러요. 다 고르면 한꺼번에 공개해요.</p>
+  <div class="topic quote">“${esc(st.t)}”</div>
+  ${names.map((nm,p)=>`<div class="vrow"><b class="nm">${esc(nm)}</b><div class="tri">${['y','n','m'].map(k=>`<button data-a="vt" data-p="${p}" data-v="${k}" aria-label="${esc(nm)}: ${VT[k]}">${VT[k]}</button>`).join('')}</div><span class="stat" id="st${p}">아직이에요</span></div>`).join('')}
+  <div class="row"><button class="btn ghost" data-a="tts">읽어 주기</button><button class="btn" data-a="op" id="op" disabled>공개!</button></div></section>`;
+  H={qt:quit,tts:()=>say(st.t),vt:b=>{const p=+b.dataset.p;v[p]=b.dataset.v;document.getElementById('st'+p).textContent='✓ 골랐어요';if(v.every(Boolean))document.getElementById('op').disabled=false},op:reveal};
+ };
+ const tally=()=>`<p class="sec">칭찬 붙이기</p><p class="note">${CAT.map(c=>`${c[1]} ${c[2]}`).join(' · ')} (생각 바꿈은 별이 3배)</p>
+  ${names.map((nm,p)=>`<div class="tl"><b>${esc(nm)}</b>${CAT.map(c=>`<button data-a="tl" data-p="${p}" data-c="${c[0]}" aria-label="${esc(nm)} ${c[2]}">${c[1]} ${T[p][c[0]]}</button>`).join('')}</div>`).join('')}`;
+ const reveal=()=>{
+  const st=list[i],same=new Set(v).size===1;
+  const ex=st.ty==='arg'?'이 문장은 정답이 없어요. 이유가 중요해요.':`${st.ty==='fact'?'사실이에요.':'사실과 달라요.'} ${st.e}`;
+  app.innerHTML=`<section class="band"><button class="back" data-a="qt">← 그만하기</button><h2>생각 문장 ${i+1}/${list.length}</h2>
+  <div class="topic small quote">“${esc(st.t)}”</div>
+  <div>${names.map((nm,p)=>`<div class="rv"><b>${esc(nm)}</b><span>${VT[v[p]]}</span></div>`).join('')}</div>
+  <div class="why">왜?</div>
+  <p class="center"><b>${same?'모두 같은 생각이에요. 그래도 이유는 같을까요? 한 명씩 말해 봐요.':'생각이 갈렸어요! 서로의 이유를 끝까지 들어 봐요.'}</b></p>
+  <p class="sec">말 시작 카드</p><div class="cues">${CUES.map((c,k)=>`<button class="cue" data-a="cue" data-k="${k}">${esc(c)}</button>`).join('')}</div>
+  <div id="tally">${tally()}</div>
+  <div id="ex"></div>
+  <div class="row"><button class="btn ghost" data-a="ex">${st.ty==='arg'?'정답이 있을까?':'사실인지 확인'}</button><button class="btn" data-a="nx">${i<list.length-1?'다음 문장':'마치기'}</button></div></section>`;
+  H={qt:quit,cue:b=>say(CUES[+b.dataset.k]),
+   tl:b=>{const p=+b.dataset.p,c=b.dataset.c,ct=CAT.find(x=>x[0]===c);T[p][c]++;b.textContent=`${ct[1]} ${T[p][c]}`;toast(`${names[p]}: ${ct[2]} 칭찬!`)},
+   ex:()=>{document.getElementById('ex').innerHTML=`<div class="fb"><span>${esc(ex)}</span></div>`},
+   nx:()=>{i++;if(i<list.length)vote();else finish()}};
+ };
+ const finish=()=>{
+  stop();const pts=T.map(t=>t.q+t.r+t.l+t.o+t.d+t.c*3);
+  const n=[0,1].map(p=>Math.min(3,1+(pts[p]>=3?1:0)+(pts[p]>=6?1:0)));
+  [0,1].forEach(p=>award(n[p],'함께 생각 문장 토크',S.players[p]));
+  S.fam.talks=(S.fam.talks||0)+1;save();
+  app.innerHTML=`<section class="band center"><h2>오늘의 칭찬</h2>
+  ${names.map((nm,p)=>{const got=CAT.filter(c=>T[p][c[0]]).map(c=>`${c[1]} ${c[2]} ${T[p][c[0]]}`);return `<div class="fb"><b>${esc(nm)}</b>${p<2?` <span class="stars" style="font-size:28px;letter-spacing:3px;display:inline">${'★'.repeat(n[p])}</span>`:''}<span>${got.length?got.join(' · '):'함께 앉아서 생각을 나눈 것만으로도 멋져요.'}</span></div>`}).join('')}
+  ${T.some(t=>t.c)?'<p><b>👏 생각을 바꾼 사람이 있어요! 가장 멋진 일이에요.</b></p>':''}
+  <p class="note">대화가 끝났으니 1분만 되돌아봐요. 어떤 말을 했는지 돌아보면 다음 대화가 더 좋아져요.</p>
+  <div class="row"><button class="btn" data-a="rf">1분 성찰</button><button class="btn ghost" data-a="again">한 번 더</button><button class="btn ghost" data-a="tog">함께 모드</button></div></section>`;
+  H={tog:together,again:talkMenu,rf:reflect};
+ };
+ vote();
+}
+
+/* ===== 1분 성찰 (내 쪽 / 상대 쪽을 번갈아) ===== */
+const REFL={
+ a:{name:'내 쪽 성찰',q:[
+  {t:'상대의 말을 끝까지 듣고, 그 말을 다뤘나요?',o:['네, 다뤘어요','조금 다뤘어요','아직 못 했어요']},
+  {t:'내 의견에 이유나 증거를 하나 붙였나요?',o:['네, 붙였어요','조금 붙였어요','아직 못 했어요']}],
+  note:'상대의 어떤 말에 내 생각이 흔들렸나요? (한 줄)'},
+ b:{name:'상대 쪽 성찰',q:[
+  {t:'누가 내 생각에 반대했을 때 나는 어떻게 답했나요?',o:['이유를 대며 답했어요','우기기만 했어요','말을 돌렸어요','생각을 바꿨어요']},
+  {t:'그때 더 좋게 답하려면 무엇이 필요했을까요?',o:['상대 말을 다시 말해 주기','이유 하나 더 대기','궁금한 걸 물어보기','잠깐 기다리기']}],
+  note:'다음에 해 볼 한 마디를 적어 봐요 (한 줄)'}};
+
+function reflect(){
+ stop();
+ const type=S.fam.reflN%2?'b':'a',R=REFL[type];
+ const names=[S.players[0].name,S.players[1].name,'어른'];
+ let i=0,sel={};
+ const prevNote=nm=>{for(let k=S.fam.refl.length-1;k>=0;k--){const e=S.fam.refl[k];if(e.name===nm&&e.note)return e.note}return ''};
+ const step=()=>{
+  sel={};const nm=names[i],pn=prevNote(nm);
+  app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>${esc(nm)}의 1분 성찰</h2>
+  <p class="how">${R.name} · 정답은 없어요. 솔직하게 골라요. (${i+1}/3)</p>
+  ${pn?`<div class="fb"><b>지난번 나의 한 줄</b><span>${esc(pn)}</span></div>`:''}
+  ${R.q.map((q,qi)=>`<p class="sec">${esc(q.t)}</p><div class="checks" data-g="${qi}">${q.o.map((o,oi)=>`<button class="chk" data-a="pk" data-q="${qi}" data-k="${oi}" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`).join('')}
+  <div class="recard"><label>${esc(R.note)}<input id="rn" maxlength="60" style="width:100%;margin:6px 0 0"></label></div>
+  <div class="row"><button class="btn" data-a="nx">${i<2?'다음 사람':'성찰 끝내기'}</button></div></section>`;
+  H={tog:together,pk:b=>{const q=b.dataset.q;sel[q]=+b.dataset.k;app.querySelectorAll(`.checks[data-g="${q}"] .chk`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))},
+   nx:()=>{
+    if(R.q.some((_,qi)=>sel[qi]===undefined)){toast('두 질문에 모두 답해 주세요');return}
+    const note=document.getElementById('rn').value.trim();
+    S.fam.refl.push({d:Date.now(),name:nm,type,a:R.q.map((q,qi)=>q.o[sel[qi]]),note});
+    S.fam.refl=S.fam.refl.slice(-60);save();
+    i++;if(i<3)step();else done();
+   }};
+ };
+ const done=()=>{
+  S.fam.reflN++;[0,1].forEach(p=>award(1,'1분 성찰',S.players[p]));save();
+  const last=S.fam.refl.slice(-3);
+  app.innerHTML=`<section class="band center"><h2>성찰 끝! 멋져요</h2><p>되돌아보는 것만으로 다음 대화가 더 좋아져요.</p>
+  ${last.map(e=>`<div class="fb"><b>${esc(e.name)}</b><span>${esc(e.note||'오늘은 한 줄 없이 지나갔어요. 괜찮아요.')}</span></div>`).join('')}
+  <p class="note">다음 성찰은 ${type==='a'?'상대 쪽':'내 쪽'} 질문이 나와요. 아이 둘에게 별이 하나씩 올랐어요.</p>
+  <div class="row"><button class="btn" data-a="tog">함께 모드</button></div></section>`;
+  H={tog:together};
+ };
+ step();
+}
+
+
+/* ===== 공통 ===== */
+const NAMES=()=>[S.players[0].name,S.players[1].name,'어른'];
+const handOver=(who,go,back)=>{app.innerHTML=`<section class="band center"><h2>화면을 가렸어요</h2><p class="lead" style="color:var(--ink)">다음 사람(<b>${esc(who)}</b>)에게 폰을 넘겨요.<br>앞 사람은 화면을 보지 않아요.</p><div class="row"><button class="btn" data-a="go">내 차례예요</button></div></section>`;H={go}};
+
+/* ===== 증거 카드 (찬성/반대 어느 편에 도움?) ===== */
+const EVI={title:'증거 카드',how:'이 증거 카드는 어느 편에 도움이 될까요? 찬성은 "그렇게 해도 된다" 쪽이에요.',
+ show:f=>`<div class="topic quote">쟁점: ${esc(f.q)}<br>카드: “${esc(f.c)}”</div>`,
+ opts:[['pro','찬성 쪽에 도움'],['con','반대 쪽에 도움']],
+ items:[
+ {q:'탄산음료를 가끔 마셔도 될까?',c:'여러 건강 기관은 단 음료를 자주가 아니라 가끔 마시라고 안내해요.',k:'pro',b:'이렇게 써요: "가끔은 괜찮다고 안내하니까, 횟수를 정하면 마셔도 돼."'},
+ {q:'탄산음료를 가끔 마셔도 될까?',c:'탄산음료에는 설탕이 많이 들어 있는 경우가 많아요.',k:'con',b:'이렇게 써요: "설탕이 많으니까 마음대로 마시면 몸에 안 좋을 수 있어."'},
+ {q:'탄산음료를 가끔 마셔도 될까?',c:'단 음료를 자주 마시면 이가 썩기 쉬워요.',k:'con',b:'이렇게 써요: "자주 마시면 이가 상하니까 습관이 되면 곤란해."'},
+ {q:'탄산음료를 가끔 마셔도 될까?',c:'친구 생일 파티에서 다 같이 마시는 즐거움도 있어요.',k:'pro',b:'이렇게 써요: "가끔 함께 즐기는 시간이 소중하니까 허락해도 돼."'},
+ {q:'탄산음료를 가끔 마셔도 될까?',c:'마시는 횟수를 정해 두면 줄이기가 쉬워요.',k:'pro',b:'이렇게 써요: "일주일에 한 번처럼 정해 두면 많이 마실 걱정이 줄어."'},
+ {q:'탄산음료를 가끔 마셔도 될까?',c:'물이나 우유처럼 대신 마실 수 있는 음료가 많아요.',k:'con',b:'이렇게 써요: "대신 마실 게 많으니까 꼭 탄산음료일 필요는 없어."'},
+ {q:'초등학생도 휴대폰을 가져도 될까?',c:'급할 때 부모님께 바로 연락할 수 있어요.',k:'pro',b:'이렇게 써요: "연락이 필요한 순간이 있으니까 안전하게 도움이 돼."'},
+ {q:'초등학생도 휴대폰을 가져도 될까?',c:'수업 중에 알림 때문에 집중이 흐트러질 수 있어요.',k:'con',b:'이렇게 써요: "알림이 공부를 방해할 수 있으니까 조심해야 해."'},
+ {q:'초등학생도 휴대폰을 가져도 될까?',c:'길을 찾을 때 지도 앱이 도움이 돼요.',k:'pro',b:'이렇게 써요: "혼자 길을 찾을 때 지도가 있으면 덜 헤매."'},
+ {q:'초등학생도 휴대폰을 가져도 될까?',c:'오래 보면 눈이 피곤해지고 잠드는 시간이 늦어질 수 있어요.',k:'con',b:'이렇게 써요: "오래 쓰면 눈과 잠에 안 좋으니까 시간을 정해야 해."'},
+ {q:'초등학생도 휴대폰을 가져도 될까?',c:'학원 시간표나 숙제 알림을 한곳에서 확인할 수 있어요.',k:'pro',b:'이렇게 써요: "일정을 놓치지 않게 도와주니까 쓸모가 있어."'},
+ {q:'초등학생도 휴대폰을 가져도 될까?',c:'모르는 사람과 연결될 위험이 있어요.',k:'con',b:'이렇게 써요: "낯선 사람을 만날 위험이 있으니까 어른과 규칙이 필요해."'},
+ {q:'쉬는 시간을 20분으로 늘려도 될까?',c:'친구와 놀고 화장실에 가고 물을 마시는 일을 여유 있게 할 수 있어요.',k:'pro',b:'이렇게 써요: "쉬는 시간이 길면 급하지 않게 할 일을 다 할 수 있어."'},
+ {q:'쉬는 시간을 20분으로 늘려도 될까?',c:'수업 시간이 그만큼 줄어들어요.',k:'con',b:'이렇게 써요: "쉬는 시간이 늘면 배울 시간이 줄어들어."'},
+ {q:'쉬는 시간을 20분으로 늘려도 될까?',c:'친구와 다툰 뒤에 이야기하며 풀 시간이 생겨요.',k:'pro',b:'이렇게 써요: "시간이 있으면 다툰 친구와 화해하기 쉬워."'},
+ {q:'쉬는 시간을 20분으로 늘려도 될까?',c:'쉬는 시간이 길어지면 집에 가는 시간이 늦어질 수 있어요.',k:'con',b:'이렇게 써요: "하교가 늦어지면 방과 후 일정이 힘들어질 수 있어."'},
+ {q:'쉬는 시간을 20분으로 늘려도 될까?',c:'운동장이 좁으면 모두가 한꺼번에 놀기 어려워요.',k:'con',b:'이렇게 써요: "같이 놀 공간이 부족하면 오히려 다툴 수 있어."'},
+ {q:'쉬는 시간을 20분으로 늘려도 될까?',c:'몸을 움직이고 쉬면 다음 수업을 시작하기가 한결 편해요.',k:'pro',b:'이렇게 써요: "충분히 쉬면 다음 수업에 마음을 모으기 쉬워."'},
+ {q:'교실에서 햄스터 같은 동물을 키워도 될까?',c:'동물을 날마다 돌보면서 책임감을 배울 수 있어요.',k:'pro',b:'이렇게 써요: "돌봄 당번을 하면서 책임감을 배울 수 있어."'},
+ {q:'교실에서 햄스터 같은 동물을 키워도 될까?',c:'동물 털이나 냄새 때문에 알레르기가 있는 친구가 힘들 수 있어요.',k:'con',b:'이렇게 써요: "모두가 편한 교실이 먼저니까 친구의 알레르기를 살펴야 해."'},
+ {q:'교실에서 햄스터 같은 동물을 키워도 될까?',c:'동물이 자라는 모습을 보며 생명에 대해 배울 수 있어요.',k:'pro',b:'이렇게 써요: "가까이서 관찰하면 생명을 더 잘 이해할 수 있어."'},
+ {q:'교실에서 햄스터 같은 동물을 키워도 될까?',c:'주말과 방학에는 누가 돌볼지 정해야 해요.',k:'con',b:'이렇게 써요: "쉬는 날의 돌봄 계획이 없으면 동물이 힘들어질 수 있어."'},
+ {q:'교실에서 햄스터 같은 동물을 키워도 될까?',c:'친구들과 돌봄 순서를 정하며 서로 도울 수 있어요.',k:'pro',b:'이렇게 써요: "같이 돌보면서 협력하는 법을 배울 수 있어."'},
+ {q:'교실에서 햄스터 같은 동물을 키워도 될까?',c:'교실이 시끄럽고 사람이 많으면 동물이 불편해할 수 있어요.',k:'con',b:'이렇게 써요: "동물이 편히 쉴 조용한 곳이 있는지부터 살펴야 해."'}]};
+
+/* ===== 질문 만들기 ===== */
+const SCN=['민수는 비 오는 날 우산을 두고 와서 친구 우산을 같이 썼어요.','하윤이는 새로 산 운동화를 한 번도 신지 않고 상자에 넣어 두었어요.','우리 동네 공원의 분수가 갑자기 멈췄어요.','지호네 반은 쉬는 시간에 운동장 대신 교실에 있기로 했어요.','할머니 댁 강아지가 밥을 주어도 먹지 않아요.','서윤이는 친구와 한 약속을 잊어서 한 시간 늦게 도착했어요.'];
+function qmake(){
+ stop();let sc=pick(SCN),qs=[];
+ const TY=[['f','사실','사실 질문','누가, 언제, 무엇? (예: 누가 우산을 빌려줬어?)',1],['r','이유','이유 질문','왜 그랬을까? (예: 왜 우산을 두고 왔을까?)',2],['h','가정','가정 질문','만약 ~했다면? (예: 만약 우산을 못 빌렸다면?)',3]];
+ const draw=()=>{
+  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>질문 만들기</h2><p class="how">이야기를 읽고 궁금한 걸 질문으로 써요. 쓴 뒤 어떤 질문인지 눌러서 담아요. 이유나 가정 질문이 점수가 높아요.</p>
+  <div class="topic quote">${esc(sc)}</div>
+  <div class="recard"><label>내 질문<input id="qq" maxlength="60" style="width:100%;margin:6px 0 0"></label></div>
+  <div class="opts">${TY.map(t=>`<button class="opt" data-a="add" data-t="${t[0]}"><b>${t[2]}</b>으로 담기<br><span class="note">${t[3]}</span></button>`).join('')}</div>
+  <ol class="log">${qs.map(q=>`<li><span>${TY.find(t=>t[0]===q.t)[1]}</span>${esc(q.q)}</li>`).join('')}</ol>
+  <div class="row"><button class="btn ghost" data-a="sw">다른 이야기</button><button class="btn" data-a="dn">끝내기 (${qs.length}개)</button></div></section>`;
+  H={menu,sw:()=>{sc=pick(SCN);draw()},
+   add:b=>{const v=document.getElementById('qq').value.trim();if(!v){toast('질문을 먼저 써 주세요');return}qs.push({q:v,t:b.dataset.t});draw()},
+   dn:()=>{
+    if(qs.length<2){toast('질문을 2개 이상 만들어요');return}
+    const has=t=>qs.some(q=>q.t===t),n=1+(has('r')?1:0)+(has('h')?1:0);
+    const pts=qs.reduce((a,q)=>a+TY.find(t=>t[0]===q.t)[4],0);
+    qs.forEach(q=>S.fam.qlog.push({d:Date.now(),name:P().name,q:q.q,t:q.t}));S.fam.qlog=S.fam.qlog.slice(-120);save();
+    toast(`질문 ${qs.length}개 · 수준 점수 ${pts}점`);
+    result(n,'질문 만들기',qmake);
+   }};
+ };
+ draw();
+}
+
+/* ===== 논증 지도 ===== */
+function amap(){
+ stop();
+ const F=[['c','내 주장은?','예) 탄산음료는 가끔 마셔도 돼요'],['r1','이유 1','예) 가끔은 몸에 큰 문제가 없어요'],['r2','이유 2 (선택)','예) 친구들과 함께하는 즐거움이 있어요'],['o','상대는 뭐라고 반박할까?','예) 자주 마시게 될 수 있어'],['a','그 반박에 내 답은?','예) 횟수를 정해 두면 괜찮아']];
+ app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>논증 지도</h2><p class="how">주장 하나에 이유를 달고, 상대의 반박과 내 답까지 가지로 이어 봐요.</p>
+ <div class="recard">${F.map(f=>`<label>${f[1]}<input id="mp_${f[0]}" maxlength="60" placeholder="${esc(f[2])}" style="width:100%;margin:6px 0 10px"></label>`).join('')}</div>
+ <div class="row"><button class="btn" data-a="mk">지도 만들기</button></div></section>`;
+ H={menu,mk:()=>{
+  const v={};F.forEach(f=>v[f[0]]=document.getElementById('mp_'+f[0]).value.trim());
+  if(!v.c||!v.r1||!v.o||!v.a){toast('주장, 이유 1, 반박, 내 답은 꼭 써요');return}
+  const n=v.r2?3:2;
+  S.fam.maps.push({d:Date.now(),name:P().name,...v});S.fam.maps=S.fam.maps.slice(-20);save();
+  award(n,'논증 지도');const p=P();
+  app.innerHTML=`<section class="band"><h2>우리 지도가 완성됐어요</h2>
+  <div class="tree"><div><small>주장</small>${esc(v.c)}</div><div class="l1"><small>이유 1</small>${esc(v.r1)}</div>${v.r2?`<div class="l1"><small>이유 2</small>${esc(v.r2)}</div>`:''}<div class="l2"><small>상대의 반박</small>${esc(v.o)}</div><div class="l3"><small>내 답</small>${esc(v.a)}</div></div>
+  <p class="center stars" style="margin-top:14px">${'★'.repeat(n)}</p><p class="center">별 ${p.stars}개 · 이 지도를 보고 말로 한 번 해 봐요.</p>
+  <div class="row"><button class="btn ghost" data-a="menu">메뉴</button><button class="btn" data-a="again">새 지도</button></div></section>`;
+  H={menu,again:amap};
+ }};
+}
+
+/* ===== 숙성 투표 ===== */
+const RT=[['가훈 한 줄','예) 듣고 나서 말하자'],['이번 달 가족 나들이 장소','예) 바다, 산, 박물관'],['우리 집 새 규칙 하나','예) 식사 중에는 화면 없이']];
+function ripen(){
+ const v=S.fam.vote;
+ if(!v)return rStart();
+ if(v.stage==='wait'&&Date.now()>=v.readyAt){v.stage='ballot';v.ballots=[];save()}
+ if(v.stage==='wait')return rWait();
+ return rBallot();
+}
+function rStart(){
+ const vs=S.fam.votes,lastV=vs[vs.length-1];
+ app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>숙성 투표</h2>
+ <p class="how">각자 안을 내고 이야기한 뒤, 일주일 쉬면서 다른 사람의 안을 생각해요. 그다음 비밀투표로 정해요. 목표는 내 안이 이기는 게 아니라 <b>가장 좋은 안</b>을 찾는 거예요.</p>
+ <div class="opts">${RT.map((t,i)=>`<button class="opt" data-a="tp" data-i="${i}">${t[0]}<br><span class="note">${t[1]}</span></button>`).join('')}</div>
+ <div class="recard"><label>직접 정하기<input id="ct" maxlength="30" placeholder="예) 여름휴가 가고 싶은 곳" style="width:100%;margin:6px 0 0"></label><div class="row"><button class="btn ghost" data-a="ctb">이 주제로 시작</button></div></div>
+ ${lastV?`<p class="note">지금까지 ${vs.length}번 정했어요. 가장 최근: ${esc(lastV.topic)} → ${esc(lastV.win)}</p>`:''}</section>`;
+ H={tog:together,tp:b=>rPropose(RT[+b.dataset.i][0]),ctb:()=>{const t=document.getElementById('ct').value.trim();if(!t){toast('주제를 써 주세요');return}rPropose(t)}};
+}
+function rPropose(topic){
+ const nm=NAMES(),props=[];let i=0;
+ const ask=()=>{
+  app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>${esc(nm[i])}의 안</h2><p class="how">주제: <b>${esc(topic)}</b><br>다른 사람이 못 보게 한 줄로 써요. (${i+1}/3)</p>
+  <div class="recard"><label>내 안<input id="pp" maxlength="40" style="width:100%;margin:6px 0 0"></label></div>
+  <div class="row"><button class="btn" data-a="nx">${i<2?'다음 사람':'안 다 모았어요'}</button></div></section>`;
+  H={tog:together,nx:()=>{const t=document.getElementById('pp').value.trim();if(!t){toast('안을 한 줄 써 주세요');return}
+   props.push({by:i,text:t});i++;if(i<3)handOver(nm[i],ask);else fin()}};
+ };
+ const fin=()=>{
+  S.fam.vote={topic,props:shuffle(props).map((p,k)=>({...p,label:k+1})),stage:'wait',readyAt:Date.now()+7*864e5,ballots:[]};save();rWait();
+ };
+ ask();
+}
+function rWait(){
+ const v=S.fam.vote,days=Math.max(1,Math.ceil((v.readyAt-Date.now())/864e5));
+ app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>숙성 중이에요</h2>
+ <p class="how">주제: <b>${esc(v.topic)}</b><br>투표는 <b>${days}일 뒤</b>(${new Date(v.readyAt).toLocaleDateString('ko-KR',{month:'long',day:'numeric'})})에 열려요.</p>
+ <div class="tree">${v.props.slice().sort((a,b)=>a.label-b.label).map(p=>`<div><small>안 ${p.label}</small>${esc(p.text)}</div>`).join('')}</div>
+ <p class="note">누구의 안인지는 투표 뒤에 알려 줘요. 이번 주에 "안 2는 왜 좋을까?"처럼 안에 대해 이야기해 봐요. 내 안이 아닌 안의 좋은 점을 찾아보는 게 숙제예요.</p>
+ <div class="row"><button class="btn ghost" data-a="now">연습으로 지금 열기</button><button class="btn ghost" data-a="cx">취소하고 새로 하기</button></div></section>`;
+ let a1=false,a2=false;
+ H={tog:together,now:()=>{if(!a1){a1=true;toast('한 번 더 누르면 일주일을 건너뛰고 열어요');return}v.stage='ballot';v.ballots=[];save();rBallot()},
+  cx:()=>{if(!a2){a2=true;toast('한 번 더 누르면 이 투표를 지워요');return}S.fam.vote=null;save();rStart()}};
+}
+function rBallot(){
+ const v=S.fam.vote,nm=NAMES(),i=v.ballots.length;
+ if(i>=3)return rResult();
+ app.innerHTML=`<section class="band"><h2>${esc(nm[i])}의 비밀 투표</h2><p class="how">주제: <b>${esc(v.topic)}</b><br>가장 좋은 안 하나를 고르고, 이유를 한 줄 써요. 내 안이 아니어도 괜찮아요. (${i+1}/3)</p>
+ <div class="checks" data-g="0">${v.props.slice().sort((a,b)=>a.label-b.label).map(p=>`<button class="chk" data-a="pk" data-k="${p.label}" aria-pressed="false">안 ${p.label} · ${esc(p.text)}</button>`).join('')}</div>
+ <div class="recard"><label>이 안을 고른 이유 한 줄<input id="why" maxlength="60" style="width:100%;margin:6px 0 0"></label></div>
+ <div class="row"><button class="btn" data-a="nx">투표하기</button></div></section>`;
+ let pick1=null;
+ H={pk:b=>{pick1=+b.dataset.k;app.querySelectorAll('.chk').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))},
+  nx:()=>{const w=document.getElementById('why').value.trim();if(pick1===null){toast('안을 하나 골라요');return}if(!w){toast('이유를 한 줄 써 주세요');return}
+   v.ballots.push({voter:i,pick:pick1,why:w});save();if(v.ballots.length<3)handOver(nm[v.ballots.length],rBallot);else rResult()}};
+}
+function rResult(){
+ const v=S.fam.vote,nm=NAMES();
+ const cnt={};v.props.forEach(p=>cnt[p.label]=0);v.ballots.forEach(b=>cnt[b.pick]++);
+ const max=Math.max(...Object.values(cnt)),wins=v.props.filter(p=>cnt[p.label]===max);
+ const other=v.ballots.filter(b=>v.props.find(p=>p.label===b.pick).by!==b.voter).length;
+ const list=v.props.slice().sort((a,b)=>cnt[b.label]-cnt[a.label]||a.label-b.label);
+ const board=`<div class="tree">${list.map(p=>`<div class="${cnt[p.label]===max?'':'l1'}"><small>안 ${p.label} · ${cnt[p.label]}표 · ${esc(nm[p.by])}의 안</small>${esc(p.text)}</div>`).join('')}</div>
+ <p class="sec">고른 이유</p>${v.ballots.map(b=>`<div class="fb"><span>${esc(b.why)}</span></div>`).join('')}`;
+ if(wins.length>1){
+  app.innerHTML=`<section class="band"><h2>동점이에요!</h2><p class="how">같은 표가 나왔어요. 이유를 더 들어 보고, 동점 안만 다시 투표해요.</p>${board}<div class="row"><button class="btn" data-a="re">동점 안으로 다시 투표</button></div></section>`;
+  H={re:()=>{v.props=wins;v.ballots=[];save();rBallot()}};return;
+ }
+ const w=wins[0],uni=max===3;
+ [0,1].forEach(k=>{const b=v.ballots.find(x=>x.voter===k);const oth=v.props.find(p=>p.label===b.pick).by!==k;award(1+(oth?1:0),'숙성 투표',S.players[k])});
+ S.fam.votes.push({d:Date.now(),topic:v.topic,win:w.text,by:nm[w.by]});S.fam.votes=S.fam.votes.slice(-20);S.fam.vote=null;save();
+ app.innerHTML=`<section class="band"><h2>우리 가족의 선택</h2><div class="topic">${esc(w.text)}</div>
+ <p class="center"><b>${esc(nm[w.by])}</b>의 안이 가장 많은 표를 받았어요.</p>
+ ${other?`<p class="center">👏 <b>${other}명</b>이 자기 안이 아닌 안에 표를 줬어요. 더 좋은 걸 기꺼이 따르는 게 토론의 힘이에요.</p>`:'<p class="center">모두 자기 안에 표를 줬어요. 다음엔 다른 사람 안의 좋은 점을 더 찾아봐요.</p>'}
+ ${uni?'<p class="note center">만장일치예요. 그래도 이유가 서로 같은지 읽어 봐요.</p>':''}${board}
+ <p class="note">아이 둘에게 별이 올랐어요. (투표 1개, 다른 사람 안에 표를 주면 1개 더)</p>
+ <div class="row"><button class="btn" data-a="tog">함께 모드</button></div></section>`;
+ H={tog:together};
+}
+
+
+const SWT=['게임은 평일에도 해도 된다','숙제는 없어져야 한다','초등학생도 스마트폰을 가져도 된다','급식은 먹고 싶은 만큼만 받아야 한다','쉬는 시간은 20분이 되어야 한다','방학은 지금보다 길어야 한다','형제는 방을 따로 쓰는 게 좋다','주말엔 늦잠을 자는 게 좋다','용돈은 집안일을 해야 받을 수 있다','학교에 교복이 있는 게 좋다','반려동물은 집에서 키우는 게 좋다','시험은 없어도 된다'];
+/* ===== 입장 바꿔 말하기 (v28) ===== */
+function swapTalk(){
+ stop();const kids=[S.players[0].name,S.players[1].name];
+ let topic=pick(SWT),a=Math.random()<.5?0:1;
+ const setup=()=>{
+  const A=kids[a],B=kids[1-a];
+  app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>입장 바꿔 말하기</h2>
+  <p class="how">내 입장을 말한 뒤, 상대 입장을 상대보다 더 잘 말해 봐요. 마지막엔 둘이 "그럼 같이 ~" 한 문장으로 합쳐요. 이기는 사람은 없어요. 어른은 심판이에요.</p>
+  <div class="topic">${esc(topic)}</div>
+  <div class="sides"><div><small>찬성 · 맞아</small><b>${esc(A)}</b></div><div><small>반대 · 아니야</small><b>${esc(B)}</b></div></div>
+  <div class="row"><button class="btn ghost" data-a="nxt">다른 주제</button><button class="btn ghost" data-a="flip">쪽 바꾸기</button><button class="btn" data-a="go">시작</button></div></section>`;
+  H={tog:together,nxt:()=>{topic=pick(SWT);setup()},flip:()=>{a=1-a;setup()},go:()=>turn(0)};
+ };
+ const topicHtml=()=>`<div class="topic small">${esc(topic)}</div>`;
+ const turn=i=>{
+  const A=kids[a],B=kids[1-a];
+  const st=[
+   {w:A,k:'own',t:`${A}: 내 입장을 말해요`,s:'"나는 ~라고 생각해. 왜냐하면…"'},
+   {w:B,k:'own',t:`${B}: 내 입장을 말해요`,s:'"나는 ~라고 생각해. 왜냐하면…"'},
+   {w:B,k:'oth',t:`${B}: ${A}의 입장을 대신 말해요`,s:`"${A}의 생각은 ~지? 왜냐하면…" ${A}보다 더 잘 말하면 성공!`},
+   {w:A,k:'oth',t:`${A}: ${B}의 입장을 대신 말해요`,s:`"${B}의 생각은 ~지? 왜냐하면…" ${B}보다 더 잘 말하면 성공!`}];
+  if(i>=st.length)return merge();
+  const x=st[i];
+  app.innerHTML=`<section class="band center">${stepDots(i,5)}<h2>${esc(x.t)}</h2><p class="how">${esc(x.s)}</p>${topicHtml()}<div class="row"><button class="btn" data-a="go">시작 · 40초</button></div></section>`;
+  H={go:()=>count(40,x.t,x.k==='own'?[[0,'결론부터'],[15,'왜냐하면…'],[30,'다시 결론']]:[[0,'"네 생각은 ~지?"로 시작'],[15,'상대의 이유를 대신 말해요'],[30,'빠진 이유는 없는지 물어요']],topicHtml(),()=>turn(i+1))};
+ };
+ const merge=()=>{
+  app.innerHTML=`<section class="band center">${stepDots(4,5)}<h2>둘이 합의 한 문장</h2><p class="how">두 입장을 모두 담아 "그럼 같이 ~" 한 문장을 만들어요.</p>${topicHtml()}<div class="row"><button class="btn" data-a="go">시작 · 30초</button></div></section>`;
+  H={go:()=>count(30,'합의 한 문장',[[0,'"우리 둘 다 ~는 맞아"'],[12,'"그럼 같이 ~하자"'],[24,'한 문장으로 말해 봐요']],topicHtml(),()=>check(['상대 입장을 "네 생각은 ~지?"로 먼저 말했다','상대의 이유를 하나 이상 정확히 말했다','마지막에 "그럼 같이 ~" 한 문장으로 합의했다'],n=>{
+   [0,1].forEach(k=>award(n,'입장 바꿔 말하기',S.players[k]));
+   S.fam.swaps=S.fam.swaps||[];S.fam.swaps.push({d:Date.now(),topic,n});save();
+   app.innerHTML=`<section class="band center"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h2>${n===3?'둘 다 상대 편이 돼 봤어요!':'좋아요, 다음엔 합의 한 문장까지!'}</h2><p>두 사람 모두 별 ${n}개를 받았어요.</p><p class="note">어른 관찰 한 줄: 마지막 "그럼 같이 ~" 문장이 나왔나요? ${n===3?'네, 나왔어요.':'아직이면 다음에 같이 연습해요.'}</p><div class="row"><button class="btn ghost" data-a="tog">함께 모드</button><button class="btn" data-a="again">한 번 더</button></div></section>`;
+   H={tog:together,again:swapTalk};}))};
+ };
+ setup();
+}
+
+
+/* ===== 혼자 입장 바꿔 말하기 + 부모 앞 검증 (v32) ===== */
+const SW_NEED=2;
+const stepDots=(i,n)=>`<div class="stp" role="img" aria-label="${i+1} / ${n} 단계">${Array.from({length:n},(_,k)=>`<i class="${k<i?'d':k===i?'c':''}"></i>`).join('')}</div>`;
+const swp=p=>{const i=S.players.indexOf(p);if(!p.sw||typeof p.sw!=='object')p.sw={};const w=p.sw;['n','tot','v','vd'].forEach(k=>{if(typeof w[k]!=='number')w[k]=0});if(!Array.isArray(w.log))w.log=[];if(!p.swc||!p.swc.sec)p.swc=i===0?{sec:60,hint:true}:{sec:40,hint:false};return w};
+function soloHub(){
+ stop();const p=P(),w=swp(p),c=p.swc,ok=w.n>=SW_NEED;
+ app.innerHTML=`<section class="band" data-tab="menu"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(p.name)}의 입장 바꿔 말하기</h2>
+ <p class="how">혼자 연습하고, 준비되면 부모님께 한 번 보여 줘요. 한 주제로 ① 내 입장 ② 반대편 입장 ③ "그럼 같이 ~" 합의 한 문장을 차례로 말해요.</p>
+ <div class="sides"><div><small>연습</small><b>${w.tot}번</b></div><div><small>부모님 확인 통과</small><b>${w.v}번${w.v?' ✔':''}</b></div></div>
+ <p class="note">한 번에 ${c.sec}초씩 · 문장 틀 ${c.hint?'보임':'숨김'} (어른 전용에서 바꿀 수 있어요)</p>
+ <div class="row"><button class="btn${ok?' ghost':''}" data-a="pr">연습하기</button><button class="btn${ok?'':' ghost'}" data-a="sh"${ok?'':' aria-disabled="true"'}>부모님께 보여 주기${ok?'':` · 연습 ${SW_NEED-w.n}번 더`}</button></div></section>`;
+ H={menu,pr:()=>soloSwap(false),sh:()=>{if(!ok){toast(`연습을 ${SW_NEED-w.n}번 더 하면 열려요`);return}soloSwap(true)}};
+}
+function soloSwap(show){
+ stop();const p=P(),w=swp(p),c=p.swc,sec=c.sec,mg=Math.max(20,Math.round(sec/2));
+ let topic=pick(SWT),pro=Math.random()<.5;
+ const side=()=>pro?'찬성 · 맞아':'반대 · 아니야',oth=()=>pro?'반대 · 아니야':'찬성 · 맞아';
+ const setup=()=>{
+  app.innerHTML=`<section class="band"><button class="back" data-a="bk">← 그만하기</button><h2>${show?'부모님께 보여 주기':'혼자 연습'}</h2>
+  <p class="how">${show?'부모님 앞에서 같은 순서로 말해요. 부모님은 끝날 때까지 고쳐 주지 않아요.':'부모님이 안 보셔도 돼요. 화면 순서대로 소리 내어 말해요.'}</p>
+  <div class="topic">${esc(topic)}</div>
+  <div class="sides"><div><small>먼저 말할 내 입장</small><b>${side()}</b></div><div><small>다음에 말할 반대편</small><b>${oth()}</b></div></div>
+  <div class="row"><button class="btn ghost" data-a="nx">다른 주제</button><button class="btn ghost" data-a="fl">입장 바꾸기</button><button class="btn" data-a="go">시작</button></div></section>`;
+  H={bk:soloHub,nx:()=>{topic=pick(SWT);setup()},fl:()=>{pro=!pro;setup()},go:()=>step(0)};
+ };
+ const tH=()=>`<div class="topic small">${esc(topic)}</div>`;
+ const step=i=>{
+  if(i>2)return fin();
+  const ST=[
+   {t:`내 입장: ${side()}`,s:'결론부터, 이유와 함께 말해요.',f:'나는 ____ 라고 생각해. 왜냐하면 ____ 때문이야. 그래서 ____.',sec,h:[[0,'결론부터'],[Math.round(sec*.4),'왜냐하면…'],[Math.round(sec*.8),'다시 결론']]},
+   {t:`반대편 입장: ${oth()}`,s:'반대편 사람이 된 것처럼 말해요. 내 입장으로 돌아오면 안 돼요.',f:'너는 ____ 라고 생각하지? 왜냐하면 ____ 때문이지? 맞아, 그럴 수 있어.',sec,h:[[0,'"너는 ~라고 생각하지?"로 시작'],[Math.round(sec*.4),'반대편의 이유를 대신 말해요'],[Math.round(sec*.8),'빠진 이유는 없는지 물어요']]},
+   {t:'합의 한 문장',s:'두 입장을 모두 담아 "그럼 같이 ~" 한 문장을 말해요.',f:'우리 둘 다 ____ 는 맞아. 그럼 같이 ____ 하자.',sec:mg,h:[[0,'"둘 다 ~는 맞아"'],[Math.round(mg*.5),'"그럼 같이 ~하자"'],[Math.round(mg*.8),'한 문장으로!']]}][i];
+  const fr=c.hint?`<div class="frame">${x_(ST)}</div>`:'';
+  function x_(a){return esc(a.f)}
+  app.innerHTML=`<section class="band center">${stepDots(i,3)}<h2>${esc(ST.t)}</h2><p class="how">${esc(ST.s)}</p>${fr}${tH()}<div class="row"><button class="btn" data-a="go">시작 · ${ST.sec}초</button></div></section>`;
+  H={go:()=>{skipLock=show?0:.5;count(ST.sec,ST.t,ST.h,tH()+fr,()=>step(i+1))}};
+ };
+ const fin=()=>{
+  const it=show?['내 입장을 이유와 함께, 시간을 거의 채워 말했다','반대편 입장을 끝까지 반대편으로 말했다 (자기 입장으로 돌아오지 않았다)','"그럼 같이 ~" 한 문장으로 합의했다']:['시간을 거의 채워 말했다','반대편 입장을 끝까지 반대편으로 말했다','"그럼 같이 ~" 한 문장을 말했다'];
+  chkArr(it,show?'부모님이 본 것을 눌러 주세요.':'내가 한 것을 눌러 주세요. 솔직하게!',on=>{
+   w.log.unshift({d:Date.now(),m:show?'s':'p',s:on.map(Number)});w.log=w.log.slice(0,40);
+   if(!show){
+    award(1,'입장 바꿔 말하기(혼자)',p);w.n++;w.tot++;save();
+    app.innerHTML=`<section class="band center"><div class="stars">★</div><h2>연습 끝!</h2><p>${w.n>=SW_NEED?'부모님께 보여 주기가 열렸어요!':`연습을 ${SW_NEED-w.n}번 더 하면 부모님께 보여 줄 수 있어요.`}</p><div class="row"><button class="btn" data-a="hub">입장 바꿔 말하기</button><button class="btn ghost" data-a="again">한 번 더 연습</button></div></section>`;
+    H={hub:soloHub,again:()=>soloSwap(false)};return}
+   const all=on.every(Boolean);
+   if(all){award(3,'입장 바꿔 말하기(검증)',p);w.v++;w.vd=Date.now();w.n=0}
+   save();
+   app.innerHTML=all?`<section class="band center"><div class="stamp" aria-hidden="true">✔</div><div class="stars">★★★</div><h2>부모님 확인 통과!</h2><p>${esc(p.name)}의 입장 바꿔 말하기 도장 ${w.v}개예요.</p><div class="row"><button class="btn" data-a="hub">입장 바꿔 말하기</button></div></section>`
+   :`<section class="band center"><h2>괜찮아요, 한 번 더 연습해요</h2><p>아직 안 된 것:</p><ul class="left">${it.filter((_,k)=>!on[k]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="row"><button class="btn" data-a="pr">연습하기</button><button class="btn ghost" data-a="hub">입장 바꿔 말하기</button></div></section>`;
+   H={hub:soloHub,pr:()=>soloSwap(false)};
+  });
+ };
+ setup();
+}
+
+/* ===== 쪼개기·보고 ===== */
+function split(){
+ stop();let topic=pick(TOPICS);const kids=[S.players[0].name,S.players[1].name];
+ const show=()=>{
+  app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>쪼개기·보고</h2>
+  <p class="how">① 형제 둘이 3분 동안 따로 이야기해요. 어른은 듣지 않아요. ② 대표 한 명이 어른에게 40초 동안 보고해요. ③ 어른이 "네 말은 ~라는 거지?"로 바꿔 말해 확인해요.</p>
+  <div class="topic">${esc(topic)}</div>
+  <div class="row"><button class="btn ghost" data-a="nxt">다른 주제</button><button class="btn" data-a="st">3분 시작</button></div></section>`;
+  H={tog:together,nxt:()=>{topic=pick(TOPICS);show()},st:()=>count(180,'둘이 이야기해요',[[0,'각자 생각을 먼저 말해요'],[60,'서로 이유를 물어요'],[130,'합의 한 문장을 만들어요']],`<div class="topic small">${esc(topic)}</div>`,rep)};
+ };
+ const rep=()=>{
+  app.innerHTML=`<section class="band center"><h2>누가 대표로 보고할까요?</h2><p>둘이 가위바위보나 의논으로 정해요.</p><div class="opts">${kids.map((k,i)=>`<button class="opt" data-a="rp" data-i="${i}">${esc(k)}</button>`).join('')}</div></section>`;
+  H={rp:b=>{const r=+b.dataset.i;count(40,`${kids[r]}의 보고`,[[0,'우리 결론은 ~야'],[12,'왜냐하면…'],[28,'서로 다른 점은…']],`<div class="topic small">${esc(topic)}</div>`,()=>check(['두 사람의 의견을 모두 말했다','이유를 하나 이상 말했다','어른이 바꿔 말해 확인했다'],n=>{
+   award(n,'쪼개기·보고',S.players[r]);award(1,'쪼개기·보고',S.players[1-r]);
+   app.innerHTML=`<section class="band center"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h2>${esc(ga(kids[r]))} 보고를 잘했어요!</h2><p>대표는 별 ${n}개, 함께한 짝은 1개를 받았어요.</p><div class="row"><button class="btn ghost" data-a="tog">함께 모드</button><button class="btn" data-a="again">한 번 더</button></div></section>`;
+   H={tog:together,again:split};}))}};
+ };
+ show();
+}
+
+/* ===== 등 돌리고 설명하기 ===== */
+const SHP=[['동그라미','●'],['네모','■'],['세모','▲'],['별','★']],CLR=[['빨강','#e0483d'],['파랑','#3b7bd4'],['노랑','#e0a800'],['초록','#3d8b37']],POS=['왼쪽 위','가운데 위','오른쪽 위','왼쪽 가운데','한가운데','오른쪽 가운데','왼쪽 아래','가운데 아래','오른쪽 아래'];
+const sceneSvg=sc=>`<svg class="scene" viewBox="0 0 150 150" role="img" aria-label="맞혀야 하는 그림"><g stroke="currentColor" stroke-opacity=".25">${[50,100].map(n=>`<line x1="${n}" y1="0" x2="${n}" y2="150"/><line x1="0" y1="${n}" x2="150" y2="${n}"/>`).join('')}</g>${sc.map(o=>`<text x="${(o.c%3)*50+25}" y="${Math.floor(o.c/3)*50+25}" text-anchor="middle" dominant-baseline="central" font-size="34" fill="${o.k[1]}">${o.s[1]}</text>`).join('')}</svg>`;
+function backExp(){
+ stop();const nm=NAMES(),sc=shuffle([0,1,2,3,4,5,6,7,8]).slice(0,3).map(c=>({c,s:pick(SHP),k:pick(CLR)}));
+ app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>등 돌리고 설명하기</h2>
+ <p class="how">설명하는 사람만 그림을 봐요. 나머지는 등을 돌리고 종이에 3×3 칸을 그려 놓아요. 말로만 설명하면 듣는 사람이 그림을 그려요. 그림에는 모양 세 개가 있어요.</p>
+ <p class="sec">누가 설명할까요?</p><div class="opts">${nm.map((n,i)=>`<button class="opt" data-a="who" data-i="${i}">${esc(n)}</button>`).join('')}</div></section>`;
+ H={tog:together,who:b=>{const w=+b.dataset.i;
+  app.innerHTML=`<section class="band center"><h2>${esc(ga(nm[w]))} 설명해요</h2><p>다른 사람은 등을 돌려요. 준비되면 그림을 눌러요.</p><div class="row"><button class="btn" data-a="go">그림 보기 · 60초</button></div></section>`;
+  H={go:()=>count(60,'말로만 설명해요',[[0,'위치부터! 왼쪽 위처럼'],[20,'색과 모양을 말해요'],[45,'빠진 게 없는지 확인!']],sceneSvg(sc),()=>{
+   app.innerHTML=`<section class="band center"><h2>정답을 맞춰 봐요</h2>${sceneSvg(sc)}<p>${sc.slice().sort((a,b)=>a.c-b.c).map(o=>`${POS[o.c]}: ${o.k[0]} ${o.s[0]}`).join('<br>')}</p><p class="note">그린 그림과 비교해요. 틀려도 괜찮아요. 어떤 말이 부족했을까요?</p><div class="row"><button class="btn" data-a="ck">체크하기</button></div></section>`;
+   H={ck:()=>check(['위·아래·왼쪽·오른쪽 같은 위치 말을 썼다','색과 모양을 모두 말했다','듣는 사람의 질문에 다시 설명했다'],n=>{
+    if(w<2)award(n,'등 돌리고 설명하기',S.players[w]);[0,1].forEach(k=>{if(k!==w)award(1,'등 돌리고 설명하기',S.players[k])});
+    app.innerHTML=`<section class="band center"><div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h2>${n===3?'완벽한 설명이에요!':'좋아요, 다음엔 위치 말부터!'}</h2><p>${w<2?`설명한 ${esc(eun(nm[w]))} 별 ${n}개, `:''}그림을 그린 아이는 별 1개를 받았어요.</p><div class="row"><button class="btn ghost" data-a="tog">함께 모드</button><button class="btn" data-a="again">한 번 더</button></div></section>`;
+    H={tog:together,again:backExp};})};
+  })};
+ }};
+}
+
+/* ===== 사전·사후 측정지 (금·은·동) ===== */
+const ASS=[['신체','또박또박 알아듣기 쉽게 말한다'],['신체','듣는 사람을 보며 말한다'],['언어','상황에 맞는 말투를 쓴다'],['언어','결론과 이유를 나눠서 말한다'],['인지','이유를 대며 말한다'],['인지','남의 말 위에 내 생각을 이어 말한다'],['인지','들은 것을 짧게 요약한다'],['인지','남의 생각이나 증거를 따져 본다'],['사회·정서','끝까지 듣고 순서를 지킨다'],['사회·정서','질문 등으로 대화가 이어지게 돕는다']];
+const STR=['신체','언어','인지','사회·정서'];
+const strAvg=s=>STR.map(g=>{const x=ASS.map((a,i)=>a[0]===g?s[i]:null).filter(v=>v!==null);return x.reduce((a,b)=>a+b,0)/x.length});
+function assess(){
+ const A=S.fam.assess,kids=[S.players[0].name,S.players[1].name];
+ const latest=(n,ph)=>{for(let i=A.length-1;i>=0;i--)if(A[i].name===n&&A[i].phase===ph)return A[i];return null};
+ const fmt=e=>e?strAvg(e.s).map((v,i)=>`${STR[i]} ${v.toFixed(1)}`).join(' · '):'아직 없어요';
+ app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>사전·사후 측정지</h2>
+ <p class="how">2분 발표, 생각 문장 토크, 등 돌리고 설명하기를 한 뒤 어른이 금·은·동으로 표시해요. 금은 늘 그렇다, 은은 가끔, 동은 아직이에요. 시작할 때(사전)와 몇 주 뒤(사후)에 한 번씩 해요. 가족이 보는 기록이고 공식 검사는 아니에요.</p>
+ ${kids.map(n=>`<div class="recard"><b>${esc(n)}</b><p class="note">사전: ${fmt(latest(n,'사전'))}<br>사후: ${fmt(latest(n,'사후'))}</p></div>`).join('')}
+ <div class="drills">${kids.flatMap((n,i)=>['사전','사후'].map(ph=>`<button class="dr" data-a="run" data-i="${i}" data-p="${ph}"><b>${esc(n)} ${ph}</b><span>10개 항목 체크</span></button>`)).join('')}</div>
+ <p class="note">평균은 금 3점, 은 2점, 동 1점으로 계산해요. 가능하면 다른 어른도 따로 표시해 보면 더 믿을 만해요.</p></section>`;
+ H={tog:together,run:b=>assessRun(kids[+b.dataset.i],b.dataset.p)};
+}
+function assessRun(name,phase){
+ const sel=ASS.map(()=>null);
+ app.innerHTML=`<section class="band"><button class="back" data-a="as">← 측정지</button><h2>${esc(name)} · ${phase}</h2><p class="how">금(늘 그래요) · 은(가끔) · 동(아직)</p>
+ ${ASS.map((a,i)=>`<div class="recard"><small class="note">${a[0]}</small><div>${esc(a[1])}</div><div class="tri" data-r="${i}" style="margin-top:8px">${[['금',3],['은',2],['동',1]].map(x=>`<button data-a="rt" data-i="${i}" data-v="${x[1]}" aria-pressed="false" aria-label="${esc(a[1])}: ${x[0]}">${x[0]}</button>`).join('')}</div></div>`).join('')}
+ <div class="row"><button class="btn" data-a="sv">저장하기</button></div></section>`;
+ H={as:assess,rt:b=>{const i=+b.dataset.i;sel[i]=+b.dataset.v;app.querySelectorAll(`.tri[data-r="${i}"] button`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))},
+  sv:()=>{if(sel.some(v=>v===null)){toast('10개 항목을 모두 표시해 주세요');return}
+   S.fam.assess.push({d:Date.now(),name,phase,s:sel.slice()});S.fam.assess=S.fam.assess.slice(-40);save();
+   const avg=strAvg(sel),other=S.fam.assess.slice(0,-1).reverse().find(e=>e.name===name&&e.phase!==phase),oa=other?strAvg(other.s):null;
+   app.innerHTML=`<section class="band"><h2>${esc(name)} ${phase} 기록 완료</h2>
+   ${STR.map((g,i)=>`<div class="rv"><b>${g}</b><span>${avg[i].toFixed(1)}${oa?` (${other.phase} ${oa[i].toFixed(1)}, ${avg[i]-oa[i]>0?'+':''}${(avg[i]-oa[i]).toFixed(1)})`:''}</span></div>`).join('')}
+   <p class="note">숫자보다 어떤 항목이 동이었는지가 중요해요. 동인 항목 하나를 다음 한 달의 목표로 정해요.</p>
+   <div class="row"><button class="btn" data-a="as">측정지로</button></div></section>`;H={as:assess};}};
+}
+
+/* ===== 가족 우군 토너먼트: 이기는 사람이 없고 '그럼 같이'를 보상 ===== */
+const FT=['주말에 어디 갈지 정하기: 바다 vs 산','저녁 메뉴 정하기: 면 vs 밥','잠자기 전 30분: 책 읽기 vs 영상 보기','집안일 나누기: 요일별 vs 그때그때','여행 때 아침: 일찍 일어나기 vs 느긋하게','거실 TV 시간: 가족 영화 vs 각자 하고 싶은 것','용돈 쓰기: 바로 쓰기 vs 모아서 쓰기','쉬는 날 아침: 함께 산책 vs 집에서 쉬기','간식 고르기: 과일 vs 과자','주말 오후: 도서관 가기 vs 놀이터 가기','생일 파티: 집에서 하기 vs 밖에서 하기','저녁 식사 후: 같이 설거지하기 vs 순서 정해서 하기','TV 보는 날: 주중에 조금씩 vs 주말에 몰아서','방 정리: 매일 조금씩 vs 일주일에 한 번 크게','가족 사진 찍기: 집에서 vs 공원에서','이번 달 가족 나들이: 시장 구경 vs 박물관 구경'];
+const TNB=[['들었어','상대 말을 먼저 바꿔 말했다 (네 말은 ~지?)'],['맞아','상대 말 중 맞는 부분을 인정했다'],['그럼 같이','"그럼 같이 ~할까?"로 함께 정할 방법을 말했다'],['우리 한 문장','둘이 함께 정한 한 문장이 만들어졌다']];
+function tourney(){
+ stop();const nm=NAMES(),topics=shuffle(FT).slice(0,3);let r=0,bonus=0,joint=0;const done=[];
+ const intro=()=>{
+  app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>가족 우군 토너먼트</h2>
+  <p class="how">이기는 사람도 지는 사람도 없어요. 3라운드 동안 돌아가며 말하고, 듣고, "그럼 같이"를 찾을수록 우군 보너스가 쌓여요. 아이 둘의 별은 우군 보너스로 올라요.</p>
+  <div class="tree"><div><small>말하는 사람</small>내 생각과 이유를 30초 동안 말해요</div><div class="l1"><small>듣는 사람</small>들었어 → 맞아 → 그럼 같이 순서로 30초 동안 답해요</div><div class="l2"><small>지켜보는 사람</small>우군 보너스 체크를 눌러요</div></div>
+  <div class="row"><button class="btn" data-a="go">시작해요</button></div></section>`;
+  H={tog:together,go:round};
+ };
+ const round=()=>{
+  const sp=r%3,li=(r+1)%3,wa=(r+2)%3,t=topics[r],box=`<div class="topic small">${esc(t)}</div>`;
+  app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>라운드 ${r+1}/3</h2>
+  <div class="topic">${esc(t)}</div>
+  <div class="tree"><div><small>말하는 사람</small>${esc(nm[sp])}</div><div class="l1"><small>듣는 사람</small>${esc(nm[li])}</div><div class="l2"><small>지켜보는 사람</small>${esc(nm[wa])}</div></div>
+  <p class="note">예) 말: 나는 바다가 좋아. 시원하거든. → 답: 네 말은 시원해서 바다가 좋다는 거지? 맞아, 더운 날엔 좋아. 그럼 같이 이번엔 바다, 다음엔 산 어때?</p>
+  <div class="row"><button class="btn" data-a="st">${esc(nm[sp])} 말하기 · 30초</button></div></section>`;
+  H={tog:together,st:()=>count(30,`${nm[sp]}의 말`,[[0,'내 생각 먼저'],[10,'왜냐하면…'],[22,'어떻게 생각해?']],box,()=>
+   count(30,`${nm[li]}의 답`,[[0,'들었어: 네 말은 ~지?'],[9,'맞아: 맞는 부분'],[18,'그럼 같이: 함께 정할 방법']],box,()=>check2(sp,li,wa)))};
+ };
+ const check2=(sp,li,wa)=>{
+  const on=TNB.map(()=>false);
+  app.innerHTML=`<section class="band"><h2>${esc(ga(nm[wa]))} 체크해 줘요</h2><p class="how">해낸 것을 눌러요. 많이 눌러도 되고 적어도 괜찮아요. 우군 보너스는 모두가 같이 받아요.</p>
+  <div class="checks">${TNB.map((c,i)=>`<button class="chk" data-a="tg" data-i="${i}" aria-pressed="false"><b>${c[0]}</b> · ${esc(c[1])}</button>`).join('')}</div>
+  <div class="recard"><label>우리가 정한 한 문장 (선택)<input id="jn" maxlength="50" style="width:100%;margin:6px 0 0" placeholder="예) 이번엔 바다, 다음엔 산"></label></div>
+  <div class="row"><button class="btn" data-a="ok">${r<2?'다음 라운드':'결과 보기'}</button></div></section>`;
+  H={tog:together,tg:b=>{const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]))},
+   ok:()=>{const n=on.filter(Boolean).length,j=document.getElementById('jn').value.trim();bonus+=n;if(on[2]||j)joint++;done.push({t:topics[r],n,j});r++;if(r<3)round();else fin()}};
+ };
+ const fin=()=>{
+  const st=Math.min(3,1+(bonus>=4?1:0)+(bonus>=8?1:0));
+  [0,1].forEach(p=>award(st,'가족 우군 토너먼트',S.players[p]));
+  S.fam.tours.push({d:Date.now(),bonus,joint});S.fam.tours=S.fam.tours.slice(-30);save();
+  app.innerHTML=`<section class="band center"><h2>우리는 모두 우군이에요!</h2><p class="lead" style="color:var(--ink)">우군 보너스 <b>${bonus}</b>/12 · "그럼 같이" <b>${joint}</b>번</p>
+  <div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
+  ${done.map((d,i)=>`<div class="fb"><b>라운드 ${i+1}</b> · ${esc(d.t)}<span>${d.j?`우리가 정한 말: ${esc(d.j)}`:'한 문장은 다음에 만들어 봐요.'}</span></div>`).join('')}
+  <p class="note">누가 이겼는지는 세지 않아요. 아이 둘에게 별 ${st}개가 올랐어요. 점수가 낮아도 괜찮아요. 가장 적게 체크한 항목 하나를 다음에 해 봐요.</p>
+  <div class="row"><button class="btn ghost" data-a="tog">함께 모드</button><button class="btn" data-a="again">한 번 더</button></div></section>`;
+  H={tog:together,again:tourney};
+ };
+ intro();
+}
+
+
+/* ===== 하루치: 하루에 정한 개수만큼 하면 부모님께 보여 주고 도장 받기 ===== */
+const dayKey=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const dayp=p=>{if(!Array.isArray(p.ds))p.ds=[];if(![2,3,4,5].includes(p.dayN))p.dayN=3;return p.dayN};
+const todayN=p=>{const k=dayKey(Date.now());return p.log.filter(l=>l.d&&dayKey(l.d)===k).length};
+const dayOk=p=>{dayp(p);return p.ds.some(x=>x.d===dayKey(Date.now()))};
+const dayCard=p=>{const n=dayp(p),t=todayN(p),done=t>=n,ok=dayOk(p);
+ const dots=Array.from({length:n},(_,i)=>`<i class="${i<t?'d':''}"></i>`).join('');
+ const head=ok?'오늘 하루치 완료 ✓':done?'오늘 하루치 끝! 부모님께 보여 주세요':`오늘 하루치 ${t}/${n}`;
+ return `<div class="day${done&&!ok?' due':''}${ok?' ok':''}"><div class="dt"><b>${head}</b><div class="dd" role="img" aria-label="오늘 ${Math.min(t,n)}/${n}개 했어요">${dots}</div></div>${done&&!ok?'<button class="btn" data-a="dayc">부모님께 보여 주기</button>':ok?`<span class="dk">도장 ${p.ds.length}개</span>`:''}</div>`};
+function dayCheck(){
+ stop();const p=P(),k=dayKey(Date.now()),names=[...new Set(p.log.filter(l=>l.d&&dayKey(l.d)===k).map(l=>l.drill))].slice(0,6);
+ const items=['오늘 한 것 중 하나를 부모님 앞에서 다시 말했다 (또는 풀었다)','이유를 붙여서 말했다 ("왜냐하면…")','끝까지 또박또박, 부모님을 보며 말했다'];
+ const on=items.map(()=>false);
+ app.innerHTML=`<section class="band"><h2>${esc(p.name)}의 하루치 확인</h2><p class="how">오늘 한 것: ${names.length?names.map(esc).join(' · '):'연습'}<br>부모님 앞에서 하나만 다시 해 보게 하고, 해낸 것을 눌러 주세요.</p>
+ <div class="checks">${items.map((c,i)=>`<button class="chk" data-a="tg" data-i="${i}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
+ <div class="row"><button class="btn" data-a="ok">도장 받기</button></div></section>`;
+ H={home,tg:b=>{const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]))},
+  ok:()=>{if(on.every(Boolean)){if(!dayOk(p))p.ds.push({d:k,n:todayN(p)});p.ds=p.ds.slice(-120);save();sfx('win');
+    app.innerHTML=`<section class="band center"><div class="stamp" aria-hidden="true">✔</div><h2>오늘 하루치 확인 통과!</h2><p>${esc(p.name)}의 도장 ${p.ds.length}개째예요. 오늘도 수고했어요.</p><div class="row"><button class="btn" data-a="home">처음 화면</button></div></section>`;H={home}}
+   else{const miss=items.filter((_,i)=>!on[i]);
+    app.innerHTML=`<section class="band center"><h2>${on.filter(Boolean).length}개 통과! 거의 다 왔어요</h2><p class="how">아직 못 한 것</p><ul class="mlist">${miss.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><p class="note">하나만 더 연습한 뒤 다시 확인받아도 좋고, 내일 해도 괜찮아요.</p><div class="row"><button class="btn ghost" data-a="home">처음 화면</button><button class="btn" data-a="again">다시 확인</button></div></section>`;H={home,again:dayCheck}}}};
+}
+/* ===== 설정: 화면 모드 · 소리 · 어른 전용 ===== */
+function settings(){
+ stop();armed=false;const snd=S.sound!==false;
+ const TH=[['auto','자동','기기 설정을 따라가요'],['light','밝게','항상 밝은 화면'],['dark','어둡게','항상 어두운 화면']];
+ app.innerHTML=`<section class="band" data-tab="set"><button class="back" data-a="home">← 처음으로</button><h2>설정</h2>
+ <div class="alb"><h3>화면 모드</h3><p class="note">밝은 화면이 눈부시면 어둡게, 낮에는 밝게 바꿔 보세요.</p><div class="opts" role="radiogroup" aria-label="화면 모드">${TH.map(t=>`<button class="opt${S.theme===t[0]?' on':''}" role="radio" aria-checked="${S.theme===t[0]}" data-a="th" data-k="${t[0]}"><b>${t[1]}</b><br><span class="note">${t[2]}</span></button>`).join('')}</div></div>
+ <div class="alb"><h3>소리 효과</h3><p class="note">정답·별 받을 때 짧은 소리가 나요.</p><div class="row"><button class="btn ghost" data-a="sn">${snd?'🔊 켜짐 · 끄기':'🔇 꺼짐 · 켜기'}</button></div></div>
+ <div class="alb"><h3>어른 전용</h3><p class="note">연습 시간·문장 틀 맞춤, 백업, 기록 지우기가 있어요.</p><div class="row"><button class="btn ghost" data-a="par">어른 전용 열기</button></div></div>
+ <p class="ver">${APP_VER}</p></section>`;
+ H={home,th:b=>{S.theme=b.dataset.k;save();applyTheme();sfx('ok');settings();toast({auto:'기기 설정을 따라가요',light:'밝은 화면으로 바꿨어요',dark:'어두운 화면으로 바꿨어요'}[S.theme])},sn:()=>{S.sound=!snd;save();if(S.sound)sfx('ok');settings()},par:parent};
+}
+/* ===== 어른 전용 영역 (안내 · 소리 · 백업 · 초기화) ===== */
+function parent(){
+ const a=3+Math.floor(Math.random()*7),b=3+Math.floor(Math.random()*7),ans=a*b;
+ app.innerHTML=`<section class="band"><button class="back" data-a="home">← 처음으로</button><h2>어른 전용</h2><p class="how">아이가 실수로 열지 않게 확인해요. ${a} × ${b} = ?</p>
+ <div class="recard"><label>답<input id="pg" inputmode="numeric" autocomplete="off"></label></div><div class="row"><button class="btn" data-a="ok">열기</button></div></section>`;
+ H={home,ok:()=>{if(+document.getElementById('pg').value===ans)parentOpen();else toast('다시 한 번 계산해 봐요')}};
+}
+function parentOpen(){
+ armed=false;const snd=S.sound!==false;
+ app.innerHTML=`<section class="band"><button class="back" data-a="home">← 처음으로</button><h2>어른 전용</h2><p class="ver">${APP_VER}</p>
+ <div class="alb"><h3>안내</h3><ul><li>하루 1~2개, 5분이면 충분해요. 식탁 토크 전후에 해도 좋아요.</li> <li>아이가 소리 내어 말하고, 끝나면 부모님이 체크해 주세요. 체크 하나가 별 하나예요.</li> <li>말하는 중에는 고쳐 주지 말고, 체크 화면에서 하나만 짚어 주세요.</li> <li>별 15개를 모으면 승급 시험이 열려요. 3번 모두 체크 3개를 다 받으면 L2 말새싹으로 승급해요.</li> <li>L2가 되면 L2 승급 시험(요약하기·들었어·우군 만들기를 무작위 순서로 한 번씩)에 도전해요. 세 라운드를 모두 만점으로 통과하면 L3 말나무가 돼요.</li> <li>L3 말나무가 되면 반박 받아치기가 열려요. 상대의 반박을 듣고 "맞아 → 그런데"로 답하는 연습이에요.</li> <li>L3 근거 대기는 주장에 이유·예·출처를 붙이는 연습이에요. 말이 끝나면 어른이 "예를 들면?" "출처는?" 카드를 읽어 줘요. 아이를 이기려는 질문이 아니라 말을 더 단단하게 도와주는 질문이에요.</li> <li>이 화면에서는 마이크를 쓸 수 없어요. 승급 시험은 휴대폰 녹음 앱으로 녹음해 두면 나중에 비교하기 좋아요.</li></ul></div>
+ <div class="alb"><h3>소리 효과</h3><p class="note">정답·별 받을 때 짧은 소리가 나요. 식탁에서는 꺼 두어도 돼요.</p><div class="row"><button class="btn ghost" data-a="sn">${snd?'🔊 켜짐 · 끄기':'🔇 꺼짐 · 켜기'}</button></div></div>
+ <div class="alb"><h3>입장 바꿔 말하기 맞춤</h3><p class="note">아이마다 말하는 시간과 문장 틀(빈칸 힌트)을 정해요. 틀을 언제 숨길지는 어른이 정해요.</p>${S.players.map((p,i)=>{swp(p);return `<div class="recard"><b>${esc(p.name)}</b> <span class="note">연습 ${p.sw.tot}번 · 통과 ${p.sw.v}번</span><label>시간 <select id="sws${i}">${[30,40,50,60,75,90].map(v=>`<option value="${v}"${p.swc.sec===v?' selected':''}>${v}초</option>`).join('')}</select></label><label><input type="checkbox" id="swh${i}"${p.swc.hint?' checked':''}> 문장 틀 보이기</label></div>`}).join('')}<div class="row"><button class="btn ghost" data-a="swv">저장</button></div></div>
+ <div class="alb"><h3>하루치 연습 개수</h3><p class="note">하루에 이만큼 하면 "부모님께 보여 주기"가 열려요. 아이마다 정해요.</p>${S.players.map((p,i)=>{dayp(p);return `<div class="recard"><b>${esc(p.name)}</b> <span class="note">하루치 도장 ${p.ds.length}개</span><label>하루 개수 <select id="dyn${i}">${[2,3,4,5].map(v=>`<option value="${v}"${p.dayN===v?' selected':''}>${v}개</option>`).join('')}</select></label></div>`}).join('')}<div class="row"><button class="btn ghost" data-a="dyv">저장</button></div></div>
+ <div class="alb"><h3>백업·옮기기</h3><p class="note">기록은 이 기기의 이 브라우저에만 저장돼요. 아래 글을 복사해 두었다가 다른 기기에서 붙여 넣으면 옮길 수 있어요. 가져오면 지금 기록이 바뀌어요.</p>
+ <textarea id="bk" class="tx-area" aria-label="백업 내용">${esc(JSON.stringify(S))}</textarea>
+ <div class="row"><button class="btn ghost" data-a="cp">복사</button><button class="btn ghost" data-a="im">${armed?'':'붙여 넣은 내용으로 바꾸기'}</button></div></div>
+ <div class="alb"><h3>기록 지우기</h3><p class="note">별과 연습 기록을 모두 지워요. 함께 모드 결과(약속·투표·앨범)는 남아요. 이름은 그대로예요.</p><div class="row"><button class="btn ghost" data-a="rs">기록 모두 지우기</button></div></div></section>`;
+ let a1=false,a2=false;
+ H={home,dyv:()=>{S.players.forEach((p,i)=>{p.dayN=+document.getElementById('dyn'+i).value});save();toast('저장했어요')},swv:()=>{S.players.forEach((p,i)=>{p.swc={sec:+document.getElementById('sws'+i).value,hint:document.getElementById('swh'+i).checked}});save();toast('저장했어요')},sn:()=>{S.sound=!snd;save();if(S.sound)sfx('ok');parentOpen()},
+  cp:()=>{const t=document.getElementById('bk');try{navigator.clipboard.writeText(t.value).then(()=>toast('복사했어요'),()=>{t.select();toast('글을 길게 눌러 복사해 주세요')})}catch(e){t.select();toast('글을 길게 눌러 복사해 주세요')}},
+  im:()=>{let o;try{o=JSON.parse(document.getElementById('bk').value)}catch(e){toast('백업 글이 올바르지 않아요');return}
+   if(!o||!Array.isArray(o.players)||o.players.length<2||o.players.some(p=>typeof p.stars!=='number')){toast('백업 글이 올바르지 않아요');return}
+   if(!a1){a1=true;toast('지금 기록이 바뀌어요. 한 번 더 누르면 가져와요');return}
+   try{localStorage.setItem(KEY,JSON.stringify(o));location.reload()}catch(e){toast('이 기기에서는 가져올 수 없어요')}},
+  rs:()=>{if(!a2){a2=true;toast('한 번 더 누르면 기록을 지워요');return}S={cur:0,players:S.players.map(p=>blank(p.name)),fam:S.fam,sound:S.sound,theme:S.theme};save();toast('기록을 지웠어요');parentOpen()}};
+}
+
+/* ===== 가족 앨범: 함께 모드로 만든 것 모아 보기 ===== */
+function album(){
+ const f=S.fam,dt=t=>new Date(t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'});
+ const sec=(t,body,empty)=>`<div class="alb"><h3>${t}</h3>${body||`<p class="note">${empty}</p>`}</div>`;
+ const pr=f.promise?`<ol>${[...f.promise.picks,...f.promise.own].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'';
+ const vt=f.votes.length?`<ul>${f.votes.slice(-5).reverse().map(v=>`<li><b>${esc(v.topic)}</b> → ${esc(v.win)} <span class="note">(${esc(v.by)} · ${dt(v.d)})</span></li>`).join('')}</ul>`:'';
+ const mp=f.maps.length?`<ul>${f.maps.slice(-3).reverse().map(m=>`<li>${esc(m.name)}: ${esc(m.c)}<br><span class="note">반박 “${esc(m.o)}” → ${esc(m.a)}</span></li>`).join('')}</ul>`:'';
+ const rf=f.refl.filter(e=>e.note).slice(-5).reverse();const rl=rf.length?`<ul>${rf.map(e=>`<li>${esc(e.note)} <span class="note">(${esc(e.name)} · ${dt(e.d)})</span></li>`).join('')}</ul>`:'';
+ const joint=f.tours.reduce((a,t)=>a+(t.joint||0),0);
+ const nums=`<ul><li>생각 문장 토크 ${f.talks||0}번</li><li>가족 우군 토너먼트 ${f.tours.length}번${f.tours.length?` · "그럼 같이" ${joint}번`:''}</li><li>1분 성찰 ${f.reflN||0}번 · 숙성 투표 ${f.votes.length}번 · 측정지 ${f.assess.length}번</li></ul>`;
+ app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>가족 앨범</h2><p class="how">우리가 같이 만든 것들이에요. 화면을 캡처해서 냉장고 옆에 붙여도 좋아요.</p>
+ ${sec('우리 말하기 약속',pr,'아직 약속이 없어요. 함께 모드에서 약속 만들기를 해 봐요.')}
+ ${sec('숙성 투표로 정한 것',vt,'아직 투표 결과가 없어요.')}
+ ${sec('우리가 그린 논증 지도',mp,'혼자 메뉴의 논증 지도를 만들면 여기에 모여요.')}
+ ${sec('성찰 한 줄',rl,'1분 성찰에서 쓴 한 줄이 여기에 모여요.')}
+ ${sec('함께한 횟수',nums,'')}</section>`;
+ H={tog:together};
+}
+
+/* 하단 탭: 홈·혼자·함께·기록 화면에서만 보인다(연습 중에는 숨겨 방해를 줄임) */
+const nav=document.getElementById('tabs');
+const tabGo={home,menu,tog:together,rec:record,set:settings};
+const hudFill=()=>{const b=app.querySelector('.band');if(!b||b.querySelector('.hud2'))return;const t=S.players.reduce((a,p)=>a+p.stars,0),d=document.createElement('div');d.className='hud2';d.innerHTML=(b.dataset.tab?'':'<button type="button" class="hhome" data-gohome="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>처음 화면</button>')+`<span class="hp" aria-label="모은 별 ${t}개">⭐ ${t}</span>`;b.insertBefore(d,b.firstChild)};
+const tabsUpdate=()=>{const el=app.querySelector('[data-tab]'),home=!!el&&el.dataset.tab==='home',vw=home?el.dataset.view:'';nav.hidden=!el;document.body.classList.toggle('hastabs',!!el);document.body.classList.toggle('lob',vw==='lob');document.body.classList.toggle('pth',vw==='pth');document.body.classList.toggle('bsky',!home);if(!home)hudFill();nav.querySelectorAll('button').forEach(b=>{if(el&&b.dataset.t===el.dataset.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&tabGo[b.dataset.t])tabGo[b.dataset.t]()});
+try{new MutationObserver(tabsUpdate).observe(app,{childList:true})}catch(e){}
+
+home();tabsUpdate();
+}
+</script>
+</body>
+</html>

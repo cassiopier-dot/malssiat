@@ -1,0 +1,11 @@
+{
+  "name": "malssiat-debate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "말씨앗 토론 연습 (Android)",
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}

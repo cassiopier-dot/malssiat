@@ -1,0 +1,7 @@
+{
+  "appId": "com.malssiat.debate",
+  "appName": "말씨앗",
+  "webDir": "www",
+  "backgroundColor": "#FDFCFF",
+  "android": { "allowMixedContent": false }
+}
