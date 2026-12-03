@@ -213,7 +213,7 @@ body.pth{background:light-dark(#fffdf4,#101a0c)}
 .nd.big{width:88px;height:88px;font-size:40px}
 .nd.cu{background:var(--c);box-shadow:0 8px 0 var(--cd),0 0 0 8px light-dark(rgba(53,185,74,.22),rgba(121,197,108,.25));animation:pulse 1.8s ease-in-out infinite}
 .nd.dn{background:#ffc928;box-shadow:0 8px 0 #c98f0a}
-.nd.op{background:var(--tint2);box-shadow:0 8px 0 light-dark(#cfc9f5,#14123a);border:3px solid light-dark(#b9b2f2,#5b55c9)}
+.nd.op{background:var(--tint2);box-shadow:0 8px 0 light-dark(#b7dde6,#0a1f26);border:3px solid light-dark(#9fd0dc,#2a7f98)}
 .nd.lk{background:light-dark(#e3e5df,#2a3228);box-shadow:0 8px 0 light-dark(#b2b6ad,#1a201a);font-size:28px;filter:grayscale(1);opacity:.9}
 .nd:active{transform:translateX(var(--x)) translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .nd:focus-visible{outline:4px solid #1b5fb0;outline-offset:4px}
@@ -312,7 +312,7 @@ body.bsky .next{color:var(--ink);background:var(--tint2);box-shadow:none;border-
 body.bsky .next .ic{background:var(--card)}
 body.bsky .next small{color:var(--mut);opacity:1}
 body.bsky .next b{word-break:keep-all;overflow-wrap:anywhere}
-body.bsky .next .go{color:var(--on);background:var(--leaf2);border-radius:14px;padding:10px 16px;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+body.bsky .next .go{color:var(--on);background:var(--leaf2);border-radius:14px;padding:10px 16px;box-shadow:0 4px 12px rgba(14,116,144,.3)}
 
 /* ===== v28 디자인 정리: 얇은 테두리·한 가지 글씨 위계·큰 여백 ===== */
 body.bsky .dr{border:1px solid var(--line);box-shadow:none;border-radius:18px;padding:16px;align-items:center;position:relative;background:var(--card)}
@@ -416,18 +416,18 @@ body.bsky .drills>.dr:nth-child(2){animation-delay:.04s}body.bsky .drills>.dr:nt
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ===== v34: kidsui(OpenKids, MIT) 색감 — 값은 공개된 토큰을 참고, 글꼴(Jua/Noto)은 한글이라 유지 ===== */
-:root{--bg:light-dark(#FDFCFF,#12102b);--ink:light-dark(#1E1B4B,#ECEAFE);--mut:light-dark(#585487,#B7B3DE);--card:light-dark(#FFFFFF,#1c1a3f);--line:light-dark(#E0DAF5,#35306a);
- --leaf:light-dark(#4F46E5,#8E88F7);--leaf2:light-dark(#4338CA,#A9A4FA);--leaf3:light-dark(#3730A3,#5b55c9);--on:light-dark(#FFFFFF,#12102b);
- --sun:#F5A623;--star:light-dark(#9a5b00,#F5A623);--hero:light-dark(#4F46E5,#2c2788);
+:root{--bg:light-dark(#F4FAFB,#0b1a1f);--ink:light-dark(#0F2A33,#E3F4F8);--mut:light-dark(#46646E,#A5C6CF);--card:light-dark(#FFFFFF,#12272e);--line:light-dark(#C3E3EA,#26454f);
+ --leaf:light-dark(#0E7490,#5CC3DC);--leaf2:light-dark(#0B5F78,#86D6EA);--leaf3:light-dark(#0A4B5F,#1d6d84);--on:light-dark(#FFFFFF,#0b1a1f);
+ --sun:#FF9F1C;--star:light-dark(#9a5b00,#F5A623);--hero:light-dark(#0E7490,#0c4a5c);
  --grow:light-dark(#357f2f,#79c56c);--grow2:light-dark(#2c6b28,#8fd283);
  --ok:#10B964;--bad:#EF4444;--pink:#F43F7A;--info:#06B6D4;
- --tint:light-dark(rgba(79,70,229,.10),rgba(142,136,247,.20));--tint2:light-dark(#EDEBFD,#201d4d);--ch:light-dark(#E8E5FC,#2a2660);
- --r-sm:10px;--r-md:16px;--r-lg:24px;--sh-sm:0 2px 8px rgba(30,27,75,.08);--sh-md:0 4px 16px rgba(30,27,75,.10);--sh-lg:0 8px 30px rgba(30,27,75,.14)}
+ --tint:light-dark(rgba(14,116,144,.10),rgba(92,195,220,.20));--tint2:light-dark(#DDF1F5,#123039);--ch:light-dark(#D2ECF2,#173a45);
+ --r-sm:10px;--r-md:16px;--r-lg:24px;--sh-sm:0 2px 8px rgba(15,42,51,.08);--sh-md:0 4px 16px rgba(15,42,51,.10);--sh-lg:0 8px 30px rgba(15,42,51,.14)}
 body.bsky,body.pth{background:var(--bg)}
 /* 식물·신호등 초록은 '자라는 것'의 색으로 유지 */
 .stem{stroke:var(--grow2)}.leaf{fill:var(--grow)}.bud{fill:var(--grow2)}.opt.cg{border-left-color:var(--ok)}
 /* 버튼: 딱딱한 3D 밑줄 대신 부드러운 그림자 */
-.btn{box-shadow:0 4px 16px rgba(79,70,229,.32)}.btn:active:not(:disabled){box-shadow:0 1px 4px rgba(79,70,229,.3)}
+.btn{box-shadow:0 4px 16px rgba(14,116,144,.32)}.btn:active:not(:disabled){box-shadow:0 1px 4px rgba(14,116,144,.3)}
 .btn.ghost,body.bsky .btn.ghost{box-shadow:none;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
 .next{box-shadow:var(--sh-md)}.next:active{box-shadow:var(--sh-sm)}
 /* 카드·선택지: 얇은 인디고 테두리 + 작은 그림자, 둥글기 16/24 */
@@ -489,8 +489,8 @@ body.lob,body.pth{background:var(--bg)}
 .lobby .mascot.big svg{animation:none}
 .pop{background:var(--tint2)}.pop:before{border-bottom-color:var(--tint2)}
 .pop.lk{background:light-dark(#F4F3FA,#1a1840)}.pop.lk:before{border-bottom-color:light-dark(#F4F3FA,#1a1840)}
-.nd.op{background:var(--tint);box-shadow:0 6px 0 light-dark(#D9D3F7,#14123a)}
-.nd.lk{background:light-dark(#ECEBF3,#26244a);box-shadow:0 6px 0 light-dark(#D3D1E2,#14123a)}
+.nd.op{background:var(--tint);box-shadow:0 6px 0 light-dark(#BFE0E8,#0a1f26)}
+.nd.lk{background:light-dark(#E8F0F2,#1b3038);box-shadow:0 6px 0 light-dark(#CBDADF,#0a1f26)}
 .nd.cu{box-shadow:0 6px 0 var(--cd)}
 .un.lk .ub{border-bottom-color:light-dark(#DAD7EA,#34315f)}
 .ptop{background:var(--bg)}
@@ -511,7 +511,52 @@ body.lob,body.pth{background:var(--bg)}
 .day .btn{margin:0;min-height:44px;padding:0 16px;font-size:15px;flex:none}
 .day .dk{font-size:13px;font-weight:700;color:var(--ok)}
 .pth .day{margin:6px 6px 0}
+/* v43: 약속 카드 신호등 색 띠 복원 — v28 테두리가 덮어쓴 것을 되살림 */
+body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left:10px solid var(--sun)}body.bsky .opt.cr{border-left:10px solid var(--bad)}
 .mlist{text-align:left;margin:6px auto 12px;padding-left:20px;max-width:340px}.mlist li{margin:4px 0}
+
+/* 남은 옛 색·낮은 글자 대비 정리 (다른 세션에서 게시된 v40 내용 합침) */
+.day .dk{color:light-dark(#047857,#3ddc97)}
+.ub small,.one .lab{color:light-dark(var(--cd),color-mix(in srgb,var(--c) 45%,#fff))}
+.dots i{background:var(--line)}
+.dots i.c{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.opt.cr{border-left-color:var(--bad)}
+.nd.dn,.dots i.d{background:var(--sun)}
+.ck{color:light-dark(#047857,#047857)}
+
+/* v40 홈: 화분이 주인공인 보라 블록 + 오늘 할 것 카드 한 장 */
+.one{padding:0 4px 28px}
+.hx{background:var(--hero);color:#fff;border-radius:28px;padding:12px 12px 62px;margin-top:8px}
+.hx-top{display:flex;align-items:center;gap:8px}
+.hx-kids{display:flex;gap:6px;flex:1;min-width:0}
+.hx-k{border:0;border-radius:999px;padding:0 16px;min-height:42px;font:inherit;font-weight:700;font-size:16px;color:#fff;background:rgba(255,255,255,.16);cursor:pointer;transition:background-color .2s,transform .2s var(--spring)}
+.hx-k:active{transform:scale(.95)}
+.hx-k[aria-pressed=true]{background:#fff;color:#0A4B5F}
+.hx-k:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hx-star{font-weight:800;font-size:17px;background:rgba(255,255,255,.16);padding:8px 13px;border-radius:999px;white-space:nowrap}
+.hx-pot{display:flex;flex-direction:column;align-items:center;margin-top:14px}
+.hx-disc{width:min(50vw,184px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.hx-disc .bigseed{width:84%}
+.hx-lv{margin:12px 0 0;font-weight:800;font-size:17px}
+.hx-bar{width:min(220px,72%);height:8px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:8px;overflow:hidden}
+.hx-bar u{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .5s var(--spring)}
+.hx-need{margin:7px 0 0;font-size:14px;opacity:.9}
+.hx-card{position:relative;margin:-40px 8px 0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 18px 6px;box-shadow:0 10px 30px rgba(30,27,75,.16)}
+.hx-lab{margin:0;font-size:14px;font-weight:700;color:var(--leaf2)}
+.hx-t{font-family:Jua,'Noto Sans KR',sans-serif;font-weight:400;font-size:31px;line-height:1.2;margin:4px 0 2px;word-break:keep-all}
+.hx-s{margin:0 0 16px;color:var(--mut);font-size:15px;word-break:keep-all}
+.hx-go{display:block;width:100%;min-height:60px;border:0;border-radius:18px;background:var(--leaf);color:var(--on);font:inherit;font-weight:800;font-size:22px;letter-spacing:.02em;box-shadow:0 8px 20px rgba(14,116,144,.32);cursor:pointer;transition:transform .18s var(--spring),box-shadow .18s}
+.hx-go:active{transform:translateY(3px) scale(.985);box-shadow:0 2px 8px rgba(14,116,144,.3)}
+.hx-go:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hx-card .day{border:0;border-top:1px solid var(--line);background:none;border-radius:0;margin:16px -4px 0;padding:12px 4px 12px}
+.hx-card .day.due,.hx-card .day.ok{background:none}
+.hx-list{display:flex;flex-direction:column;gap:8px;margin:16px 8px 0}
+.hx-r{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;min-height:60px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);cursor:pointer;transition:transform .15s var(--spring)}
+.hx-r:active{transform:scale(.985)}
+.hx-r:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hx-r small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px}
+.hx-r i{font-style:normal;font-size:26px;color:var(--mut);line-height:1}
+.hx-q{margin:18px 8px 0;text-align:center;font-size:14px;font-weight:700;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -641,7 +686,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v39 · 2026-12-02';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v45 · 2026-12-03';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -699,16 +744,17 @@ function homeOne(){
  let cur=base,review=false;
  if(p.log.length%4===3){const old=all.filter(d=>d.id!=='test'&&d.id!=='test2'&&!lockWhy(p,d)&&lastTs(p,d)>0&&Date.now()-lastTs(p,d)>7*864e5).sort((a,b)=>lastTs(p,a)-lastTs(p,b))[0];if(old&&old!==base){cur=old;review=true}}
  const u=UNITS.find(x=>x.ids.includes(cur.id)),nd=all.filter(done).length;
+ const sw=swp(p),need=Math.max(0,GOAL-p.stars),pct=p.passed?100:Math.max(5,Math.min(1,p.stars/GOAL)*100);
  app.innerHTML=`<section class="pth one" data-tab="home" data-view="pth" style="--c:${u.c};--cd:${u.d}">
- <div class="ptop"><div class="kids">${S.players.map((x,i)=>{const on=i===S.cur,g=x.passed?100:Math.max(6,Math.min(1,x.stars/GOAL)*100);return `<button class="kc${on?' on':''}" data-a="sel" data-i="${i}" aria-pressed="${on}"><span class="ks" aria-hidden="true">${seed(x.stars,x.passed)}</span><span class="kt"><b>${esc(x.name)}</b><i><u style="width:${g}%"></u></i></span></button>`}).join('')}</div><span class="hp" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
- ${dayCard(p)}
- <div class="cen"><div class="bigseed" aria-hidden="true">${seed(p.stars,p.passed)}</div>
- <p class="lv">${LV(p)}</p>
- <div class="dots" role="img" aria-label="연습 ${nd}/${all.length}개 해 봤어요">${all.map(d=>`<i class="${done(d)?'d':d===base?'c':''}"></i>`).join('')}</div>
- <p class="lab">${review?'복습 연습':'오늘의 연습'}</p><h2>${cur.name}</h2><p class="sub">${cur.sub}</p><p class="ex">예) ${cur.ex}</p>
- <button class="gb big" data-a="go" data-id="${cur.id}">시작!</button></div>
- <p class="pq">${qd===3?'이번 주 퀘스트 모두 완료! 🎉':`이번 주 퀘스트 ${qd}/3`}${w.n?` · ${w.n}주 연속`:''}</p>
- <div class="alt"><button data-a="menu2">다른 연습 고르기</button><button data-a="path">길 전체 보기</button><button class="w" data-a="swh">🔄 입장 바꿔 말하기 · 따로 연습</button></div><details class="more"><summary>설정 · 어른</summary><div class="mini"><button data-a="snd" aria-pressed="${S.sound!==false}">${S.sound!==false?'🔊 소리 켜짐':'🔇 소리 꺼짐'}</button><button data-a="lob">로비 보기</button><button data-a="par">어른 전용</button></div><p class="ver">${APP_VER}</p></details></section>`;
+ <div class="hx"><div class="hx-top"><div class="hx-kids" role="group" aria-label="누가 연습할까요">${S.players.map((x,i)=>`<button class="hx-k" data-a="sel" data-i="${i}" aria-pressed="${i===S.cur}">${esc(x.name)}</button>`).join('')}</div><span class="hx-star" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
+ <div class="hx-pot"><div class="hx-disc" aria-hidden="true"><div class="bigseed">${seed(p.stars,p.passed)}</div></div>
+ <p class="hx-lv">${LV(p)}</p><div class="hx-bar" role="img" aria-label="승급 진행 ${Math.round(pct)}%"><u style="width:${pct}%"></u></div><p class="hx-need">${p.passed2?'말나무까지 왔어요!':open?'승급 시험을 볼 수 있어요':`승급 시험까지 별 ${need}개`}</p></div></div>
+ <div class="hx-card"><p class="hx-lab">${review?'복습 연습':'오늘의 한 걸음'}</p><h2 class="hx-t">${cur.name}</h2><p class="hx-s">${cur.sub}</p>
+ <button class="hx-go" data-a="go" data-id="${cur.id}">시작</button>${dayCard(p)}</div>
+ <div class="hx-list"><button class="hx-r" data-a="menu2"><span>다른 연습 고르기<small>하고 싶은 연습을 직접 골라요</small></span><i aria-hidden="true">›</i></button>
+ <button class="hx-r" data-a="swh"><span>입장 바꿔 말하기<small>연습 ${sw.n||0}번 · 부모님 확인 ${sw.v||0}번</small></span><i aria-hidden="true">›</i></button>
+ <button class="hx-r" data-a="path"><span>길 전체 보기<small>연습 ${nd}/${all.length}개 해 봤어요</small></span><i aria-hidden="true">›</i></button></div>
+ <p class="hx-q">${qd===3?'이번 주 퀘스트를 모두 끝냈어요':`이번 주 퀘스트 ${qd}/3`}${w.n?` · ${w.n}주 연속`:''}</p></section>`;
  H={dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');homeOne()},
   go:()=>{const L=lockWhy(p,cur);if(L){toast(L);return}if(cur.id==='test2'&&p.passed2){toast('이미 L3 말나무예요!');return}cur.run()},
   menu2:menu,swh:soloHub,path:()=>{S.hv='path';save();sfx('ok');home()},lob:()=>{S.hv='lob';save();sfx('ok');home()},par:parent,
@@ -1647,9 +1693,10 @@ function settings(){
  app.innerHTML=`<section class="band" data-tab="set"><button class="back" data-a="home">← 처음으로</button><h2>설정</h2>
  <div class="alb"><h3>화면 모드</h3><p class="note">밝은 화면이 눈부시면 어둡게, 낮에는 밝게 바꿔 보세요.</p><div class="opts" role="radiogroup" aria-label="화면 모드">${TH.map(t=>`<button class="opt${S.theme===t[0]?' on':''}" role="radio" aria-checked="${S.theme===t[0]}" data-a="th" data-k="${t[0]}"><b>${t[1]}</b><br><span class="note">${t[2]}</span></button>`).join('')}</div></div>
  <div class="alb"><h3>소리 효과</h3><p class="note">정답·별 받을 때 짧은 소리가 나요.</p><div class="row"><button class="btn ghost" data-a="sn">${snd?'🔊 켜짐 · 끄기':'🔇 꺼짐 · 켜기'}</button></div></div>
+ <div class="alb"><h3>홈 화면 모양</h3><p class="note">처음 화면은 기본으로 두는 걸 권해요. 옛 모양이 보고 싶을 때만 바꿔 보세요.</p><div class="row"><button class="btn ghost" data-a="lobv">로비 모양 보기</button></div></div>
  <div class="alb"><h3>어른 전용</h3><p class="note">연습 시간·문장 틀 맞춤, 백업, 기록 지우기가 있어요.</p><div class="row"><button class="btn ghost" data-a="par">어른 전용 열기</button></div></div>
  <p class="ver">${APP_VER}</p></section>`;
- H={home,th:b=>{S.theme=b.dataset.k;save();applyTheme();sfx('ok');settings();toast({auto:'기기 설정을 따라가요',light:'밝은 화면으로 바꿨어요',dark:'어두운 화면으로 바꿨어요'}[S.theme])},sn:()=>{S.sound=!snd;save();if(S.sound)sfx('ok');settings()},par:parent};
+ H={home,lobv:()=>{S.hv='lob';save();home()},th:b=>{S.theme=b.dataset.k;save();applyTheme();sfx('ok');settings();toast({auto:'기기 설정을 따라가요',light:'밝은 화면으로 바꿨어요',dark:'어두운 화면으로 바꿨어요'}[S.theme])},sn:()=>{S.sound=!snd;save();if(S.sound)sfx('ok');settings()},par:parent};
 }
 /* ===== 어른 전용 영역 (안내 · 소리 · 백업 · 초기화) ===== */
 function parent(){
