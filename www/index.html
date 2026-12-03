@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>말씨앗 토론 연습</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="말씨앗"><meta name="theme-color" content="#0E7490"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -577,7 +578,43 @@ if(!S.fam)S.fam={promise:null,talks:0};
 if(!Array.isArray(S.fam.tours))S.fam.tours=[];if(!Array.isArray(S.fam.refl))S.fam.refl=[];if(!S.fam.reflN)S.fam.reflN=0;
 ['votes','qlog','assess','maps'].forEach(k=>{if(!Array.isArray(S.fam[k]))S.fam[k]=[]});if(S.fam.vote===undefined)S.fam.vote=null;
 {const RN={'첫째':'Ryan','둘째':'Jayden'},rn=o=>{if(Array.isArray(o))o.forEach((v,i)=>{if(typeof v==='string'&&RN[v])o[i]=RN[v];else rn(v)});else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{const v=o[k];if(typeof v==='string'&&RN[v])o[k]=RN[v];else rn(v)})};rn(S.players);rn(S.fam)}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* ===== v46: 기기끼리 기록 맞추기 (Supabase · 가족 코드) — 이 화면이 외부 접속을 막으면 조용히 건너뜀 ===== */
+const SBU='https://okhdslrvmenorrzbqnoy.supabase.co/rest/v1/rpc/',SBK='sb_publishable_L94VLhYLUfUw9YyOauZiWg_GPtw1ZvW',SK='malssiat-sync';
+let SY={code:'',rev:0,dirty:false,at:0},SYS='';
+try{const o=JSON.parse(localStorage.getItem(SK));if(o&&typeof o.code==='string')SY=Object.assign(SY,o)}catch(e){}
+const syv=()=>{try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}};
+const rpc=async(fn,body)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(SBU+fn,{method:'POST',signal:c.signal,headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)return null;return await r.json()}catch(e){return null}finally{clearTimeout(t)}};
+const jx=o=>JSON.stringify(o);
+const uni=(a,b,k)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{const id=k?k(x):jx(x);if(!m.has(id))m.set(id,x)});return [...m.values()]};
+const mergeP=(a,b)=>{const o=Object.assign({},b,a);o.stars=Math.max(a.stars||0,b.stars||0);o.passed=!!(a.passed||b.passed);o.passed2=!!(a.passed2||b.passed2);
+ o.log=uni(a.log,b.log,l=>l.d+'|'+l.drill).sort((x,y)=>y.d-x.d).slice(0,60);
+ o.dn=Object.assign({},b.dn);Object.keys(a.dn||{}).forEach(k=>{o.dn[k]=Math.max(a.dn[k]||0,(b.dn||{})[k]||0)});
+ const ds=new Map();[...(b.ds||[]),...(a.ds||[])].forEach(x=>{const q=ds.get(x.d);if(!q||x.n>q.n)ds.set(x.d,x)});o.ds=[...ds.values()].slice(-120);
+ if(b.sw&&(!a.sw||(b.sw.tot||0)>(a.sw.tot||0)))o.sw=b.sw;return o};
+const mergeF=(a,b)=>{const o=Object.assign({},b,a);['tours','refl','votes','qlog','assess','maps'].forEach(k=>{o[k]=uni(a[k],b[k])});o.talks=Math.max(a.talks||0,b.talks||0);o.reflN=Math.max(a.reflN||0,b.reflN||0);o.promise=a.promise||b.promise||null;if(o.vote==null)o.vote=b.vote==null?null:b.vote;return o};
+const mergeS=(a,b)=>({players:a.players.map((p,i)=>b.players&&b.players[i]?mergeP(p,b.players[i]):p),fam:mergeF(a.fam||{},b.fam||{})});
+const snap=()=>JSON.parse(jx({players:S.players,fam:S.fam}));
+const applyS=m=>{if(!m||!Array.isArray(m.players)||m.players.length<2)return;S.players=m.players;S.fam=m.fam||S.fam;S.players.forEach(p=>{p.dn=(p.dn&&typeof p.dn==='object')?p.dn:{};if(!Array.isArray(p.log))p.log=[]});['votes','qlog','assess','maps','tours','refl'].forEach(k=>{if(!Array.isArray(S.fam[k]))S.fam[k]=[]});if(S.cur>=S.players.length)S.cur=0;try{localStorage.setItem(KEY,jx(S))}catch(e){}};
+const refresh=()=>{try{if(app.querySelector('section[data-tab]')){home();tabsUpdate()}}catch(e){}};
+let pushing=false,again=false,tmr=0;
+const syncTick=()=>{clearTimeout(tmr);if(SY.code)tmr=setTimeout(()=>push(),1500)};
+async function push(n=0){if(!SY.code)return false;if(pushing){again=true;return false}pushing=true;
+ try{const r=await rpc('mss_push',{p_code:SY.code,p_state:snap(),p_base:SY.rev});
+  if(!r){SYS='off';return false}
+  if(r.ok){SY.rev=r.rev;SY.dirty=false;SY.at=Date.now();syv();SYS='ok';return true}
+  if(r.err==='conflict'&&n<3&&r.state){applyS(mergeS(snap(),r.state));SY.rev=r.rev;syv();refresh();pushing=false;return await push(n+1)}
+  if(r.err==='nofam'&&n<2){SY.rev=0;syv();pushing=false;return await push(n+1)}
+  SYS='err';return false}
+ finally{pushing=false;if(again){again=false;syncTick()}}}
+async function pull(){if(!SY.code)return 'none';const r=await rpc('mss_pull',{p_code:SY.code});if(!r||!r.ok){SYS='off';return 'off'}
+ SYS='ok';
+ if(!r.rev||!r.state){SY.rev=0;syv();await push();return 'ok'}
+ if(r.rev===SY.rev){if(SY.dirty)await push();SY.at=Date.now();syv();return 'ok'}
+ if(SY.dirty){applyS(mergeS(snap(),r.state));SY.rev=r.rev;syv();await push();refresh();return 'merged'}
+ applyS(r.state);SY.rev=r.rev;SY.dirty=false;SY.at=Date.now();syv();refresh();return 'pulled'}
+const genCode=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789',a=new Uint8Array(16);(self.crypto||window.crypto).getRandomValues(a);return [...a].map(x=>A[x%A.length]).join('')};
+const fmtCode=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(SY.code){SY.dirty=true;syv();syncTick()}};
 const P=()=>S.players[S.cur];
 const app=document.getElementById('app'), toastEl=document.getElementById('toast');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -686,7 +723,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v45 · 2026-12-03';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v46 · 2026-12-04';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1705,6 +1742,16 @@ function parent(){
  <div class="recard"><label>답<input id="pg" inputmode="numeric" autocomplete="off"></label></div><div class="row"><button class="btn" data-a="ok">열기</button></div></section>`;
  H={home,ok:()=>{if(+document.getElementById('pg').value===ans)parentOpen();else toast('다시 한 번 계산해 봐요')}};
 }
+function syncCard(){
+ const tm=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});
+ if(!SY.code)return `<div class="alb"><h3>기기끼리 기록 맞추기</h3><p class="note">폰·태블릿이 달라도 같은 기록을 써요. 한 기기에서 코드를 만들고, 다른 기기에서 그 코드를 넣으면 돼요. 기록은 서버에 저장돼요.</p>
+ <div class="row"><button class="btn ghost" data-a="smk">새 가족 코드 만들기</button></div>
+ <div class="recard"><label>다른 기기의 코드<input id="scd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx-xxxx" style="width:14em"></label></div>
+ <div class="row"><button class="btn ghost" data-a="scn">코드로 연결하기</button></div></div>`;
+ const st=SYS==='off'?'지금은 인터넷에 닿지 않아요 (이 화면에서는 막혀 있을 수 있어요)':SYS==='err'?'서버가 응답하지 않아요':SY.at?'마지막으로 맞춘 때: '+tm(SY.at):'아직 맞추지 않았어요';
+ return `<div class="alb"><h3>기기끼리 기록 맞추기</h3><p class="note">연결됨 · 다른 기기에도 아래 코드를 넣으면 같은 기록을 써요. 코드는 비밀번호처럼 가족끼리만 알고 있어요.</p>
+ <div class="recard"><b style="font-size:20px;letter-spacing:.04em;user-select:all;-webkit-user-select:all">${fmtCode(SY.code)}</b><br><span class="note">${st}</span></div>
+ <div class="row"><button class="btn ghost" data-a="snw">지금 맞추기</button><button class="btn ghost" data-a="sof">연결 끊기</button></div></div>`}
 function parentOpen(){
  armed=false;const snd=S.sound!==false;
  app.innerHTML=`<section class="band"><button class="back" data-a="home">← 처음으로</button><h2>어른 전용</h2><p class="ver">${APP_VER}</p>
@@ -1712,17 +1759,18 @@ function parentOpen(){
  <div class="alb"><h3>소리 효과</h3><p class="note">정답·별 받을 때 짧은 소리가 나요. 식탁에서는 꺼 두어도 돼요.</p><div class="row"><button class="btn ghost" data-a="sn">${snd?'🔊 켜짐 · 끄기':'🔇 꺼짐 · 켜기'}</button></div></div>
  <div class="alb"><h3>입장 바꿔 말하기 맞춤</h3><p class="note">아이마다 말하는 시간과 문장 틀(빈칸 힌트)을 정해요. 틀을 언제 숨길지는 어른이 정해요.</p>${S.players.map((p,i)=>{swp(p);return `<div class="recard"><b>${esc(p.name)}</b> <span class="note">연습 ${p.sw.tot}번 · 통과 ${p.sw.v}번</span><label>시간 <select id="sws${i}">${[30,40,50,60,75,90].map(v=>`<option value="${v}"${p.swc.sec===v?' selected':''}>${v}초</option>`).join('')}</select></label><label><input type="checkbox" id="swh${i}"${p.swc.hint?' checked':''}> 문장 틀 보이기</label></div>`}).join('')}<div class="row"><button class="btn ghost" data-a="swv">저장</button></div></div>
  <div class="alb"><h3>하루치 연습 개수</h3><p class="note">하루에 이만큼 하면 "부모님께 보여 주기"가 열려요. 아이마다 정해요.</p>${S.players.map((p,i)=>{dayp(p);return `<div class="recard"><b>${esc(p.name)}</b> <span class="note">하루치 도장 ${p.ds.length}개</span><label>하루 개수 <select id="dyn${i}">${[2,3,4,5].map(v=>`<option value="${v}"${p.dayN===v?' selected':''}>${v}개</option>`).join('')}</select></label></div>`}).join('')}<div class="row"><button class="btn ghost" data-a="dyv">저장</button></div></div>
+ ${syncCard()}
  <div class="alb"><h3>백업·옮기기</h3><p class="note">기록은 이 기기의 이 브라우저에만 저장돼요. 아래 글을 복사해 두었다가 다른 기기에서 붙여 넣으면 옮길 수 있어요. 가져오면 지금 기록이 바뀌어요.</p>
  <textarea id="bk" class="tx-area" aria-label="백업 내용">${esc(JSON.stringify(S))}</textarea>
  <div class="row"><button class="btn ghost" data-a="cp">복사</button><button class="btn ghost" data-a="im">${armed?'':'붙여 넣은 내용으로 바꾸기'}</button></div></div>
  <div class="alb"><h3>기록 지우기</h3><p class="note">별과 연습 기록을 모두 지워요. 함께 모드 결과(약속·투표·앨범)는 남아요. 이름은 그대로예요.</p><div class="row"><button class="btn ghost" data-a="rs">기록 모두 지우기</button></div></div></section>`;
  let a1=false,a2=false;
- H={home,dyv:()=>{S.players.forEach((p,i)=>{p.dayN=+document.getElementById('dyn'+i).value});save();toast('저장했어요')},swv:()=>{S.players.forEach((p,i)=>{p.swc={sec:+document.getElementById('sws'+i).value,hint:document.getElementById('swh'+i).checked}});save();toast('저장했어요')},sn:()=>{S.sound=!snd;save();if(S.sound)sfx('ok');parentOpen()},
+ H={home,smk:async()=>{if(SY.code)return;const c=genCode();SY={code:c,rev:0,dirty:true,at:0};syv();toast('연결하는 중…');const ok=await push();if(!ok){SY={code:'',rev:0,dirty:false,at:0};syv();toast('인터넷에 연결되지 않았어요. 앱이나 웹 주소로 열어 주세요');}parentOpen()},scn:async()=>{const c=(document.getElementById('scd').value||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<12){toast('코드를 모두 입력해 주세요');return}toast('찾는 중…');const r=await rpc('mss_pull',{p_code:c});if(!r||!r.ok){toast('인터넷에 연결되지 않았어요');return}if(!r.rev||!r.state){toast('이 코드로 만든 기록이 없어요');return}applyS(mergeS(snap(),r.state));SY={code:c,rev:r.rev,dirty:true,at:0};syv();await push();toast('연결했어요');parentOpen()},snw:async()=>{toast('맞추는 중…');const r=await pull();toast(r==='off'?'인터넷에 연결되지 않았어요':'맞췄어요');parentOpen()},sof:()=>{SY={code:'',rev:0,dirty:false,at:0};syv();toast('연결을 끊었어요. 이 기기 기록은 그대로예요');parentOpen()},dyv:()=>{S.players.forEach((p,i)=>{p.dayN=+document.getElementById('dyn'+i).value});save();toast('저장했어요')},swv:()=>{S.players.forEach((p,i)=>{p.swc={sec:+document.getElementById('sws'+i).value,hint:document.getElementById('swh'+i).checked}});save();toast('저장했어요')},sn:()=>{S.sound=!snd;save();if(S.sound)sfx('ok');parentOpen()},
   cp:()=>{const t=document.getElementById('bk');try{navigator.clipboard.writeText(t.value).then(()=>toast('복사했어요'),()=>{t.select();toast('글을 길게 눌러 복사해 주세요')})}catch(e){t.select();toast('글을 길게 눌러 복사해 주세요')}},
   im:()=>{let o;try{o=JSON.parse(document.getElementById('bk').value)}catch(e){toast('백업 글이 올바르지 않아요');return}
    if(!o||!Array.isArray(o.players)||o.players.length<2||o.players.some(p=>typeof p.stars!=='number')){toast('백업 글이 올바르지 않아요');return}
    if(!a1){a1=true;toast('지금 기록이 바뀌어요. 한 번 더 누르면 가져와요');return}
-   try{localStorage.setItem(KEY,JSON.stringify(o));location.reload()}catch(e){toast('이 기기에서는 가져올 수 없어요')}},
+   try{localStorage.setItem(KEY,JSON.stringify(o));if(SY.code){SY.dirty=true;syv()}location.reload()}catch(e){toast('이 기기에서는 가져올 수 없어요')}},
   rs:()=>{if(!a2){a2=true;toast('한 번 더 누르면 기록을 지워요');return}S={cur:0,players:S.players.map(p=>blank(p.name)),fam:S.fam,sound:S.sound,theme:S.theme};save();toast('기록을 지웠어요');parentOpen()}};
 }
 
@@ -1754,6 +1802,7 @@ nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&tabGo[
 try{new MutationObserver(tabsUpdate).observe(app,{childList:true})}catch(e){}
 
 home();tabsUpdate();
+pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});setInterval(()=>{if(!document.hidden)pull()},90000);
 }
 </script>
 </body>
