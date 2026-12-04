@@ -116,7 +116,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .wk{display:inline-block;margin-top:12px;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:15px}
 .seed-body{fill:var(--seedc)}.seed-dark{fill:#3a2a18}.seed-cheek{fill:#f19a8e;opacity:.7}
 .prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--leaf);border-radius:99px;transition:width .3s}
-#tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 #tabs[hidden]{display:none}
 #tabs button{font:inherit;color:var(--mut);background:none;border:0;border-radius:16px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;font-size:13px}
 #tabs button span{font-size:24px;line-height:1.1}#tabs button[aria-current=page]{color:var(--leaf2);background:var(--ch);font-weight:700}
@@ -575,12 +575,71 @@ body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left
 @keyframes dring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.9)}}
 @keyframes dglow{0%{box-shadow:0 0 0 0 rgba(255,159,28,.55)}100%{box-shadow:0 0 0 18px rgba(255,159,28,0)}}
 @keyframes dconf{0%{opacity:1;transform:translate(var(--x),0) rotate(0)}100%{opacity:0;transform:translate(calc(var(--x)*2.2),-46px) rotate(220deg)}}
+
+/* v48 */
+.seg{display:flex;gap:4px;background:var(--tint);border-radius:999px;padding:4px;margin:0 0 10px}
+.seg button{flex:1;border:0;border-radius:999px;min-height:44px;font:inherit;font-weight:700;font-size:15px;color:var(--mut);background:none;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--leaf);color:var(--on);box-shadow:0 3px 8px rgba(14,116,144,.3)}
+.seg button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.pseg{position:sticky;top:0;z-index:6;background:var(--bg);margin:0;padding:8px 0 2px}.pseg .seg{margin:0}.pth .ptop{top:58px}
+.hx-k{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:56px;line-height:1.15;position:relative;flex:1;padding:6px 10px}
+.hx-k b{font-size:19px}.hx-k small{font-size:12px;font-weight:600;opacity:.8}
+.hx-k i{position:absolute;top:-6px;right:-2px;font-style:normal;font-size:13px;background:var(--sun);color:#3a2300;border-radius:99px;width:22px;height:22px;display:grid;place-items:center;font-weight:800}
+.hx-k[aria-pressed=true]{box-shadow:0 0 0 3px var(--sun)}
+.hx-who{display:flex;align-items:center;gap:10px;margin:14px 6px 0;font-size:20px}.hx-who>span{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}.hx-who>span svg{width:80%;height:80%}.hx-who .ui{margin-left:-6px}.hx-who small{font-size:14px;opacity:.85}
+.lvt{list-style:none;display:flex;align-items:flex-start;margin:14px 0 0;padding:0}
+.lvt li{display:flex;flex-direction:column;align-items:center;flex:none;width:76px;text-align:center;opacity:.65}
+.lvt li.cu,.lvt li.dn{opacity:1}
+.lvt .lvl{flex:1;width:auto;height:4px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:21px;opacity:1}
+.lvi{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:24px;font-weight:800}
+.lvt .cu .lvi{background:#fff;box-shadow:0 0 0 4px var(--sun)}
+.lvt .dn .lvi{background:var(--sun);color:#3a2300}
+.lvt b{font-size:15px;margin-top:4px}.lvt small{font-size:12px}
+.hx-bar{margin:12px auto 0;width:100%;height:12px}
+.hx-need{margin:8px 0 0;text-align:center;font-weight:700}
+.td-h{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}.td-h b{font-size:20px}.td-h span{font-weight:800;font-size:20px;color:var(--leaf2)}
+.lk{border:0;background:none;font:inherit;font-weight:700;color:var(--leaf2);cursor:pointer;min-height:44px;padding:0 4px}
+.gg{position:relative;display:flex;align-items:center;gap:4px;padding:5px 46px 5px 5px;border-radius:99px;background:var(--tint2);border:2px solid var(--line);height:34px}
+.gg i{flex:1;height:100%;border-radius:99px;background:rgba(14,116,144,.14)}
+.gg i.d{background:linear-gradient(180deg,#FFC24D,#FF9F1C);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.gg i.nw{animation:gfill .5s var(--spring) backwards;animation-delay:calc(var(--k)*.14s + .15s)}
+@keyframes gfill{0%{transform:scaleX(0);opacity:.2}100%{transform:scaleX(1);opacity:1}}
+.gg em{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-style:normal;font-size:26px;filter:grayscale(.7);opacity:.8}
+.gg.full em{filter:none;opacity:1;animation:dpop .6s var(--spring)}
+.gg.full{border-color:var(--sun)}
+.gg.fin{animation:dglow 1.4s ease-out}
+.gg s{position:absolute;right:20px;top:2px;width:8px;height:8px;border-radius:2px;background:var(--sun);animation:dconf .9s ease-out forwards}
+.tdl{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 12px;min-height:60px;cursor:pointer}
+.tr:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tn{width:40px;height:40px;flex:none;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:21px}
+.tt{flex:1;min-width:0}.tt b{display:block;font-size:16px}.tt small{display:block;font-size:13px;color:var(--mut)}
+.tg{font-weight:800;color:var(--leaf2);font-size:15px}
+.tr.dn{background:var(--tint)}.tr.dn .tn{background:var(--leaf);color:var(--on);font-weight:800}.tr.dn b{text-decoration:none;opacity:.85}
+.tr.cu{border-color:var(--leaf);box-shadow:0 0 0 3px var(--tint2)}.tr.cu .tg{background:var(--leaf);color:var(--on);border-radius:99px;padding:8px 16px}
+.dk2{margin:12px 0 4px;text-align:center;font-weight:700;color:var(--leaf2)}
+.hx-card.jn{margin-top:14px}
+.jul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.jul li{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line)}
+.jul .ju{grid-row:1/3;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.jul .jt b{display:block;font-size:15px}.jul .jt small{font-size:13px;color:var(--mut)}
+.jul i{grid-column:2;height:6px;border-radius:99px;background:var(--tint2);overflow:hidden}.jul i u{display:block;height:100%;background:var(--c);border-radius:99px}
+.jul li.cu{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.jul li.lk{opacity:.55}
+.fin7{padding-top:28px!important;text-align:center;animation:xin .5s ease-out}
+.fin-stars{display:flex;justify-content:center;gap:6px;margin:6px 0 10px;font-size:34px;color:var(--sun)}.fin-stars i{font-style:normal;animation:dpop .6s var(--spring) backwards;animation-delay:calc(var(--k)*.12s)}
+.fin-l{list-style:none;margin:8px auto 14px;padding:0;max-width:340px;text-align:left}.fin-l li{padding:5px 0 5px 28px;position:relative;font-weight:700}.fin-l li:before{content:'✓';position:absolute;left:4px;color:var(--leaf);font-weight:800}
+#app{transition:opacity .4s,transform .4s}#app.xout{opacity:0;transform:scale(.96) translateY(8px)}#app.xin{animation:xin .6s ease-out}
+@keyframes xin{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+.hprev{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14px;font-weight:700;color:var(--leaf2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;cursor:pointer;max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud2 .hprev+.hhome{margin-right:auto}.hud2 .hprev{margin-right:0}
+@media(prefers-reduced-motion:reduce){.gg i.nw,.fin-stars i,#app.xin,.fin7{animation:none}#app{transition:none}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <div id="toast" role="status"></div>
-<nav id="tabs" aria-label="주 메뉴" hidden><button data-t="home"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>홈</button><button data-t="menu"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>혼자</button><button data-t="tog"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5"/><path d="M14 18c.3-2 1.8-3.5 3.5-3.5 2 0 3.5 1.5 3.5 3.5"/></svg>함께</button><button data-t="rec"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-7"/></svg>기록</button><button data-t="set"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button></nav>
+<nav id="tabs" aria-label="주 메뉴" hidden><button data-t="home"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>홈</button><button data-t="menu"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>연습</button><button data-t="rec"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-7"/></svg>기록</button><button data-t="set"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button></nav>
 <script>
 {
 const KEY='malssiat-v1', GOAL=15;
@@ -589,7 +648,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const blank=n=>({name:n,stars:0,passed:false,passed2:false,log:[],dn:{}});
 const LV=p=>p.passed2?'L3 말나무':p.passed?'L2 말새싹':'L1 말씨앗';
 if(!S||!Array.isArray(S.players)) S={cur:0,players:[blank('Ryan'),blank('Jayden')]};
-S.players.forEach(p=>{if(typeof p.passed2!=='boolean')p.passed2=false;if(!Array.isArray(p.log))p.log=[]});S.players.forEach(p=>{p.dn=(p.dn&&typeof p.dn==='object')?p.dn:{};p.log.forEach(l=>{if(l.d&&l.drill&&!(p.dn[l.drill]>=l.d))p.dn[l.drill]=l.d})});if(S.view!=='lob')S.view='path';if(!['one','path','lob'].includes(S.hv))S.hv='one';
+S.players.forEach(p=>{if(typeof p.passed2!=='boolean')p.passed2=false;if(!Array.isArray(p.log))p.log=[]});S.players.forEach(p=>{p.dn=(p.dn&&typeof p.dn==='object')?p.dn:{};p.log.forEach(l=>{if(l.d&&l.drill&&!(p.dn[l.drill]>=l.d))p.dn[l.drill]=l.d})});if(S.view!=='lob')S.view='path';if(S.hv==='path')S.hv='one';if(!['one','lob'].includes(S.hv))S.hv='one';
 if(!['auto','light','dark'].includes(S.theme))S.theme='auto';const applyTheme=()=>{const r=document.documentElement;if(S.theme==='auto'){r.removeAttribute('data-theme');r.style.colorScheme='light dark'}else{r.dataset.theme=S.theme;r.style.colorScheme=S.theme}try{let m=document.querySelector('meta[name=color-scheme]');if(!m){m=document.createElement('meta');m.name='color-scheme';document.head.appendChild(m)}m.content=S.theme==='auto'?'light dark':S.theme}catch(e){}};applyTheme();
 if(!S.fam)S.fam={promise:null,talks:0};
 if(!Array.isArray(S.fam.tours))S.fam.tours=[];if(!Array.isArray(S.fam.refl))S.fam.refl=[];if(!S.fam.reflN)S.fam.reflN=0;
@@ -657,7 +716,7 @@ const a11y=()=>{
  if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}
 };
 try{new MutationObserver(a11y).observe(app,{childList:true})}catch(e){}
-app.addEventListener('click',e=>{if(e.target.closest('[data-gohome]')){stop();home();return}const b=e.target.closest('[data-a]');if(b&&H[b.dataset.a])H[b.dataset.a](b)});
+app.addEventListener('click',e=>{if(e.target.closest('[data-prev]')){const d=prevDrill();if(d){stop();d.run()}return}if(e.target.closest('[data-gohome]')){stop();home();return}const b=e.target.closest('[data-a]');if(b&&H[b.dataset.a])H[b.dataset.a](b)});
 
 const TOPICS=['아침밥은 꼭 먹어야 할까?','강아지와 고양이 중 키운다면?','쉬는 시간이 20분이 되면 좋을까?','여름과 겨울 중 더 좋은 계절은?','하루 동안 동물이 된다면 무슨 동물?','무인도에 딱 하나만 가져간다면?','투명 인간이 되면 좋을까, 나쁠까?','우리 집에 로봇이 생기면 무슨 일을 시킬까?','하루만 어른이 된다면 뭘 할까?','급식에 꼭 있어야 하는 반찬은?','좋은 친구의 조건 딱 하나는?','바다와 산 중 놀러 간다면?','용돈은 일주일마다? 필요할 때마다?','숙제는 꼭 필요할까?','형제가 있어서 좋은 점 하나는?','우리 가족 규칙을 하나 만든다면?','비 오는 날이 좋을까, 맑은 날이 좋을까?','책과 영화 중 이야기를 즐기기 좋은 건?','운동선수에게 제일 필요한 건?','10년 뒤의 나에게 하나 묻는다면?','주말에 꼭 하고 싶은 일 하나는?','반장에게 제일 필요한 능력은?','게임 시간은 누가 정해야 할까?','이기는 것과 즐기는 것 중 더 중요한 건?'];
 const POOLS={과일:['사과','바나나','포도','수박'],탈것:['버스','기차','자전거','비행기'],동물:['고양이','코끼리','토끼','사자'],학용품:['연필','지우개','공책','자'],운동:['축구','야구','수영','농구'],음식:['김밥','라면','피자','떡볶이']};
@@ -740,7 +799,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v47 · 2026-12-05';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v48 · 2026-12-05';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -771,13 +830,13 @@ function pathHome(o){
    const state=L?'잠김':dn?'완료':isC?'지금 할 차례':'열림';
    return `<div class="pr" style="--x:${x}px"><button class="nd ${st}${big?' big':''}"${isC?' id="curnd"':''} data-a="node" data-id="${d.id}" aria-label="${d.name}, ${state}">${L?'🔒':DMETA[d.id][0]}${dn?'<i class="ck" aria-hidden="true">✓</i>':''}</button></div>${(popId||cur.id)===d.id?pop(d,x,L,dn):''}`}).join('');
   return `<section class="un${ul?' lk':''}" style="--c:${u.c};--cd:${u.d}"><div class="ub"><div><small>단원 ${ui+1} · ${u.n}</small><b>${u.t}</b><span>${ul?'🔒 '+ul:esc(u.s)}</span></div><i aria-label="${udone}/${ds.length}">${udone}/${ds.length}</i></div>${rows}</section>`}).join('');
- app.innerHTML=`<section class="pth" data-tab="home" data-view="pth">
- <div class="ptop"><button class="sb back2" data-a="vw" aria-label="처음 화면으로">←</button><div class="kids">${S.players.map((x,i)=>{const on=i===S.cur,g=x.passed?100:Math.max(6,Math.min(1,x.stars/GOAL)*100);return `<button class="kc${on?' on':''}" data-a="sel" data-i="${i}" aria-pressed="${on}"><span class="ks" aria-hidden="true">${seed(x.stars,x.passed)}</span><span class="kt"><b>${esc(x.name)}</b><i><u style="width:${g}%"></u></i></span></button>`}).join('')}</div><span class="hp" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
- ${dayCard(p)}<p class="pq">이번 주 퀘스트 ${qd}/3${w.n?` · ${w.n}주 연속`:''}</p>
+ app.innerHTML=`<section class="pth" data-tab="menu" data-view="pth">
+ <div class="pseg">${seg('path')}</div><div class="ptop"><div class="kids">${S.players.map((x,i)=>{const on=i===S.cur,g=x.passed?100:Math.max(6,Math.min(1,x.stars/GOAL)*100);return `<button class="kc${on?' on':''}" data-a="sel" data-i="${i}" aria-pressed="${on}"><span class="ks" aria-hidden="true">${seed(x.stars,x.passed)}</span><span class="kt"><b>${esc(kreal(x.name))}</b><i><u style="width:${g}%"></u></i></span></button>`}).join('')}</div><span class="hp" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
+ <p class="pq">이번 주 퀘스트 ${qd}/3${w.n?` · ${w.n}주 연속`:''}</p>
  ${body}
  <div class="pend"><p class="ver">${APP_VER}</p><p class="note">${qd===3?'이번 주 퀘스트를 모두 해냈어요! 🎉':'쉬어도 괜찮아요. 하고 싶을 때 해요.'}</p><div class="mini"><button data-a="snd" aria-pressed="${S.sound!==false}">${S.sound!==false?'🔊 소리 켜짐':'🔇 소리 꺼짐'}</button><button data-a="vw">처음 화면</button><button data-a="rec">기록 · 이름</button><button data-a="par">어른 전용</button></div></div>
  <button class="fcur" data-a="cur" hidden>📍 지금 할 차례</button></section>`;
- H={dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');pathHome()},
+ H={sgo,dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');pathHome()},
   node:b=>{const id=b.dataset.id;popId=(popId||cur.id)===id&&popId?null:id;sfx('ok');pathHome(KEEP)},
   go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=why(d);if(L){toast(L);return}if(d.id==='test2'&&p.passed2){toast('이미 L3 말나무예요!');return}d.run()},
   cur:()=>{const el=document.getElementById('curnd');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
@@ -793,28 +852,48 @@ function homeOne(){
  stop();armed=false;popId=null;
  const p=P(),w=weekInfo(),q=quests(),qd=q.filter(x=>x[2]).length,total=S.players.reduce((a,x)=>a+x.stars,0),open=p.stars>=GOAL||p.passed;
  const all=UNITS.flatMap(u=>u.ids.map(id=>DRILLS.find(x=>x.id===id)));
- const done=d=>d.id==='test'?p.passed:d.id==='test2'?p.passed2:lastTs(p,d)>0;
- const base=all.find(d=>!lockWhy(p,d)&&!done(d))||recommend(p,d=>!!lockWhy(p,d),open)||all[0];
- let cur=base,review=false;
- if(p.log.length%4===3){const old=all.filter(d=>d.id!=='test'&&d.id!=='test2'&&!lockWhy(p,d)&&lastTs(p,d)>0&&Date.now()-lastTs(p,d)>7*864e5).sort((a,b)=>lastTs(p,a)-lastTs(p,b))[0];if(old&&old!==base){cur=old;review=true}}
- const u=UNITS.find(x=>x.ids.includes(cur.id)),nd=all.filter(done).length;
- const sw=swp(p),need=Math.max(0,GOAL-p.stars),pct=p.passed?100:Math.max(5,Math.min(1,p.stars/GOAL)*100);
- app.innerHTML=`<section class="pth one" data-tab="home" data-view="pth" style="--c:${u.c};--cd:${u.d}">
- <div class="hx"><div class="hx-top"><div class="hx-kids" role="group" aria-label="누가 연습할까요">${S.players.map((x,i)=>`<button class="hx-k" data-a="sel" data-i="${i}" aria-pressed="${i===S.cur}">${esc(x.name)}</button>`).join('')}</div><span class="hx-star" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
- <div class="hx-pot"><div class="hx-disc" aria-hidden="true"><div class="bigseed">${seed(p.stars,p.passed)}</div></div>
- <p class="hx-lv">${LV(p)}</p><div class="hx-bar" role="img" aria-label="승급 진행 ${Math.round(pct)}%"><u style="width:${pct}%"></u></div><p class="hx-need">${p.passed2?'말나무까지 왔어요!':open?'승급 시험을 볼 수 있어요':`승급 시험까지 별 ${need}개`}</p></div></div>
- <div class="hx-card"><p class="hx-lab">${review?'복습 연습':'오늘의 한 걸음'}</p><h2 class="hx-t">${cur.name}</h2><p class="hx-s">${cur.sub}</p>
- <button class="hx-go" data-a="go" data-id="${cur.id}">시작</button>${dayCard(p)}</div>
- <div class="hx-list"><button class="hx-r" data-a="menu2"><span>다른 연습 고르기<small>하고 싶은 연습을 직접 골라요</small></span><i aria-hidden="true">›</i></button>
- <button class="hx-r" data-a="swh"><span>입장 바꿔 말하기<small>연습 ${sw.n||0}번 · 부모님 확인 ${sw.v||0}번</small></span><i aria-hidden="true">›</i></button>
- <button class="hx-r" data-a="path"><span>길 전체 보기<small>연습 ${nd}/${all.length}개 해 봤어요</small></span><i aria-hidden="true">›</i></button></div>
+ const doneOf=d=>d.id==='test'?p.passed:d.id==='test2'?p.passed2:lastTs(p,d)>0;
+ const A=dayAnim(p),list=todayList(p),nextI=list.findIndex(x=>!x.done);
+ const li=p.passed2?2:p.passed?1:0,need=Math.max(0,GOAL-p.stars);
+ const u3=UNITS[2].ids.map(id=>DRILLS.find(x=>x.id===id)),u3d=u3.filter(doneOf).length;
+ const lvP=li===0?(p.passed?100:Math.min(1,p.stars/GOAL)*100):li===1?u3d/u3.length*100:100;
+ const lvTxt=li===2?'말나무까지 왔어요!':li===0?(open?'승급 시험을 볼 수 있어요':`승급 시험까지 별 ${need}개`):(u3d>=u3.length-1?'L2 승급 시험에 도전해 봐요':`L2 승급 시험까지 ${u3.length-1-u3d}단계`);
+ const STG=[['L1','말씨앗','🌱'],['L2','말새싹','🌿'],['L3','말나무','🌳']];
+ const curU=UNITS.findIndex(u=>u.ids.some(id=>{const d=DRILLS.find(x=>x.id===id);return !lockWhy(p,d)&&!doneOf(d)}));
+ const cu=curU<0?UNITS.length-1:curU;
+ const kid=(x,i)=>`<button class="hx-k k${i}" data-a="sel" data-i="${i}" aria-pressed="${i===S.cur}"><b>${esc(kreal(x.name))}</b>${knick(x.name)?`<small>${esc(knick(x.name))}</small>`:''}${i===S.cur?'<i aria-hidden="true">✓</i>':''}</button>`;
+ const dots=Array.from({length:A.n},(_,i)=>`<i class="${i<A.t?'d':''}${i<A.t&&i>=A.prev?' nw':''}" style="--k:${Math.max(0,i-A.prev)}"></i>`).join('');
+ const rows=list.map((x,i)=>{const L=lockWhy(p,x.d),cur=i===nextI;
+  return `<li><button class="tr${x.done?' dn':''}${cur?' cu':''}" data-a="go" data-id="${x.id}" aria-label="${i+1}번 ${x.d.name}, ${x.done?'했어요':cur?'지금 할 차례':'아직'}"><span class="tn" aria-hidden="true">${x.done?'✓':DMETA[x.id][0]}</span><span class="tt"><b>${x.d.name}</b><small>${x.d.sub}</small></span><span class="tg">${x.done?'다시':cur?'시작':'›'}</span></button></li>`}).join('');
+ app.innerHTML=`<section class="pth one" data-tab="home" data-view="pth" style="--c:${UNITS[cu].c};--cd:${UNITS[cu].d}">
+ <div class="hx"><div class="hx-top"><div class="hx-kids" role="group" aria-label="누가 연습할까요">${S.players.map(kid).join('')}</div><span class="hx-star" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
+ <p class="hx-who k${S.cur}"><span aria-hidden="true">${seed(p.stars,p.passed)}</span><b>${esc(kreal(p.name))}</b><span class="ui">의 연습</span>${knick(p.name)?` <small>(${esc(knick(p.name))})</small>`:''}</p>
+ <ol class="lvt" aria-label="레벨 지도">${STG.map((g,i)=>`<li class="${i<li?'dn':i===li?'cu':''}"><span class="lvi" aria-hidden="true">${i<li?'✓':g[2]}</span><b>${g[0]}</b><small>${g[1]}</small></li>`).join('<li class="lvl" aria-hidden="true"></li>')}</ol>
+ <div class="hx-bar" role="img" aria-label="${STG[li][0]} 진행 ${Math.round(lvP)}%"><u style="width:${Math.max(4,lvP)}%"></u></div><p class="hx-need">${STG[li][0]} ${STG[li][1]} · ${lvTxt}</p></div>
+ <div class="hx-card"><div class="td-h"><b>오늘 할 것</b><span>${Math.min(A.t,A.n)}/${A.n}</span></div>
+ <div class="gg${A.done?' full':''}${A.fin?' fin':''}" role="img" aria-label="오늘 ${Math.min(A.t,A.n)}/${A.n}개 했어요">${dots}<em aria-hidden="true">${A.done?'🏆':'🎁'}</em>${A.fin?confS():''}</div>
+ <ul class="tdl">${rows}</ul>${A.done&&!A.ok?'<button class="hx-go" data-a="dayc">부모님께 보여 주기</button>':A.ok?`<p class="dk2">오늘 하루치 도장 완료 ✓ · 도장 ${p.ds.length}개</p>`:''}</div>
+ <div class="hx-card jn"><div class="td-h"><b>내 연습 길</b><button class="lk" data-a="path">전체 보기 ›</button></div>
+ <ol class="jul">${UNITS.map((u,i)=>{const ds=u.ids.map(id=>DRILLS.find(x=>x.id===id)),dn=ds.filter(doneOf).length,L=lockWhy(p,ds[0]);return `<li class="${i===cu?'cu':''}${L&&i>cu?' lk':''}${dn===ds.length?' dn':''}" style="--c:${u.c}"><span class="ju">${u.n}</span><span class="jt"><b>${u.t}</b><small>${dn===ds.length?'다 했어요 ✓':i===cu?`지금 여기 · ${dn}/${ds.length}`:i<cu?`${dn}/${ds.length}`:'앞으로'}</small></span><i><u style="width:${dn/ds.length*100}%"></u></i></li>`}).join('')}</ol></div>
+ <div class="hx-list"><button class="hx-r" data-a="menu2"><span>다른 연습 고르기<small>혼자 · 함께 · 연습의 길</small></span><i aria-hidden="true">›</i></button></div>
  <p class="hx-q">${qd===3?'이번 주 퀘스트를 모두 끝냈어요':`이번 주 퀘스트 ${qd}/3`}${w.n?` · ${w.n}주 연속`:''}</p></section>`;
  H={dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');homeOne()},
-  go:()=>{const L=lockWhy(p,cur);if(L){toast(L);return}if(cur.id==='test2'&&p.passed2){toast('이미 L3 말나무예요!');return}cur.run()},
-  menu2:menu,swh:soloHub,path:()=>{S.hv='path';save();sfx('ok');home()},lob:()=>{S.hv='lob';save();sfx('ok');home()},par:parent,
+  go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=lockWhy(p,d);if(L){toast(L);return}d.run()},
+  menu2:()=>menu(),path:()=>pathHome(),lob:()=>{S.hv='lob';save();sfx('ok');home()},par:parent,
   snd:()=>{S.sound=S.sound===false;save();if(S.sound)sfx('ok');homeOne()}};
 }
-const home=o=>S.hv==='lob'?lobby(o):S.hv==='path'?pathHome(o):homeOne(o);
+const seg=m=>`<div class="seg" role="group" aria-label="연습 방식">${[['solo','🧍 혼자'],['tog','👨‍👩‍👦 함께'],['path','🛤️ 연습의 길']].map(([k,t])=>`<button type="button" data-a="sgo" data-m="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>`;
+const sgo=b=>{sfx('ok');({solo:()=>menu(),tog:()=>together(),path:()=>pathHome()})[b.dataset.m]()};
+const home0=o=>{CURD=null;return S.hv==='lob'?lobby(o):homeOne(o)};
+const finGate=()=>{const p=P(),k=dayKey(Date.now());if(todayN(p)>=dayp(p)&&p.fd!==k){p.fd=k;save();dayDone(p);return true}return false};
+const home=o=>{if(finGate())return;home0(o)};
+function dayDone(p){
+ stop();CURD=null;const items=todayList(p);
+ app.innerHTML=`<section class="band center fin7" data-fin="1">${confetti()}<div class="fin-stars" aria-hidden="true">${items.map((_,i)=>`<i style="--k:${i}">★</i>`).join('')}</div><h2>오늘 하루치 끝!</h2><p class="how">${esc(kreal(p.name))}, ${items.length}개를 모두 해냈어요.</p>${mascotSay('말씨앗이 쑥 자랐어요! 이제 부모님께 보여 줄까요?',true)}<ul class="fin-l">${items.map(x=>`<li>${esc(x.d.name)}</li>`).join('')}</ul><div class="row"><button class="btn" data-a="fh">처음 화면으로</button></div><p class="note">잠시 뒤 처음 화면으로 넘어가요</p></section>`;
+ sfx('win');setTimeout(()=>{if(app.querySelector('[data-fin]'))sfx('star')},700);
+ let tm=0;const go=()=>{clearTimeout(tm);if(!app.querySelector('[data-fin]'))return;app.classList.add('xout');setTimeout(()=>{app.classList.remove('xout');home0();app.classList.add('xin');setTimeout(()=>app.classList.remove('xin'),800)},420)};
+ tm=setTimeout(go,5200);H={fh:go};
+}
 
 const DRILLS=[
  {id:'ele',name:'엘리베이터 30초',sub:'결론 → 왜냐하면 → 다시 결론',ex:'떡볶이! 매콤해서 좋아. 그래서 떡볶이가 최고야.',run:()=>speakDrill(ELE)},
@@ -888,19 +967,19 @@ const ALLY={name:'우군 만들기',how:'반대 의견을 이기려 하지 말�
  checks:['상대 말을 먼저 바꿔 말했다','상대 말에서 맞는 부분을 인정했다','"그런데"로 내 생각을 말했다','"그럼 같이"로 함께 정할 방법을 말했다']};
 
 function menu(){
- stop();const p=P(),open=p.stars>=GOAL||p.passed;
+ if(finGate())return;stop();CURD=null;const p=P(),open=p.stars>=GOAL||p.passed;
  const locked=d=>(d.id==='test'&&!open)||(d.lv===2&&!p.passed)||(d.lv===3&&!p.passed2)||(d.id==='test2'&&p.passed2);
  const rec=recommend(p,locked,open);
  const card=d=>{const L=locked(d);return `<button class="dr${L?' lock':''}" data-a="go" data-id="${d.id}"${L?' aria-disabled="true"':''}><span class="ic" aria-hidden="true">${L?'🔒':DMETA[d.id][0]}</span><span class="tx"><b>${d.name}</b><span>${d.sub}</span><small class="ex">예) ${d.ex}</small></span></button>`};
  const secs=[['🎤 말하기 근육',['ele','two','grp'],''],['🧠 생각 근육',['gen','rea','evi','qmk','map','foul'],''],['🤝 우군 만들기 · L2',['sum','rst','ally','test2'],'승급 시험을 통과하면 열려요'],['🌳 말나무 · L3',['reb','evd'],'L2 승급 시험을 통과하면 열려요'],['🏅 승급 시험',['test'],'']];
- app.innerHTML=`<section class="band" data-tab="menu"><button class="back" data-a="home">← 처음으로</button>
- <div class="me"><div>${seed(p.stars,p.passed)}</div><div><h2>${esc(p.name)}의 화분</h2>
+ app.innerHTML=`<section class="band" data-tab="menu">${seg('solo')}
+ <div class="me"><div>${seed(p.stars,p.passed)}</div><div><h2>${esc(kreal(p.name))}의 화분</h2>
  <p>${p.passed2?'승급 성공! 지금은 L3 말나무예요.':p.passed?'지금은 L2 말새싹이에요. L2 승급 시험에 도전해 봐요!':open?'승급 시험이 열렸어요!':`승급 시험까지 별 ${GOAL-p.stars}개`}</p>
  <div class="meter"><i style="width:${Math.min(100,p.stars/GOAL*100)}%"></i></div></div></div>
  ${rec?`<button class="next" data-a="go" data-id="${rec.id}"><span class="ic" aria-hidden="true">${DMETA[rec.id][0]}</span><span><small>오늘의 한 걸음</small><b>${rec.name}</b><small>${rec.sub}</small></span><span class="go">시작 ▶</span></button>`:''}
  <h3 class="sh">🔄 입장 바꾸기 · 따로 연습</h3><div class="drills"><button class="dr" data-a="swh"><span class="ic" aria-hidden="true">🔄</span><span class="tx"><b>입장 바꿔 말하기</b><span>연습 ${swp(p).tot}번 · 부모님 확인 ${p.sw.v}번</span><small class="ex">예) 내 입장 → 반대편 입장 → "그럼 같이 ~"</small></span></button></div>
  ${secs.map(([t,ids,why])=>{const ds=ids.map(id=>DRILLS.find(d=>d.id===id));const all=ds.every(locked)&&why;return `<h3 class="sh">${t}</h3>${all?`<p class="note">🔒 ${why}</p>`:`<div class="drills">${ds.map(card).join('')}</div>`}`}).join('')}</section>`;
- H={home,swh:soloHub,go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id);if(d.id==='test'&&!open){toast('별 15개를 모으면 열려요');return}if(d.lv===2&&!p.passed){toast('승급 시험을 통과하면 열려요');return}if(d.lv===3&&!p.passed2){toast('L2 승급 시험을 통과하면 열려요');return}if(d.id==='test2'&&p.passed2){toast('이미 L3 말나무예요!');return}d.run()}};
+ H={home,sgo,swh:soloHub,go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id);if(d.id==='test'&&!open){toast('별 15개를 모으면 열려요');return}if(d.lv===2&&!p.passed){toast('승급 시험을 통과하면 열려요');return}if(d.lv===3&&!p.passed2){toast('L2 승급 시험을 통과하면 열려요');return}if(d.id==='test2'&&p.passed2){toast('이미 L3 말나무예요!');return}d.run()}};
 }
 
 function speakDrill(o,fin){
@@ -1173,7 +1252,7 @@ const CAT=[['q','❓','좋은 질문',1],['r','💡','이유 말하기',1],['l',
 
 function together(){
  stop();armed=false;
- app.innerHTML=`<section class="band" data-tab="tog"><button class="back" data-a="home">← 처음으로</button><h2>함께 모드</h2><p class="how">폰을 식탁 가운데 두고 아이 둘과 어른이 같이 해요. 한 사람이 화면을 눌러 주세요.</p>
+ app.innerHTML=`<section class="band" data-tab="menu">${seg('tog')}<h2>함께 모드</h2><p class="how">폰을 식탁 가운데 두고 아이 둘과 어른이 같이 해요. 한 사람이 화면을 눌러 주세요.</p>
  <div class="drills">${[
  ['pr','약속 만들기',S.fam.promise?'우리가 만든 약속 보기':'말하기 약속을 같이 골라요','"끝까지 듣기"는 초록, "비웃기"는 빨강'],
  ['tk','생각 문장 토크','맞아 · 아니야 · 잘 모르겠어를 동시에','"게임은 평일에도 해도 된다" → 맞아/아니야 → 왜?'],
@@ -1193,7 +1272,7 @@ function together(){
  <li><b>기다리기:</b> 질문 뒤에 3초 기다려요. 어른도 가끔 "듣고 보니 생각이 바뀌었어"를 보여 주세요.</li>
  <li><b>엉뚱해도 먼저 환영하기:</b> 이상한 의견이 나와도 먼저 "재밌네, 왜?"로 받아 주세요.</li>
  </ul></details></section>`;
- H={home,sw:swapTalk,pr:()=>S.fam.promise?poster():sortRules(),tk:talkMenu,rf:reflect,vt:ripen,sp:split,bk:backExp,tn:tourney,as:assess,al:album};
+ H={home,sgo,sw:swapTalk,pr:()=>S.fam.promise?poster():sortRules(),tk:talkMenu,rf:reflect,vt:ripen,sp:split,bk:backExp,tn:tourney,as:assess,al:album};
 }
 
 function sortRules(){
@@ -1347,7 +1426,9 @@ function reflect(){
 
 
 /* ===== 공통 ===== */
-const NAMES=()=>[S.players[0].name,S.players[1].name,'어른'];
+const KO={Ryan:['라이언','현준'],Jayden:['제이든','성준']};
+const kreal=n=>KO[n]?KO[n][1]:n,knick=n=>KO[n]?KO[n][0]:'',kfull=n=>KO[n]?KO[n][0]+'('+KO[n][1]+')':n;
+const NAMES=()=>[kfull(S.players[0].name),kfull(S.players[1].name),'어른'];
 const handOver=(who,go,back)=>{app.innerHTML=`<section class="band center"><h2>화면을 가렸어요</h2><p class="lead" style="color:var(--ink)">다음 사람(<b>${esc(who)}</b>)에게 폰을 넘겨요.<br>앞 사람은 화면을 보지 않아요.</p><div class="row"><button class="btn" data-a="go">내 차례예요</button></div></section>`;H={go}};
 
 /* ===== 증거 카드 (찬성/반대 어느 편에 도움?) ===== */
@@ -1552,7 +1633,7 @@ const stepDots=(i,n)=>`<div class="stp" role="img" aria-label="${i+1} / ${n} 단
 const swp=p=>{const i=S.players.indexOf(p);if(!p.sw||typeof p.sw!=='object')p.sw={};const w=p.sw;['n','tot','v','vd'].forEach(k=>{if(typeof w[k]!=='number')w[k]=0});if(!Array.isArray(w.log))w.log=[];if(!p.swc||!p.swc.sec)p.swc=i===0?{sec:60,hint:true}:{sec:40,hint:false};return w};
 function soloHub(){
  stop();const p=P(),w=swp(p),c=p.swc,ok=w.n>=SW_NEED;
- app.innerHTML=`<section class="band" data-tab="menu"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(p.name)}의 입장 바꿔 말하기</h2>
+ app.innerHTML=`<section class="band" data-tab="menu"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(kreal(p.name))}의 입장 바꿔 말하기</h2>
  <p class="how">혼자 연습하고, 준비되면 부모님께 한 번 보여 줘요. 한 주제로 ① 내 입장 ② 반대편 입장 ③ "그럼 같이 ~" 합의 한 문장을 차례로 말해요.</p>
  <div class="sides"><div><small>연습</small><b>${w.tot}번</b></div><div><small>부모님 확인 통과</small><b>${w.v}번${w.v?' ✔':''}</b></div></div>
  <p class="note">한 번에 ${c.sec}초씩 · 문장 틀 ${c.hint?'보임':'숨김'} (어른 전용에서 바꿀 수 있어요)</p>
@@ -1720,18 +1801,29 @@ function tourney(){
 
 /* ===== 하루치: 하루에 정한 개수만큼 하면 부모님께 보여 주고 도장 받기 ===== */
 const dayKey=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
-const dayp=p=>{if(!Array.isArray(p.ds))p.ds=[];if(![2,3,4,5].includes(p.dayN))p.dayN=3;return p.dayN};
-const todayN=p=>{const k=dayKey(Date.now());return p.log.filter(l=>l.d&&dayKey(l.d)===k).length};
+const dayp=p=>{if(!S.d7){S.d7=1;S.players.forEach(x=>{x.dayN=7});save()}if(!Array.isArray(p.ds))p.ds=[];if(![2,3,4,5,6,7,8,10].includes(p.dayN))p.dayN=7;return p.dayN};
+let CURD=null;
+const doneToday=p=>{const k=dayKey(Date.now()),st=[];p.log.forEach(l=>{if(l.d&&dayKey(l.d)===k&&!st.includes(l.drill))st.push(l.drill)});return st};
+const planOf=p=>{const k=dayKey(Date.now()),n=dayp(p);
+ if(p.plan&&p.plan.k===k&&p.plan.n===n&&Array.isArray(p.plan.ids))return p.plan;
+ const dt=doneToday(p),all=UNITS.flatMap(u=>u.ids).filter(id=>id!=='test'&&id!=='test2').map(id=>DRILLS.find(x=>x.id===id)).filter(d=>d&&!lockWhy(p,d));
+ const first=all.filter(d=>dt.includes(d.name)),rest=all.filter(d=>!dt.includes(d.name)),fresh=rest.filter(d=>!(lastTs(p,d)>0)),old=rest.filter(d=>lastTs(p,d)>0).sort((a,b)=>lastTs(p,a)-lastTs(p,b));
+ p.plan={k,n,ids:[...first,...fresh,...old].slice(0,n).map(d=>d.id)};save();return p.plan};
+const todayList=p=>{const pl=planOf(p),dt=doneToday(p);return pl.ids.map(id=>{const d=DRILLS.find(x=>x.id===id);return {id,d,done:dt.includes(d.name)}})};
+const todayN=p=>todayList(p).filter(x=>x.done).length;
+const prevDrill=()=>{if(!CURD)return null;const p=P(),pl=planOf(p),i=pl.ids.indexOf(CURD);return i>0?DRILLS.find(x=>x.id===pl.ids[i-1]):null};
 const dayOk=p=>{dayp(p);return p.ds.some(x=>x.d===dayKey(Date.now()))};
 const DSEEN={};
-const dayCard=p=>{const n=dayp(p),t=todayN(p),done=t>=n,ok=dayOk(p),sk=p.name+'|'+dayKey(Date.now());
- const prev=DSEEN[sk]===undefined?t:DSEEN[sk];DSEEN[sk]=t;const fin=done&&prev<n&&t>prev;
- const dots=Array.from({length:n},(_,i)=>`<i class="${i<t?'d':''}${i<t&&i>=prev?' nw':''}" style="--k:${Math.max(0,i-prev)}"></i>`).join('')+(fin?'<s style="--x:-34px"></s><s style="--x:-18px"></s><s style="--x:-4px"></s><s style="--x:12px"></s><s style="--x:26px"></s><s style="--x:40px"></s>':'');
+const dayAnim=p=>{const n=dayp(p),t=todayN(p),sk=p.name+'|'+dayKey(Date.now()),prev=DSEEN[sk]===undefined?t:DSEEN[sk];DSEEN[sk]=t;const fin=t>=n&&prev<n&&t>prev;
  if(fin)setTimeout(()=>sfx('win'),300+Math.max(0,n-prev)*120);
+ return {n,t,done:t>=n,ok:dayOk(p),prev,fin}};
+const confS=()=>[-34,-18,-4,12,26,40].map(x=>`<s style="--x:${x}px"></s>`).join('');
+const dayCard=p=>{const {n,t,done,ok,prev,fin}=dayAnim(p);
+ const dots=Array.from({length:n},(_,i)=>`<i class="${i<t?'d':''}${i<t&&i>=prev?' nw':''}" style="--k:${Math.max(0,i-prev)}"></i>`).join('')+(fin?confS():'');
  const head=ok?'오늘 하루치 완료 ✓':done?'오늘 하루치 끝! 부모님께 보여 주세요':`오늘 하루치 ${t}/${n}`;
  return `<div class="day${done&&!ok?' due':''}${ok?' ok':''}${fin?' fin':''}"><div class="dt"><b>${head}</b><div class="dd${done?' full':''}" role="img" aria-label="오늘 ${Math.min(t,n)}/${n}개 했어요">${dots}</div></div>${done&&!ok?'<button class="btn" data-a="dayc">부모님께 보여 주기</button>':ok?`<span class="dk">도장 ${p.ds.length}개</span>`:''}</div>`};
 function dayCheck(){
- stop();const p=P(),k=dayKey(Date.now()),names=[...new Set(p.log.filter(l=>l.d&&dayKey(l.d)===k).map(l=>l.drill))].slice(0,6);
+ stop();CURD=null;const p=P(),k=dayKey(Date.now()),names=[...new Set(p.log.filter(l=>l.d&&dayKey(l.d)===k).map(l=>l.drill))].slice(0,6);
  const items=['오늘 한 것 중 하나를 부모님 앞에서 다시 말했다 (또는 풀었다)','이유를 붙여서 말했다 ("왜냐하면…")','끝까지 또박또박, 부모님을 보며 말했다'];
  const on=items.map(()=>false);
  app.innerHTML=`<section class="band"><h2>${esc(p.name)}의 하루치 확인</h2><p class="how">오늘 한 것: ${names.length?names.map(esc).join(' · '):'연습'}<br>부모님 앞에서 하나만 다시 해 보게 하고, 해낸 것을 눌러 주세요.</p>
@@ -1775,10 +1867,10 @@ function syncCard(){
 function parentOpen(){
  armed=false;const snd=S.sound!==false;
  app.innerHTML=`<section class="band"><button class="back" data-a="home">← 처음으로</button><h2>어른 전용</h2><p class="ver">${APP_VER}</p>
- <div class="alb"><h3>안내</h3><ul><li>하루 1~2개, 5분이면 충분해요. 식탁 토크 전후에 해도 좋아요.</li> <li>아이가 소리 내어 말하고, 끝나면 부모님이 체크해 주세요. 체크 하나가 별 하나예요.</li> <li>말하는 중에는 고쳐 주지 말고, 체크 화면에서 하나만 짚어 주세요.</li> <li>별 15개를 모으면 승급 시험이 열려요. 3번 모두 체크 3개를 다 받으면 L2 말새싹으로 승급해요.</li> <li>L2가 되면 L2 승급 시험(요약하기·들었어·우군 만들기를 무작위 순서로 한 번씩)에 도전해요. 세 라운드를 모두 만점으로 통과하면 L3 말나무가 돼요.</li> <li>L3 말나무가 되면 반박 받아치기가 열려요. 상대의 반박을 듣고 "맞아 → 그런데"로 답하는 연습이에요.</li> <li>L3 근거 대기는 주장에 이유·예·출처를 붙이는 연습이에요. 말이 끝나면 어른이 "예를 들면?" "출처는?" 카드를 읽어 줘요. 아이를 이기려는 질문이 아니라 말을 더 단단하게 도와주는 질문이에요.</li> <li>이 화면에서는 마이크를 쓸 수 없어요. 승급 시험은 휴대폰 녹음 앱으로 녹음해 두면 나중에 비교하기 좋아요.</li></ul></div>
+ <div class="alb"><h3>안내</h3><ul><li>하루 7개(어른 전용에서 바꿀 수 있어요), 15분 안팎이면 충분해요. 식탁 토크 전후에 해도 좋아요.</li> <li>아이가 소리 내어 말하고, 끝나면 부모님이 체크해 주세요. 체크 하나가 별 하나예요.</li> <li>말하는 중에는 고쳐 주지 말고, 체크 화면에서 하나만 짚어 주세요.</li> <li>별 15개를 모으면 승급 시험이 열려요. 3번 모두 체크 3개를 다 받으면 L2 말새싹으로 승급해요.</li> <li>L2가 되면 L2 승급 시험(요약하기·들었어·우군 만들기를 무작위 순서로 한 번씩)에 도전해요. 세 라운드를 모두 만점으로 통과하면 L3 말나무가 돼요.</li> <li>L3 말나무가 되면 반박 받아치기가 열려요. 상대의 반박을 듣고 "맞아 → 그런데"로 답하는 연습이에요.</li> <li>L3 근거 대기는 주장에 이유·예·출처를 붙이는 연습이에요. 말이 끝나면 어른이 "예를 들면?" "출처는?" 카드를 읽어 줘요. 아이를 이기려는 질문이 아니라 말을 더 단단하게 도와주는 질문이에요.</li> <li>이 화면에서는 마이크를 쓸 수 없어요. 승급 시험은 휴대폰 녹음 앱으로 녹음해 두면 나중에 비교하기 좋아요.</li></ul></div>
  <div class="alb"><h3>소리 효과</h3><p class="note">정답·별 받을 때 짧은 소리가 나요. 식탁에서는 꺼 두어도 돼요.</p><div class="row"><button class="btn ghost" data-a="sn">${snd?'🔊 켜짐 · 끄기':'🔇 꺼짐 · 켜기'}</button></div></div>
  <div class="alb"><h3>입장 바꿔 말하기 맞춤</h3><p class="note">아이마다 말하는 시간과 문장 틀(빈칸 힌트)을 정해요. 틀을 언제 숨길지는 어른이 정해요.</p>${S.players.map((p,i)=>{swp(p);return `<div class="recard"><b>${esc(p.name)}</b> <span class="note">연습 ${p.sw.tot}번 · 통과 ${p.sw.v}번</span><label>시간 <select id="sws${i}">${[30,40,50,60,75,90].map(v=>`<option value="${v}"${p.swc.sec===v?' selected':''}>${v}초</option>`).join('')}</select></label><label><input type="checkbox" id="swh${i}"${p.swc.hint?' checked':''}> 문장 틀 보이기</label></div>`}).join('')}<div class="row"><button class="btn ghost" data-a="swv">저장</button></div></div>
- <div class="alb"><h3>하루치 연습 개수</h3><p class="note">하루에 이만큼 하면 "부모님께 보여 주기"가 열려요. 아이마다 정해요.</p>${S.players.map((p,i)=>{dayp(p);return `<div class="recard"><b>${esc(p.name)}</b> <span class="note">하루치 도장 ${p.ds.length}개</span><label>하루 개수 <select id="dyn${i}">${[2,3,4,5].map(v=>`<option value="${v}"${p.dayN===v?' selected':''}>${v}개</option>`).join('')}</select></label></div>`}).join('')}<div class="row"><button class="btn ghost" data-a="dyv">저장</button></div></div>
+ <div class="alb"><h3>하루치 연습 개수</h3><p class="note">하루에 이만큼 하면 "부모님께 보여 주기"가 열려요. 아이마다 정해요.</p>${S.players.map((p,i)=>{dayp(p);return `<div class="recard"><b>${esc(p.name)}</b> <span class="note">하루치 도장 ${p.ds.length}개</span><label>하루 개수 <select id="dyn${i}">${[3,5,7,10].concat([2,4,6,8].includes(p.dayN)?[p.dayN]:[]).sort((a,b)=>a-b).map(v=>`<option value="${v}"${p.dayN===v?' selected':''}>${v}개</option>`).join('')}</select></label></div>`}).join('')}<div class="row"><button class="btn ghost" data-a="dyv">저장</button></div></div>
  ${syncCard()}
  <div class="alb"><h3>백업·옮기기</h3><p class="note">기록은 이 기기의 이 브라우저에만 저장돼요. 아래 글을 복사해 두었다가 다른 기기에서 붙여 넣으면 옮길 수 있어요. 가져오면 지금 기록이 바뀌어요.</p>
  <textarea id="bk" class="tx-area" aria-label="백업 내용">${esc(JSON.stringify(S))}</textarea>
@@ -1815,12 +1907,13 @@ function album(){
 
 /* 하단 탭: 홈·혼자·함께·기록 화면에서만 보인다(연습 중에는 숨겨 방해를 줄임) */
 const nav=document.getElementById('tabs');
-const tabGo={home,menu,tog:together,rec:record,set:settings};
-const hudFill=()=>{const b=app.querySelector('.band');if(!b||b.querySelector('.hud2'))return;const t=S.players.reduce((a,p)=>a+p.stars,0),d=document.createElement('div');d.className='hud2';d.innerHTML=(b.dataset.tab?'':'<button type="button" class="hhome" data-gohome="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>처음 화면</button>')+`<span class="hp" aria-label="모은 별 ${t}개">⭐ ${t}</span>`;b.insertBefore(d,b.firstChild)};
-const tabsUpdate=()=>{const el=app.querySelector('[data-tab]'),home=!!el&&el.dataset.tab==='home',vw=home?el.dataset.view:'';nav.hidden=!el;document.body.classList.toggle('hastabs',!!el);document.body.classList.toggle('lob',vw==='lob');document.body.classList.toggle('pth',vw==='pth');document.body.classList.toggle('bsky',!home);if(!home)hudFill();nav.querySelectorAll('button').forEach(b=>{if(el&&b.dataset.t===el.dataset.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
+const tabGo={home,menu:()=>menu(),rec:record,set:settings};
+const hudFill=()=>{const b=app.querySelector('.band');if(!b||b.querySelector('.hud2'))return;const t=S.players.reduce((a,p)=>a+p.stars,0),d=document.createElement('div');d.className='hud2';d.innerHTML=(b.dataset.tab?'':(prevDrill()?`<button type="button" class="hprev" data-prev="1" aria-label="이전 연습: ${esc(prevDrill().name)}">◀ 이전 · ${esc(prevDrill().name)}</button>`:'')+'<button type="button" class="hhome" data-gohome="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>처음 화면</button>')+`<span class="hp" aria-label="모은 별 ${t}개">⭐ ${t}</span>`;b.insertBefore(d,b.firstChild)};
+const tabsUpdate=()=>{const el=app.querySelector('[data-tab]'),home=!!el&&el.dataset.tab==='home',vw=el?(el.dataset.view||''):'';nav.hidden=!el;document.body.classList.toggle('hastabs',!!el);document.body.classList.toggle('lob',vw==='lob');document.body.classList.toggle('pth',vw==='pth');document.body.classList.toggle('bsky',!home&&vw!=='pth');if(!home)hudFill();nav.querySelectorAll('button').forEach(b=>{if(el&&b.dataset.t===el.dataset.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&tabGo[b.dataset.t])tabGo[b.dataset.t]()});
 try{new MutationObserver(tabsUpdate).observe(app,{childList:true})}catch(e){}
 
+DRILLS.forEach(d=>{const r=d.run;d.run=()=>{CURD=d.id;r()}});
 home();tabsUpdate();
 pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});setInterval(()=>{if(!document.hidden)pull()},90000);
 }
