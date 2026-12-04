@@ -558,6 +558,23 @@ body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left
 .hx-r small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px}
 .hx-r i{font-style:normal;font-size:26px;color:var(--mut);line-height:1}
 .hx-q{margin:18px 8px 0;text-align:center;font-size:14px;font-weight:700;color:var(--mut)}
+
+/* v47: 하루치 칸 채우기 효과 */
+.day .dd{gap:6px;position:relative;flex-wrap:wrap}
+.day .dd i{width:24px;height:24px;border-width:2.5px;position:relative;display:block}
+.day .dd i.d{transform:none}
+.day .dd i.d::after{content:'';position:absolute;left:6.5px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.day .dd i.nw{animation:dpop .55s var(--spring) both;animation-delay:calc(var(--k)*.14s)}
+.day .dd i.nw::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--sun);opacity:0;animation:dring .7s ease-out both;animation-delay:calc(var(--k)*.14s)}
+.day .dd.full i.d{background:var(--sun);border-color:var(--sun)}
+.day .dd.full i.d::after{border-color:var(--ink)}
+.day.fin{animation:dglow 1.2s ease-out}
+.day .dd s{position:absolute;left:50%;top:0;width:8px;height:8px;border-radius:2px;background:var(--sun);opacity:0;animation:dconf 1s ease-out .45s both;--x:0px}
+.day .dd s:nth-of-type(2n){background:var(--leaf)}.day .dd s:nth-of-type(3n){background:var(--pink)}
+@keyframes dpop{0%{transform:scale(.3)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes dring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes dglow{0%{box-shadow:0 0 0 0 rgba(255,159,28,.55)}100%{box-shadow:0 0 0 18px rgba(255,159,28,0)}}
+@keyframes dconf{0%{opacity:1;transform:translate(var(--x),0) rotate(0)}100%{opacity:0;transform:translate(calc(var(--x)*2.2),-46px) rotate(220deg)}}
 </style>
 </head>
 <body>
@@ -723,7 +740,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v46 · 2026-12-04';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v47 · 2026-12-05';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1706,10 +1723,13 @@ const dayKey=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMont
 const dayp=p=>{if(!Array.isArray(p.ds))p.ds=[];if(![2,3,4,5].includes(p.dayN))p.dayN=3;return p.dayN};
 const todayN=p=>{const k=dayKey(Date.now());return p.log.filter(l=>l.d&&dayKey(l.d)===k).length};
 const dayOk=p=>{dayp(p);return p.ds.some(x=>x.d===dayKey(Date.now()))};
-const dayCard=p=>{const n=dayp(p),t=todayN(p),done=t>=n,ok=dayOk(p);
- const dots=Array.from({length:n},(_,i)=>`<i class="${i<t?'d':''}"></i>`).join('');
+const DSEEN={};
+const dayCard=p=>{const n=dayp(p),t=todayN(p),done=t>=n,ok=dayOk(p),sk=p.name+'|'+dayKey(Date.now());
+ const prev=DSEEN[sk]===undefined?t:DSEEN[sk];DSEEN[sk]=t;const fin=done&&prev<n&&t>prev;
+ const dots=Array.from({length:n},(_,i)=>`<i class="${i<t?'d':''}${i<t&&i>=prev?' nw':''}" style="--k:${Math.max(0,i-prev)}"></i>`).join('')+(fin?'<s style="--x:-34px"></s><s style="--x:-18px"></s><s style="--x:-4px"></s><s style="--x:12px"></s><s style="--x:26px"></s><s style="--x:40px"></s>':'');
+ if(fin)setTimeout(()=>sfx('win'),300+Math.max(0,n-prev)*120);
  const head=ok?'오늘 하루치 완료 ✓':done?'오늘 하루치 끝! 부모님께 보여 주세요':`오늘 하루치 ${t}/${n}`;
- return `<div class="day${done&&!ok?' due':''}${ok?' ok':''}"><div class="dt"><b>${head}</b><div class="dd" role="img" aria-label="오늘 ${Math.min(t,n)}/${n}개 했어요">${dots}</div></div>${done&&!ok?'<button class="btn" data-a="dayc">부모님께 보여 주기</button>':ok?`<span class="dk">도장 ${p.ds.length}개</span>`:''}</div>`};
+ return `<div class="day${done&&!ok?' due':''}${ok?' ok':''}${fin?' fin':''}"><div class="dt"><b>${head}</b><div class="dd${done?' full':''}" role="img" aria-label="오늘 ${Math.min(t,n)}/${n}개 했어요">${dots}</div></div>${done&&!ok?'<button class="btn" data-a="dayc">부모님께 보여 주기</button>':ok?`<span class="dk">도장 ${p.ds.length}개</span>`:''}</div>`};
 function dayCheck(){
  stop();const p=P(),k=dayKey(Date.now()),names=[...new Set(p.log.filter(l=>l.d&&dayKey(l.d)===k).map(l=>l.drill))].slice(0,6);
  const items=['오늘 한 것 중 하나를 부모님 앞에서 다시 말했다 (또는 풀었다)','이유를 붙여서 말했다 ("왜냐하면…")','끝까지 또박또박, 부모님을 보며 말했다'];
