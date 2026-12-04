@@ -579,7 +579,7 @@ if(!Array.isArray(S.fam.tours))S.fam.tours=[];if(!Array.isArray(S.fam.refl))S.fa
 ['votes','qlog','assess','maps'].forEach(k=>{if(!Array.isArray(S.fam[k]))S.fam[k]=[]});if(S.fam.vote===undefined)S.fam.vote=null;
 {const RN={'첫째':'Ryan','둘째':'Jayden'},rn=o=>{if(Array.isArray(o))o.forEach((v,i)=>{if(typeof v==='string'&&RN[v])o[i]=RN[v];else rn(v)});else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{const v=o[k];if(typeof v==='string'&&RN[v])o[k]=RN[v];else rn(v)})};rn(S.players);rn(S.fam)}
 /* ===== v46: 기기끼리 기록 맞추기 (Supabase · 가족 코드) — 이 화면이 외부 접속을 막으면 조용히 건너뜀 ===== */
-const SBU='https://okhdslrvmenorrzbqnoy.supabase.co/rest/v1/rpc/',SBK='sb_publishable_L94VLhYLUfUw9YyOauZiWg_GPtw1ZvW',SK='malssiat-sync';
+const SBU='https://fmesbxtrtwlzwdotedwv.supabase.co/rest/v1/rpc/',SBK='sb_publishable_TNZOLPzlrFvAWbHLFdlDvg_Bxj5AXxA',SK='malssiat-sync';
 let SY={code:'',rev:0,dirty:false,at:0},SYS='';
 try{const o=JSON.parse(localStorage.getItem(SK));if(o&&typeof o.code==='string')SY=Object.assign(SY,o)}catch(e){}
 const syv=()=>{try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}};
