@@ -634,7 +634,33 @@ body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left
 .hprev{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14px;font-weight:700;color:var(--leaf2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;cursor:pointer;max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hud2 .hprev+.hhome{margin-right:auto}.hud2 .hprev{margin-right:0}
 @media(prefers-reduced-motion:reduce){.gg i.nw,.fin-stars i,#app.xin,.fin7{animation:none}#app{transition:none}}
-</style>
+
+/* v49: 이렇게 해요 */
+.x9c0{--ic:#0E7490}.x9c1{--ic:#B85C00}.x9c2{--ic:#23834F}
+.intro .ihead{display:flex;align-items:center;gap:12px;margin:2px 0 8px}.intro .ihead .ic{width:56px;height:56px;border-radius:18px;background:var(--tint);display:grid;place-items:center;font-size:30px;flex:none}
+.intro .ihead small{font-weight:700;color:var(--leaf2)}.intro .ihead h2{margin:0;font-size:24px}
+.iwhy{margin:6px 0 12px;font-size:16px;line-height:1.5;background:var(--tint);border-radius:16px;padding:12px 14px;word-break:keep-all}
+.istep{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
+.istep li{display:flex;align-items:center;gap:10px;border-left:6px solid var(--ic);background:color-mix(in srgb,var(--ic) 12%,var(--card));border-radius:12px;padding:9px 12px;font-size:17px}
+.x9n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ic,var(--leaf));color:#fff;font-weight:800;font-size:14px;font-style:normal;flex:none}
+.ilab{display:flex;align-items:center;justify-content:space-between;margin:4px 0 6px;font-size:15px}
+.isay{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--leaf);background:var(--card);color:var(--leaf2);border-radius:99px;padding:6px 14px;min-height:44px;cursor:pointer}
+.x9b{margin:0 0 14px;display:flex;flex-direction:column;gap:6px;line-height:1.5}
+.x9p{display:flex;align-items:center;gap:8px;border-radius:14px;padding:9px 12px;background:color-mix(in srgb,var(--ic) 14%,var(--card));border-left:6px solid var(--ic);font-size:17px;font-weight:700;transition:transform .2s,box-shadow .2s}
+.x9p.hl{transform:scale(1.03);box-shadow:0 0 0 3px var(--sun),0 6px 16px rgba(0,0,0,.12)}
+.itry{background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:12px;margin:0 0 14px}
+.islots{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.x9sl{display:flex;align-items:center;gap:10px;min-height:46px;border-radius:12px;border:1.5px dashed var(--line);padding:6px 10px;color:var(--mut)}.x9sl .x9n{background:var(--mut)}
+.x9sl.on{border-style:solid;border-color:var(--ic);background:color-mix(in srgb,var(--ic) 14%,var(--card));color:var(--ink);font-weight:700;animation:dpop .4s var(--spring)}.x9sl.on .x9n{background:var(--ic)}
+.ichips{display:flex;flex-direction:column;gap:6px}
+.ichip{font:inherit;font-size:16px;font-weight:700;text-align:left;border:1.5px solid var(--line);background:var(--tint2);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:48px;cursor:pointer}
+.ichip.gone{display:none}.ichip.bad{animation:ishake .35s}
+@keyframes ishake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.itrd{margin:0 0 14px}.itrd summary{cursor:pointer;font-weight:700;color:var(--leaf2);min-height:44px;display:flex;align-items:center}
+.x9go:disabled{opacity:.55;cursor:not-allowed}.x9go.rdy{animation:dpop .5s var(--spring)}
+.lnk{font:inherit;font-size:14px;color:var(--mut);background:none;border:0;text-decoration:underline;min-height:44px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.x9p,.x9sl.on,.ichip.bad,.x9go.rdy{animation:none;transition:none}}
+.x9sl em{font-style:normal}</style>
 </head>
 <body>
 <main id="app"></main>
@@ -799,7 +825,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v48 · 2026-12-05';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v49 · 2026-12-05';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -893,6 +919,58 @@ function dayDone(p){
  sfx('win');setTimeout(()=>{if(app.querySelector('[data-fin]'))sfx('star')},700);
  let tm=0;const go=()=>{clearTimeout(tm);if(!app.querySelector('[data-fin]'))return;app.classList.add('xout');setTimeout(()=>{app.classList.remove('xout');home0();app.classList.add('xin');setTimeout(()=>app.classList.remove('xin'),800)},420)};
  tm=setTimeout(go,5200);H={fh:go};
+}
+
+
+/* ===== v49: 연습 시작 전 "이렇게 해요" 설명 화면 ===== */
+const INTRO={
+ ele:{why:'결론을 먼저 말하면 듣는 사람이 길을 잃지 않아요.',steps:['결론 먼저','왜냐하면','다시 결론'],demo:[['떡볶이!',0],['매콤해서 좋아.',1],['그래서 떡볶이가 최고야.',2]]},
+ two:{why:'숫자를 먼저 말하면 듣는 사람이 몇 개를 들을지 알 수 있어요.',steps:['내 생각','"이유는 두 가지야"','첫째 · 둘째'],demo:[['여름이 좋아.',0],['이유는 두 가지야.',1],['첫째 수영, 둘째 방학.',2]]},
+ grp:{why:'여러 가지를 묶어서 말하면 듣는 사람이 기억하기 쉬워요.',steps:['몇 묶음인지','첫째 묶음','나머지 묶음'],demo:[['크게 세 종류야.',0],['첫째는 과일 묶음이야.',1],['둘째는 채소, 셋째는 고기야.',2]]},
+ gen:{why:'토론할 수 있는 말과 아닌 말을 구분하면 쓸데없이 싸우지 않아요.',steps:['말을 읽어요','사실·취향·토론거리 고르기','왜 그런지 생각해요'],demo:[['"하루는 24시간이다."',0],['확인할 수 있으니 사실이에요.',1],['토론거리는 찬성·반대 모두 이유가 있어요.',2]]},
+ rea:{why:'내 편이어도 이유가 약하면 약하다고 알아보는 힘이에요.',steps:['말을 들어요','이유가 있나 찾아요','좋은 이유인지 골라요'],demo:[['"게임은 30분만. 눈이 아프거든."',0],['이유가 있어요: 눈이 아파요.',1],['그래서 좋은 이유예요.',2]]},
+ evi:{why:'증거는 어느 편에 도움이 되는지 알아야 쓸 수 있어요.',steps:['주장을 읽어요','증거 카드를 읽어요','어느 편에 도움인지 골라요'],demo:[['주장: 단 음료를 줄이자.',0],['증거: 단 음료는 이가 썩기 쉬워요.',1],['줄이자는 쪽에 도움이 돼요.',2]]},
+ qmk:{why:'좋은 질문 하나가 토론을 깊게 만들어요.',steps:['이야기를 골라요','질문 종류를 정해요','질문을 써요'],demo:[['이야기: 비 오는 날 우산을 빌렸어요.',0],['종류: 가정 질문 (만약에)',1],['"만약 우산을 못 빌렸다면?"',2]]},
+ map:{why:'생각을 한 장에 정리하면 말할 때 헷갈리지 않아요.',steps:['주장','이유와 반박','내 답'],demo:[['주장: 게임은 30분만 해요.',0],['이유: 눈이 아파요. 반박: 재밌잖아요.',1],['내 답: 맞아, 그런데 오래 하면 눈이 아파.',2]]},
+ foul:{why:'반칙을 알아채면 내가 말할 때도 반칙을 안 하게 돼요.',steps:['말을 들어요','반칙 종류를 찾아요','벨을 눌러요'],demo:[['"그냥 좋아."',0],['이유가 없어요.',1],['반칙 벨!',2]]},
+ sum:{why:'긴 말을 한 문장으로 줄이면 내 편도 쉽게 알아들어요.',steps:['이야기를 읽어요','이유와 결과를 찾아요','한 문장으로 묶어요'],demo:[['비가 와서 소풍이 미뤄졌어요.',0],['이유는 비, 결과는 미뤄짐.',1],['"비 때문에 소풍이 미뤄졌어요."',2]]},
+ rst:{why:'상대 말을 먼저 바꿔 말하면 "들었구나" 하고 마음이 열려요.',steps:['잘 들어요','"네 말은 ~지?"','맞는지 물어봐요'],demo:[['동생: 걸어가는 게 좋아.',0],['나: 네 말은 걸어가는 게 좋다는 거지?',1],['동생: 응, 맞아!',2]]},
+ ally:{why:'이기려 하지 않고 같이 길을 찾으면 우군이 생겨요.',steps:['들었어 · 맞아','그런데','그럼 같이'],demo:[['네 말은 쉬고 싶다는 거지? 맞아, 쉬는 건 중요해.',0],['그런데 숙제도 해야 해.',1],['그럼 30분만 같이 할까?',2]]},
+ reb:{why:'반박을 받아도 싸우지 않고 내 생각을 지킬 수 있어요.',steps:['맞아','그런데','그래서'],demo:[['맞아, 재밌긴 해.',0],['그런데 오래 하면 눈이 아파.',1],['그래서 30분이 좋아.',2]]},
+ evd:{why:'이유에 예와 출처를 붙이면 훨씬 믿음이 가요.',steps:['이유','예를 들면','출처'],demo:[['게임은 30분만! 눈이 아프거든.',0],['예를 들면 오래 하면 눈이 뻑뻑해져.',1],['이건 보건 선생님께 들었어.',2]]},
+ test:{why:'지금까지 연습한 것을 한 번에 보여 주는 시간이에요.',steps:['엘리베이터 30초','같은 연습 3번','매번 체크 3개'],demo:null},
+ test2:{why:'L2에서 배운 세 가지를 모두 보여 주면 L3로 올라가요.',steps:['요약하기','들었어','우군 만들기'],demo:null}
+};
+let IREAD=0;
+function intro(d,go){
+ const I=INTRO[d.id];if(!I){go();return}
+ stop();try{speechSynthesis.cancel()}catch(e){}
+ const p=P();if(!p.intro||typeof p.intro!=='object')p.intro={};
+ const seen=p.intro[d.id]||0,parts=I.demo||[],first=!seen&&parts.length>0;
+ const n=parts.length,id=[...Array(n).keys()],order=id.slice().sort(()=>Math.random()-.5);
+ if(n>1&&order.join()===id.join())order.reverse();
+ const tryH=n?`<div class="itry"><p class="ilab"><b>같이 해 보기</b> · 말하는 순서대로 눌러요</p><div class="islots">${parts.map((x,i)=>`<div class="x9sl" data-s="${i}"><span class="x9n">${i+1}</span><em>?</em></div>`).join('')}</div><div class="ichips">${order.map(i=>`<button type="button" class="ichip" data-a="ic" data-i="${i}">${esc(parts[i][0])}</button>`).join('')}</div></div>`:'';
+ app.innerHTML=`<section class="band intro" data-intro="1"><div class="ihead"><span class="ic" aria-hidden="true">${DMETA[d.id][0]}</span><div><small>${seen?'다시 보는 설명':'이렇게 해요'}</small><h2>${esc(d.name)}</h2></div></div>
+ <p class="iwhy"><b>왜 해요?</b> ${esc(I.why)}</p>
+ <ol class="istep" aria-label="순서">${I.steps.map((t,i)=>`<li class="x9c${i}"><span class="x9n">${i+1}</span><b>${esc(t)}</b></li>`).join('')}</ol>
+ ${n?`<div class="idemo"><p class="ilab"><b>본보기</b><button type="button" class="isay" data-a="isay" aria-label="본보기 들려주기">🔊 들려주기</button></p><p class="x9b">${parts.map((x,i)=>`<span class="x9p x9c${x[1]}" data-p="${i}"><i class="x9n">${x[1]+1}</i>${esc(x[0])}</span>`).join(' ')}</p></div>`:''}
+ ${n?(first?tryH:`<details class="itrd"><summary>순서 맞춰 보기 (골라서 해요)</summary>${tryH}</details>`):''}
+ <div class="row"><button class="btn x9go" data-a="ist"${first?' disabled aria-disabled="true"':''}>${first?'순서를 맞추면 열려요':'시작!'}</button></div>
+ ${first?'<p class="note"><button type="button" class="lnk" data-a="isk">건너뛰고 바로 시작</button></p>':''}</section>`;
+ let k=0;
+ const start=()=>{p.intro[d.id]=(p.intro[d.id]||0)+1;save();IREAD++;try{speechSynthesis.cancel()}catch(e){}go()};
+ H={ist:start,isk:start,
+  ic:b=>{const i=+b.dataset.i;
+   if(i===k){const sl=app.querySelector(`.x9sl[data-s="${k}"]`);sl.className='x9sl on x9c'+parts[i][1];sl.querySelector('em').textContent=parts[i][0];b.classList.add('gone');b.disabled=true;k++;sfx('ok');
+    if(k===n){const bt=app.querySelector('.x9go');bt.disabled=false;bt.removeAttribute('aria-disabled');bt.textContent='잘했어요! 시작!';bt.classList.add('rdy');sfx('win');const sk=app.querySelector('.lnk');if(sk)sk.parentNode.hidden=true}}
+   else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');toast(`${k+1}번째는 "${I.steps[parts[k][1]]}" 부분이에요`)}},
+  isay:()=>{const my=++IREAD,ps=[...app.querySelectorAll('.x9p')];let i=0;
+   const mark=j=>ps.forEach((e,x)=>e.classList.toggle('hl',x===j));
+   const nx=()=>{if(my!==IREAD||!app.querySelector('[data-intro]')){mark(-1);return}
+    if(i>=parts.length){mark(-1);return}
+    const j=i++;mark(j);let fin=false;const done=()=>{if(fin)return;fin=true;setTimeout(nx,180)};
+    try{const u=new SpeechSynthesisUtterance(parts[j][0].replace(/^(동생|나):\s*/,'').replace(/^(주장|증거|이유|내 답|이야기|종류):\s*/,''));u.lang='ko-KR';u.rate=.95;u.onend=done;u.onerror=done;if(j===0)speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(done,6000)}catch(e){setTimeout(done,1400)}};
+   nx()}};
 }
 
 const DRILLS=[
@@ -1913,7 +1991,7 @@ const tabsUpdate=()=>{const el=app.querySelector('[data-tab]'),home=!!el&&el.dat
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&tabGo[b.dataset.t])tabGo[b.dataset.t]()});
 try{new MutationObserver(tabsUpdate).observe(app,{childList:true})}catch(e){}
 
-DRILLS.forEach(d=>{const r=d.run;d.run=()=>{CURD=d.id;r()}});
+DRILLS.forEach(d=>{const r=d.run;d.run=()=>{CURD=d.id;intro(d,r)}});
 home();tabsUpdate();
 pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});setInterval(()=>{if(!document.hidden)pull()},90000);
 }
