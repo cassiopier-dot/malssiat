@@ -660,7 +660,12 @@ body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left
 .x9go:disabled{opacity:.55;cursor:not-allowed}.x9go.rdy{animation:dpop .5s var(--spring)}
 .lnk{font:inherit;font-size:14px;color:var(--mut);background:none;border:0;text-decoration:underline;min-height:44px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.x9p,.x9sl.on,.ichip.bad,.x9go.rdy{animation:none;transition:none}}
-.x9sl em{font-style:normal}</style>
+.x9sl em{font-style:normal}.x9strip{list-style:none;display:flex;gap:6px;margin:8px 0 10px;padding:0;justify-content:center;flex-wrap:wrap}
+.x9strip li{display:flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px 4px 4px;font-size:14px;font-weight:700;border:2px solid transparent;background:color-mix(in srgb,var(--ic) 12%,var(--card));opacity:.8}
+.x9strip li.now{opacity:1;border-color:var(--ic);transform:scale(1.06);box-shadow:0 3px 10px color-mix(in srgb,var(--ic) 30%,transparent)}
+.x9strip .x9n{width:22px;height:22px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.x9strip li.now{transform:none}}
+</style>
 </head>
 <body>
 <main id="app"></main>
@@ -825,7 +830,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v49 · 2026-12-05';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v50 · 2026-12-05';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -942,6 +947,7 @@ const INTRO={
  test2:{why:'L2에서 배운 세 가지를 모두 보여 주면 L3로 올라가요.',steps:['요약하기','들었어','우군 만들기'],demo:null}
 };
 let IREAD=0;
+const strip=hi=>{const I=CURD&&INTRO[CURD];return I?`<ol class="x9strip" aria-label="말하는 순서">${I.steps.map((t,i)=>`<li class="x9c${i}${i===hi?' now':''}"><i class="x9n">${i+1}</i>${esc(t)}</li>`).join('')}</ol>`:''};
 function intro(d,go){
  const I=INTRO[d.id];if(!I){go();return}
  stop();try{speechSynthesis.cancel()}catch(e){}
@@ -1065,7 +1071,7 @@ function speakDrill(o,fin){
  const shown=t=>o.show?o.show(t):`<div class="topic">${esc(t)}</div>`;
  const show=()=>{
   stop();
-  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(o.name)}</h2><p class="how">${esc(o.how)}</p>${shown(topic)}
+  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(o.name)}</h2><p class="how">${esc(o.how)}</p>${strip(-1)}${shown(topic)}
   <div class="row"><button class="btn ghost" data-a="tts">읽어 주기</button>${fin?'':'<button class="btn ghost" data-a="nxt">다른 질문</button>'}<button class="btn" data-a="start">시작 · 생각 ${o.think}초</button></div></section>`;
   H={menu,tts:()=>say(o.say?o.say(topic):topic),nxt:()=>{topic=o.topic();show()},
    start:()=>count(o.think,'생각하는 시간',null,shown(topic),()=>count(o.speak,'말하는 시간',o.hints,shown(topic),()=>check(o.checks,n=>fin?fin(n):result(n,o.name,()=>speakDrill(o)))))};
@@ -1076,12 +1082,12 @@ function speakDrill(o,fin){
 function count(sec,label,hints,topicHtml,next){
  stop();let t=sec;const lock=skipLock;skipLock=0;const C=2*Math.PI*88;
  app.innerHTML=`<section class="band center"><h2>${label}</h2><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" class="trk"/><circle id="arc" cx="100" cy="100" r="88" class="arc" stroke-dasharray="${C}" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg><b id="num" role="timer">${t}</b></div>
- <p id="hint" class="hint" aria-live="polite">${hints?hints[0][1]:'키워드만 떠올려요'}</p>${topicHtml}<div class="row"><button class="btn" data-a="skip"${lock?' disabled':''}>${lock?'조금 더 말해 봐요':hints?'다 말했어요':'바로 말할래요'}</button></div></section>`;
+ <p id="hint" class="hint" aria-live="polite">${hints?hints[0][1]:'키워드만 떠올려요'}</p>${strip(hints?0:-1)}${topicHtml}<div class="row"><button class="btn" data-a="skip"${lock?' disabled':''}>${lock?'조금 더 말해 봐요':hints?'다 말했어요':'바로 말할래요'}</button></div></section>`;
  const num=document.getElementById('num'),arc=document.getElementById('arc'),hint=document.getElementById('hint');
  H={skip:()=>{stop();next()}};
  timer=setInterval(()=>{
   t--;if(sec>=20&&t<=5){const rg=app.querySelector('.ring');if(rg)rg.classList.add('warn')}if(lock&&sec-t>=sec*lock){const sb=app.querySelector('[data-a=skip]');if(sb&&sb.disabled){sb.disabled=false;sb.textContent=hints?'다 말했어요':'바로 말할래요'}}num.textContent=Math.max(t,0);arc.style.strokeDashoffset=C*(1-Math.max(t,0)/sec);
-  if(hints){const el=sec-t;let h=hints[0][1];for(const [s,x] of hints)if(el>=s)h=x;hint.textContent=h}
+  if(hints){const el=sec-t;let h=hints[0][1],hi=0;hints.forEach(([s,x],i)=>{if(el>=s){h=x;hi=i}});hint.textContent=h;app.querySelectorAll('.x9strip li').forEach((e,i)=>e.classList.toggle('now',i===Math.min(hi,2)))}
   if(t<=0){stop();setTimeout(next,600)}
  },1000);
 }
