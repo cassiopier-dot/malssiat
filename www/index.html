@@ -85,6 +85,18 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .hz-mon{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-align:left;font:inherit;cursor:pointer}.hz-mon>span:first-child{font-size:26px}.hz-mon small{display:block;font-size:12px;color:var(--mut)}.hz-mon b{display:block;font-size:15px;word-break:keep-all}.hz-mon i{margin-left:auto;font-style:normal}
 .pk2{display:grid;grid-template-columns:1fr;gap:0}.alb.pro h3{color:#047857}.alb.con h3{color:#B45309}.mlist{padding-left:0;list-style:none}.mlist button{display:block;width:100%;text-align:left;padding:8px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;border-radius:10px}.mlist button[aria-current]{background:var(--tint);font-weight:700}
 .hz .hx-card+.hx-card{margin-top:14px}
+.hz-g{list-style:none;position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin:12px 0 4px;padding:6px;border-radius:18px;background:var(--tint)}
+.hz-g li button{width:100%;aspect-ratio:1/1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:12px;background:var(--card);color:inherit;font:inherit;cursor:pointer;opacity:.7}
+.hz-g li button i{font-style:normal;font-size:20px;line-height:1}.hz-g li button small{font-size:11px;color:var(--mut)}
+.hz-g li.dn button{background:var(--c,#0E7490);color:#fff;opacity:1;font-weight:800}.hz-g li.dn button small{color:rgba(255,255,255,.85)}
+.hz-g li.cu button{opacity:1;outline:3px solid var(--sun);outline-offset:-1px;animation:hzp 1.6s ease-in-out infinite}
+@keyframes hzp{50%{transform:translateY(-2px)}}
+.hz-g.full{background:light-dark(#fef3c7,#3a2e10)}
+.hz-cap{margin:4px 2px 12px;font-size:12px;color:var(--mut)}
+.hz-end{margin:12px 0 14px;padding:16px;border-radius:18px;background:light-dark(#fef3c7,#3a2e10);text-align:center}.hz-end b{display:block;font-size:19px}.hz-end span{display:block;margin-top:4px;font-size:14px;color:var(--mut)}
+.hz-eb{display:flex;gap:8px;margin-top:12px}.hz-eb button{flex:1;min-height:48px;border:0;border-radius:14px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}.hz-b1{background:var(--c,#0E7490);color:#fff}.hz-b2{background:var(--card);color:inherit;border:2px solid var(--line)!important}
+@media(prefers-reduced-motion:reduce){.hz-g li.cu button{animation:none}}
+
 
 #upd{position:fixed;top:0;left:0;right:0;z-index:70;display:none;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 body.hastabs #upd.on{display:flex}#upd span{flex:1}#upd button{min-height:40px;padding:0 14px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
@@ -876,7 +888,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v57 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v58 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -2366,15 +2378,17 @@ function homeOne(){
  const next=nx?`<button class="hz-next" data-a="go" data-id="${nx.id}"><span class="ic" aria-hidden="true">${DMETA[nx.id][0]}</span><span><small>다음 할 것 · 오늘 ${nextI+1}번째${(nx.d.lv||1)<li+1?'<i class="hz-tag">복습</i>':'<i class="hz-tag">이 레벨</i>'}</small><b>${nx.d.name}</b><em>${nx.d.sub}</em></span><span class="hz-pl" aria-hidden="true">▶</span></button>`
   :A.ok?`<p class="hz-done">🎉 오늘 하루치 완료! 도장 ${p.ds.length}개</p>`:`<button class="hz-next" data-a="dayc"><span class="ic" aria-hidden="true">🙋</span><span><small>오늘 할 것을 다 했어요</small><b>부모님께 보여 주기</b><em>보여 주면 하루치 도장을 받아요</em></span><span class="hz-pl" aria-hidden="true">▶</span></button>`;
  const mt=monthT();
+ const extra=Math.max(0,doneToday(p).length-A.t);
+ const tiles=list.map((x,i)=>`<li class="${x.done?'dn':''}${i===nextI?' cu':''}"><button data-a="go" data-id="${x.id}" aria-label="${i+1}번 ${x.d.name}, ${x.done?'했어요':i===nextI?'지금 할 차례':'아직'}"><i aria-hidden="true">${x.done?'✓':DMETA[x.id][0]}</i><small>${i+1}</small></button></li>`).join('');
  app.innerHTML=`<section class="pth one hz" data-tab="home" data-view="pth" style="--c:${UNITS.find(u=>u.n==='L'+(li+1)).c}">
  <div class="hx"><div class="hx-top"><div class="hx-kids" role="group" aria-label="누가 연습할까요">${S.players.map(kid).join('')}</div><span class="hx-star" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
  <div class="hz-me"><span class="hz-ico" aria-hidden="true">${LICO[li]}</span><div><small>${esc(kreal(p.name))}의 지금 레벨</small><b>L${li+1} ${LVN0[li]}${fin?' ✓':''}</b><span>${LDESC[li]}</span></div></div>
  <div class="hx-bar" role="img" aria-label="승급까지 ${Math.round(lvP)}%"><u style="width:${Math.max(4,lvP)}%"></u></div>
  <p class="hx-need">${goal}</p></div>
- <div class="hx-card"><div class="td-h"><b>오늘</b><span>${Math.min(A.t,A.n)}/${A.n}</span></div>
- <div class="gg${A.done?' full':''}${A.fin?' fin':''}" role="img" aria-label="오늘 ${Math.min(A.t,A.n)}/${A.n}개 했어요">${dots}<em aria-hidden="true">${A.done?'🏆':'🎁'}</em>${A.fin?confS():''}</div>
- ${next}
- <details class="hz-list"><summary>오늘 목록 전체 보기</summary><ul class="tdl">${rows}</ul></details></div>
+ <div class="hx-card"><div class="td-h"><b>${A.done?'🎉 오늘 끝!':'오늘 연습'}</b><span>${Math.min(A.t,A.n)}/${A.n}</span></div>
+ <ol class="hz-g${A.done?' full':''}${A.fin?' fin':''}" style="--n:${list.length}" aria-label="오늘 ${Math.min(A.t,A.n)}/${A.n}개 했어요">${tiles}${A.fin?confS():''}</ol>
+ ${A.done?`<div class="hz-end"><b>오늘 ${A.n}개를 모두 해냈어요!</b><span>${extra?`보너스로 ${extra}개 더 했어요. `:''}${A.ok?`하루치 도장 완료 ✓ (도장 ${p.ds.length}개)`:'부모님께 보여 주면 하루치 도장을 받아요.'}</span>
+ <div class="hz-eb">${A.ok?'':'<button class="hz-b1" data-a="dayc">🙋 부모님 확인</button>'}<button class="hz-b2" data-a="more">➕ 더 하기</button></div></div>`:`${next}<p class="hz-cap">순서대로 하면 칸이 차요. 칸을 눌러 골라 해도 돼요.</p>`}</div>
  ${fin?'':`<div class="hx-card jn"><div class="td-h"><b>L${li+1} 승급까지</b><span>${li===0?`⭐ ${Math.min(p.stars,GOAL)}/${GOAL}`:`${pd}/${prac.length}`}</span></div>
  <ul class="hz-ch">${chips}</ul>${tOpen?`<button class="hz-test" data-a="go" data-id="${tst.id}">🏁 승급 시험 보기 · 부모님과 함께</button>`:''}</div>`}
  <div class="hx-card jn"><div class="td-h"><b>내 성장 길</b><button class="lk" data-a="path">연습 전체 보기 ›</button></div>
@@ -2384,7 +2398,10 @@ function homeOne(){
  <div class="hx-list"><button class="hx-r" data-a="menu2"><span>다른 연습 고르기<small>혼자 · 함께 · 연습의 길</small></span><i aria-hidden="true">›</i></button></div></section>`;
  H={dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');homeOne()},
   go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=lockWhy(p,d);if(L){toast(L);return}d.run()},
-  menu2:()=>menu(),path:()=>pathHome(),mon:()=>topicPack(undefined,home),par:parent};
+  menu2:()=>menu(),path:()=>pathHome(),mon:()=>topicPack(undefined,home),par:parent,
+  more:()=>{const pl=planOf(p).ids,dt=doneToday(p),c=DRILLS.filter(d=>!TESTF[d.id]&&!lockWhy(p,d)&&!pl.includes(d.id));
+   const cur=c.filter(d=>(d.lv||1)===li+1&&!dt.includes(d.name)),rest=c.filter(d=>!dt.includes(d.name)).sort((a,b)=>lastTs(p,a)-lastTs(p,b));
+   const d=cur[0]||rest[0]||c[0];if(!d){toast('더 할 연습이 없어요. 내일 또 만나요!');return}toast(`더 하기: ${d.name}`);d.run()}};
 }
 
 DRILLS.forEach(d=>{const r=d.run;d.run=()=>{CURD=d.id;intro(d,r)}});
