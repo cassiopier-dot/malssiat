@@ -5,3 +5,9 @@ android/app/build/
 android/local.properties
 *.iml
 .idea/
+
+# 배포 결과물(deploy.ps1이 만든다)
+.wrangler/
+.deploy-url
+site/*
+!site/_headers

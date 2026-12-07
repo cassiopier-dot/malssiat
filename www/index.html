@@ -73,6 +73,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .note{color:var(--mut);font-size:14px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.show{opacity:1}
+#upd{position:fixed;top:0;left:0;right:0;z-index:70;display:none;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+body.hastabs #upd.on{display:flex}#upd span{flex:1}#upd button{min-height:40px;padding:0 14px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+body.hasupd.hastabs #app{padding-top:64px}#upd .ug{background:#FFC857;color:#2b2100}#upd .un{background:transparent;color:inherit;opacity:.8}
+
 .opt.cg{border-left:12px solid var(--leaf)}.opt.co{border-left:12px solid var(--sun)}.opt.cr{border-left:12px solid #d9574a}
 .vrow{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;align-items:center;margin-top:12px}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -670,6 +674,7 @@ body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left
 <body>
 <main id="app"></main>
 <div id="toast" role="status"></div>
+<div id="upd" role="status"><span></span><button class="ug" type="button"></button><button class="un" type="button">나중에</button></div>
 <nav id="tabs" aria-label="주 메뉴" hidden><button data-t="home"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>홈</button><button data-t="menu"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>연습</button><button data-t="rec"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-7"/></svg>기록</button><button data-t="set"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button></nav>
 <script>
 {
@@ -830,7 +835,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v52 · 2026-12-05';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v53 · 2026-12-07';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -2002,6 +2007,27 @@ try{new MutationObserver(tabsUpdate).observe(app,{childList:true})}catch(e){}
 DRILLS.forEach(d=>{const r=d.run;d.run=()=>{CURD=d.id;intro(d,r)}});
 home();tabsUpdate();
 pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});setInterval(()=>{if(!document.hidden)pull()},90000);
+/* 새 버전 알림: 배포 주소(UPD_URL)의 version.json과 견줘서 새 버전이 있으면 위에 알림 띠를 보여 준다.
+   웹으로 열었으면 v(웹 최신), 폰 앱(APK)이면 apk(앱 최신)와 비교한다. 주소가 없으면(아티팩트 등) 아무 일도 안 한다. */
+const UPD_URL='__UPD_URL__';
+const APP_NUM=+((APP_VER.match(/v(\d+)/)||[])[1]||0);
+const IS_APK=!!(window.Capacitor&&(typeof Capacitor.isNativePlatform==='function'?Capacitor.isNativePlatform():true));
+const updEl=document.getElementById('upd');let updAt=0,updWant=0;
+const updShow=(want)=>{if(sessionStorage.getItem('mss-upd-skip')==String(want))return;updWant=want;
+ updEl.querySelector('span').textContent=IS_APK?`✨ 새 앱(v${want})이 나왔어요. 받아서 설치하면 새로 바뀌어요.`:`✨ 새 버전(v${want})이 나왔어요.`;
+ updEl.querySelector('.ug').textContent=IS_APK?'앱 받기':'업데이트';updEl.classList.add('on');document.body.classList.add('hasupd')};
+async function chkUpd(force){
+ if(!/^https:\/\//.test(UPD_URL))return 'none';
+ if(!force&&Date.now()-updAt<600000)return 'wait';updAt=Date.now();
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);
+  const r=await fetch(UPD_URL+'/version.json?t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(t);
+  if(!r.ok)return 'err';const j=await r.json(),want=+(IS_APK?j.apk:j.v)||0;
+  if(want>APP_NUM){updShow(want);return 'new'}updEl.classList.remove('on');document.body.classList.remove('hasupd');return 'latest'}catch(e){return 'err'}}
+updEl.querySelector('.ug').addEventListener('click',()=>{
+ if(IS_APK){window.open(UPD_URL+'/malssiat.apk','_system')}else{location.replace(location.pathname+'?v='+updWant)}});
+updEl.querySelector('.un').addEventListener('click',()=>{try{sessionStorage.setItem('mss-upd-skip',String(updWant))}catch(e){}updEl.classList.remove('on');document.body.classList.remove('hasupd')});
+chkUpd();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
+
 }
 </script>
 </body>

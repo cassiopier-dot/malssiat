@@ -31,3 +31,18 @@ GitHub가 알아서 APK를 만들어 주도록 설정해 두었어요. 컴퓨터
 - 앱 안의 기록(별, 도장, 이름)은 **웹 버전과 따로** 저장돼요. 웹에서 쓰던 기록을 옮기려면 웹 앱 → 설정 → 어른 전용의 "백업·옮기기" 글을 복사해서 폰 앱의 같은 곳에 붙여 넣어요.
 - 글꼴(Jua)은 인터넷이 될 때 내려받아요. 인터넷이 안 되면 폰 기본 글꼴로 보여요. 기능은 그대로예요.
 - 앱을 새로 고치면 `www/index.html` 을 새 파일로 바꾸고 GitHub에 다시 올리면 APK가 새로 만들어져요.
+
+## PC에서 배포하기 (deploy.ps1)
+
+GitHub Actions 없이 PC에서 바로 올린다. 처음 한 번만 `npx.cmd wrangler login`.
+
+```powershell
+git clone https://github.com/cassiopier-dot/malssiat.git   # 처음 한 번
+cd malssiat
+.\deploy.ps1          # 화면만 고쳤을 때: 웹(Cloudflare)만 올림
+.\deploy.ps1 -Apk     # 폰 설치용 APK까지 만들어 올림
+```
+
+- 첫 실행 때 배포 주소(`…workers.dev`)를 알아내 `.deploy-url`에 저장한다. 주소는 앱 안에 들어가 새 버전 확인에 쓴다.
+- 웹으로 열면 새 버전이 있을 때 위에 "업데이트" 띠가 뜬다. 폰 앱(APK)은 `-Apk`로 올린 새 앱이 있을 때만 "앱 받기" 띠가 뜬다.
+- 필요한 것: Node, JDK 21, 안드로이드 SDK(APK 만들 때만). `.github` 워크플로는 예비용으로 남겨 둔다.
