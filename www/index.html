@@ -594,6 +594,7 @@ body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left
 .lvt{list-style:none;display:flex;align-items:flex-start;margin:14px 0 0;padding:0}
 .lvt li{display:flex;flex-direction:column;align-items:center;flex:none;width:76px;text-align:center;opacity:.65}
 .lvt li.cu,.lvt li.dn{opacity:1}
+.hx-who .ui{white-space:nowrap;flex:none;margin-right:6px}.hx-who small{white-space:nowrap}.lvt.six li{width:44px}.lvt.six small{font-size:10px;white-space:nowrap}.lvt.six .lvl{margin-top:19px}
 .lvt .lvl{flex:1;width:auto;height:4px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:21px;opacity:1}
 .lvi{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:24px;font-weight:800}
 .lvt .cu .lvi{background:#fff;box-shadow:0 0 0 4px var(--sun)}
@@ -682,7 +683,8 @@ const KEY='malssiat-v1', GOAL=15;
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const blank=n=>({name:n,stars:0,passed:false,passed2:false,log:[],dn:{}});
-const LV=p=>p.passed2?'L3 말나무':p.passed?'L2 말새싹':'L1 말씨앗';
+const LVL=p=>['passed','passed2','passed3','passed4','passed5','passed6'].findIndex(f=>!p[f]),LVN0=['말씨앗','말새싹','말나무','말열매','말숲','우군 메이커'];
+const LV=p=>{const i=LVL(p);return i<0?'L6 우군 메이커 ✓':`L${i+1} ${LVN0[i]}`};
 if(!S||!Array.isArray(S.players)) S={cur:0,players:[blank('Ryan'),blank('Jayden')]};
 S.players.forEach(p=>{if(typeof p.passed2!=='boolean')p.passed2=false;if(!Array.isArray(p.log))p.log=[]});S.players.forEach(p=>{p.dn=(p.dn&&typeof p.dn==='object')?p.dn:{};p.log.forEach(l=>{if(l.d&&l.drill&&!(p.dn[l.drill]>=l.d))p.dn[l.drill]=l.d})});if(S.view!=='lob')S.view='path';if(S.hv==='path')S.hv='one';if(!['one','lob'].includes(S.hv))S.hv='one';
 if(!['auto','light','dark'].includes(S.theme))S.theme='auto';const applyTheme=()=>{const r=document.documentElement;if(S.theme==='auto'){r.removeAttribute('data-theme');r.style.colorScheme='light dark'}else{r.dataset.theme=S.theme;r.style.colorScheme=S.theme}try{let m=document.querySelector('meta[name=color-scheme]');if(!m){m=document.createElement('meta');m.name='color-scheme';document.head.appendChild(m)}m.content=S.theme==='auto'?'light dark':S.theme}catch(e){}};applyTheme();
@@ -698,7 +700,7 @@ const syv=()=>{try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}};
 const rpc=async(fn,body)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(SBU+fn,{method:'POST',signal:c.signal,headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)return null;return await r.json()}catch(e){return null}finally{clearTimeout(t)}};
 const jx=o=>JSON.stringify(o);
 const uni=(a,b,k)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{const id=k?k(x):jx(x);if(!m.has(id))m.set(id,x)});return [...m.values()]};
-const mergeP=(a,b)=>{const o=Object.assign({},b,a);o.stars=Math.max(a.stars||0,b.stars||0);o.passed=!!(a.passed||b.passed);o.passed2=!!(a.passed2||b.passed2);
+const mergeP=(a,b)=>{const o=Object.assign({},b,a);o.stars=Math.max(a.stars||0,b.stars||0);o.passed=!!(a.passed||b.passed);o.passed2=!!(a.passed2||b.passed2);['passed3','passed4','passed5','passed6'].forEach(f=>{o[f]=!!(a[f]||b[f])});
  o.log=uni(a.log,b.log,l=>l.d+'|'+l.drill).sort((x,y)=>y.d-x.d).slice(0,60);
  o.dn=Object.assign({},b.dn);Object.keys(a.dn||{}).forEach(k=>{o.dn[k]=Math.max(a.dn[k]||0,(b.dn||{})[k]||0)});
  const ds=new Map();[...(b.ds||[]),...(a.ds||[])].forEach(x=>{const q=ds.get(x.d);if(!q||x.n>q.n)ds.set(x.d,x)});o.ds=[...ds.values()].slice(-120);
@@ -734,6 +736,13 @@ const jong=s=>{const c=String(s).trim().slice(-1).charCodeAt(0);return c>=0xAC00
 const ga=n=>n+(jong(n)?'이':'가'),eun=n=>n+(jong(n)?'은':'는');
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+/* 아이별로 최근에 본 문제를 기억해서, 안 본 문제부터 낸다. 은행을 한 바퀴 돌면 다시 섞는다(직전 문제는 바로 안 나옴). */
+const qid=x=>{const t=typeof x==='string'?x:((x.s||'')+(x.t||'')+(x.c||'')+(x.r||'')+(x.a||''))||JSON.stringify(x);let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return (h>>>0).toString(36)};
+const fresh=(k,arr,n)=>{const one=!n;n=n||1;const p=P();if(!p.seen||typeof p.seen!=='object')p.seen={};let seen=Array.isArray(p.seen[k])?p.seen[k]:[];
+ let c=arr.filter(x=>!seen.includes(qid(x)));
+ if(c.length<n){seen=seen.slice(-Math.max(0,Math.min(n,arr.length-n)));c=arr.filter(x=>!seen.includes(qid(x)));if(c.length<n)c=arr.slice()}
+ const out=shuffle(c).slice(0,n);p.seen[k]=seen.concat(out.map(qid)).slice(-300);try{save()}catch(e){}return one?out[0]:out};
+
 /* 아이별 문제 난이도: low=쉬움(저학년) · all=섞어서 · high=도전(5~6학년). 기본: 첫째 도전, 둘째 섞어서 */
 const DLV=p=>{if(!['low','all','high'].includes(p.dl))p.dl=S.players.indexOf(p)===0?'high':'all';return p.dl};
 const pool=(items,N)=>{const L=DLV(P());let a=items.filter(x=>L==='all'||(L==='high'?x.h:!x.h));return a.length<N?items:a};
@@ -763,7 +772,7 @@ const TOPICS=['아침밥은 꼭 먹어야 할까?','강아지와 고양이 중 �
 const POOLS={과일:['사과','바나나','포도','수박'],탈것:['버스','기차','자전거','비행기'],동물:['고양이','코끼리','토끼','사자'],학용품:['연필','지우개','공책','자'],운동:['축구','야구','수영','농구'],음식:['김밥','라면','피자','떡볶이']};
 const OPTS=[['ok','반칙 없음'],['why','"그냥/몰라" (이유 없음)'],['blur','말끝 흐리기'],['person','사람 공격'],['off','딴 얘기로 돌리기']];
 const TOPICS_H=['학급 회장은 투표로 뽑는 게 좋을까, 제비뽑기가 좋을까?','교실에서 스마트폰을 걷어 두어야 할까?','시험 점수를 반 전체에 공개해도 될까?','숙제를 학생이 직접 정하게 하면 좋을까?','체험학습 장소를 학생이 정하면 좋을까?','게임 시간은 아이가 정해야 할까, 부모가 정해야 할까?','급식을 남기면 벌점을 줘야 할까?','쉬는 시간은 꼭 밖에서 보내야 할까?','AI가 숙제를 도와줘도 될까?','반려동물은 아파트에서 키워도 될까?','용돈은 일한 만큼 받는 게 좋을까?','학교 운동장을 주말에 모두에게 열어야 할까?','교복은 있어야 할까, 없어도 될까?','친구와 의견이 다를 때는 한 발 물러서는 게 좋을까?','졸업여행은 학생들이 직접 계획하면 좋을까?','무인 가게가 늘어나면 우리 동네에 좋을까?'];
-const pickT=()=>{const L=DLV(P());return pick(L==='all'?[...TOPICS,...TOPICS_H]:L==='high'?TOPICS_H:TOPICS)};
+const pickT=()=>{const L=DLV(P());return fresh('topic'+L,L==='all'?[...TOPICS,...TOPICS_H]:L==='high'?TOPICS_H:TOPICS)};
 const FOULS=[
 {t:'피자가 좋아. 그냥 좋아.',k:'why',b:'피자! 치즈가 쭉 늘어나서 좋아.'},
 {t:'몰라, 아무거나.',k:'why',b:'나는 김밥! 간단하게 먹을 수 있거든.'},
@@ -830,7 +839,7 @@ const TMETA={sw:'🔄',al:'📖',pr:'📜',tk:'💬',rf:'🪞',vt:'🗳️',sp:'
 const lastDone=(p,d)=>{const i=p.log.findIndex(l=>l.drill===d.name);return i<0?1e9:i};
 const recommend=(p,locked,open)=>{
  if(open&&!p.passed)return DRILLS.find(d=>d.id==='test');
- let best=null,bs=-1;DRILLS.forEach(d=>{if(d.id==='test'||d.id==='test2'||locked(d))return;const sc=lastDone(p,d);if(sc>bs){bs=sc;best=d}});
+ let best=null,bs=-1;DRILLS.forEach(d=>{if(TESTF[d.id]||locked(d))return;const sc=lastDone(p,d);if(sc>bs){bs=sc;best=d}});
  return best;
 };
 
@@ -854,34 +863,37 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v55 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v56 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
  {t:'말하기 근육',n:'L1',c:'#4F46E5',d:'#3730A3',ids:['ele','two','grp'],s:'결론부터, 이유와 함께 또박또박'},
  {t:'생각 근육',n:'L1',c:'#06B6D4',d:'#0E7490',ids:['gen','rea','evi','qmk','map','foul','test'],s:'토론거리·이유·증거를 알아보고 승급'},
  {t:'우군 만들기',n:'L2',c:'#F43F7A',d:'#BE185D',ids:['sum','rst','ally','test2'],s:'들어 주고 인정하며 내 편 만들기'},
- {t:'말나무',n:'L3',c:'#10B964',d:'#047857',ids:['reb','evd'],s:'받아치고 근거를 대며 말하기'}];
+ {t:'말나무',n:'L3',c:'#10B964',d:'#047857',ids:['reb','evd','src','test3'],s:'근거와 출처를 대고 받아치기'},
+ {t:'말열매',n:'L4',c:'#F59E0B',d:'#B45309',ids:['rbt','flow','newc','test4'],s:'상대 이유를 듣고 정확히 반론하기'},
+ {t:'말숲',n:'L5',c:'#8B5CF6',d:'#6D28D9',ids:['flip','prep','test5'],s:'짧게 준비하고 양쪽 다 말하기'},
+ {t:'우군 메이커',n:'L6',c:'#E11D48',d:'#9F1239',ids:['stl','cons','test6'],s:'상대 편을 먼저 세우고 함께 정하기'}];
 const XS=[0,46,72,46,0,-46,-72,-46];
+const LREQ={2:'passed',3:'passed2',4:'passed3',5:'passed4',6:'passed5'};
+const tDone=(p,d)=>!!(TESTF[d.id]&&p[TESTF[d.id]]);
 const lockWhy=(p,d)=>{const open=p.stars>=GOAL||p.passed;
- if(d.id==='test2'&&p.passed2)return '';
  if(d.id==='test'&&!open)return `별 ${GOAL-p.stars}개를 더 모으면 열려요`;
- if(d.lv===2&&!p.passed)return '승급 시험을 통과하면 열려요';
- if(d.lv===3&&!p.passed2)return 'L2 승급 시험을 통과하면 열려요';
+ if(d.lv>=2&&!p[LREQ[d.lv]])return d.lv===2?'승급 시험을 통과하면 열려요':`L${d.lv-1} 승급 시험을 통과하면 열려요`;
  return ''};
 function pathHome(o){
  stop();armed=false;if(o!==KEEP)popId=null;
  const p=P(),w=weekInfo(),q=quests(),qd=q.filter(x=>x[2]).length,total=S.players.reduce((a,x)=>a+x.stars,0),open=p.stars>=GOAL||p.passed;
- const doneOf=d=>d.id==='test'?p.passed:d.id==='test2'?p.passed2:lastTs(p,d)>0;
+ const doneOf=d=>TESTF[d.id]?tDone(p,d):lastTs(p,d)>0;
  const why=d=>lockWhy(p,d);
  const all=UNITS.flatMap(u=>u.ids.map(id=>DRILLS.find(x=>x.id===id)));
  const cur=all.find(d=>!why(d)&&!doneOf(d))||recommend(p,d=>!!why(d),open)||all[0];
- const pop=(d,x,L,dn)=>{const t2=d.id==='test2'&&p.passed2;
-  return `<div class="pop${L?' lk':''}" style="--x:${x}px"><b>${d.name}</b><span>${d.sub}</span>${L?`<em>🔒 ${L}</em>`:t2?'<em>이미 L3 말나무예요!</em>':`<small>예) ${d.ex}</small><button class="gb" data-a="go" data-id="${d.id}">${dn?'다시 연습하기':'시작!'}</button>`}</div>`};
+ const pop=(d,x,L,dn)=>{const t2=d.id!=='test'&&tDone(p,d);
+  return `<div class="pop${L?' lk':''}" style="--x:${x}px"><b>${d.name}</b><span>${d.sub}</span>${L?`<em>🔒 ${L}</em>`:t2?'<em>이미 통과했어요!</em>':`<small>예) ${d.ex}</small><button class="gb" data-a="go" data-id="${d.id}">${dn?'다시 연습하기':'시작!'}</button>`}</div>`};
  const body=UNITS.map((u,ui)=>{
   const ds=u.ids.map(id=>DRILLS.find(x=>x.id===id)),ul=why(ds[0]),udone=ds.filter(doneOf).length;
   const rows=ds.map((d,k)=>{
-   const x=XS[k%8],L=why(d),dn=doneOf(d),isC=d===cur,st=L?'lk':dn?'dn':isC?'cu':'op',big=d.id==='test'||d.id==='test2';
+   const x=XS[k%8],L=why(d),dn=doneOf(d),isC=d===cur,st=L?'lk':dn?'dn':isC?'cu':'op',big=!!TESTF[d.id];
    const state=L?'잠김':dn?'완료':isC?'지금 할 차례':'열림';
    return `<div class="pr" style="--x:${x}px"><button class="nd ${st}${big?' big':''}"${isC?' id="curnd"':''} data-a="node" data-id="${d.id}" aria-label="${d.name}, ${state}">${L?'🔒':DMETA[d.id][0]}${dn?'<i class="ck" aria-hidden="true">✓</i>':''}</button></div>${(popId||cur.id)===d.id?pop(d,x,L,dn):''}`}).join('');
   return `<section class="un${ul?' lk':''}" style="--c:${u.c};--cd:${u.d}"><div class="ub"><div><small>단원 ${ui+1} · ${u.n}</small><b>${u.t}</b><span>${ul?'🔒 '+ul:esc(u.s)}</span></div><i aria-label="${udone}/${ds.length}">${udone}/${ds.length}</i></div>${rows}</section>`}).join('');
@@ -893,7 +905,7 @@ function pathHome(o){
  <button class="fcur" data-a="cur" hidden>📍 지금 할 차례</button></section>`;
  H={sgo,dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');pathHome()},
   node:b=>{const id=b.dataset.id;popId=(popId||cur.id)===id&&popId?null:id;sfx('ok');pathHome(KEEP)},
-  go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=why(d);if(L){toast(L);return}if(d.id==='test2'&&p.passed2){toast('이미 L3 말나무예요!');return}d.run()},
+  go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=why(d);if(L){toast(L);return}if(d.id!=='test'&&tDone(p,d)){toast('이미 통과한 시험이에요!');return}d.run()},
   cur:()=>{const el=document.getElementById('curnd');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
   vw:()=>{S.hv='one';save();sfx('ok');home()},rec:record,par:parent,
   snd:()=>{S.sound=S.sound===false;save();if(S.sound)sfx('ok');pathHome(KEEP)}};
@@ -907,13 +919,13 @@ function homeOne(){
  stop();armed=false;popId=null;
  const p=P(),w=weekInfo(),q=quests(),qd=q.filter(x=>x[2]).length,total=S.players.reduce((a,x)=>a+x.stars,0),open=p.stars>=GOAL||p.passed;
  const all=UNITS.flatMap(u=>u.ids.map(id=>DRILLS.find(x=>x.id===id)));
- const doneOf=d=>d.id==='test'?p.passed:d.id==='test2'?p.passed2:lastTs(p,d)>0;
+ const doneOf=d=>TESTF[d.id]?tDone(p,d):lastTs(p,d)>0;
  const A=dayAnim(p),list=todayList(p),nextI=list.findIndex(x=>!x.done);
- const li=p.passed2?2:p.passed?1:0,need=Math.max(0,GOAL-p.stars);
- const u3=UNITS[2].ids.map(id=>DRILLS.find(x=>x.id===id)),u3d=u3.filter(doneOf).length;
- const lvP=li===0?(p.passed?100:Math.min(1,p.stars/GOAL)*100):li===1?u3d/u3.length*100:100;
- const lvTxt=li===2?'말나무까지 왔어요!':li===0?(open?'승급 시험을 볼 수 있어요':`승급 시험까지 별 ${need}개`):(u3d>=u3.length-1?'L2 승급 시험에 도전해 봐요':`L2 승급 시험까지 ${u3.length-1-u3d}단계`);
- const STG=[['L1','말씨앗','🌱'],['L2','말새싹','🌿'],['L3','말나무','🌳']];
+ const L0=LVL(p),li=L0<0?5:L0,need=Math.max(0,GOAL-p.stars);
+ const uL=UNITS.filter(u=>u.n==='L'+(li+1)).flatMap(u=>u.ids).filter(id=>!TESTF[id]).map(id=>DRILLS.find(x=>x.id===id)),uLd=uL.filter(doneOf).length;
+ const lvP=L0<0?100:li===0?Math.min(1,p.stars/GOAL)*100:uL.length?uLd/uL.length*100:0;
+ const lvTxt=L0<0?'우군 메이커가 되었어요!':li===0?(open?'승급 시험을 볼 수 있어요':`승급 시험까지 별 ${need}개`):(uLd>=uL.length?`L${li+1} 승급 시험에 도전해 봐요`:`L${li+1} 승급 시험까지 ${uL.length-uLd}단계`);
+ const STG=[['L1','말씨앗','🌱'],['L2','말새싹','🌿'],['L3','말나무','🌳'],['L4','말열매','🍎'],['L5','말숲','🌲'],['L6','우군','🤝']];
  const curU=UNITS.findIndex(u=>u.ids.some(id=>{const d=DRILLS.find(x=>x.id===id);return !lockWhy(p,d)&&!doneOf(d)}));
  const cu=curU<0?UNITS.length-1:curU;
  const kid=(x,i)=>`<button class="hx-k k${i}" data-a="sel" data-i="${i}" aria-pressed="${i===S.cur}"><b>${esc(kreal(x.name))}</b>${knick(x.name)?`<small>${esc(knick(x.name))}</small>`:''}${i===S.cur?'<i aria-hidden="true">✓</i>':''}</button>`;
@@ -923,7 +935,7 @@ function homeOne(){
  app.innerHTML=`<section class="pth one" data-tab="home" data-view="pth" style="--c:${UNITS[cu].c};--cd:${UNITS[cu].d}">
  <div class="hx"><div class="hx-top"><div class="hx-kids" role="group" aria-label="누가 연습할까요">${S.players.map(kid).join('')}</div><span class="hx-star" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
  <p class="hx-who k${S.cur}"><span aria-hidden="true">${seed(p.stars,p.passed)}</span><b>${esc(kreal(p.name))}</b><span class="ui">의 연습</span>${knick(p.name)?` <small>(${esc(knick(p.name))})</small>`:''}</p>
- <ol class="lvt" aria-label="레벨 지도">${STG.map((g,i)=>`<li class="${i<li?'dn':i===li?'cu':''}"><span class="lvi" aria-hidden="true">${i<li?'✓':g[2]}</span><b>${g[0]}</b><small>${g[1]}</small></li>`).join('<li class="lvl" aria-hidden="true"></li>')}</ol>
+ <ol class="lvt six" aria-label="레벨 지도">${STG.map((g,i)=>`<li class="${i<li||L0<0?'dn':i===li?'cu':''}"><span class="lvi" aria-hidden="true">${i<li?'✓':g[2]}</span><b>${g[0]}</b><small>${g[1]}</small></li>`).join('<li class="lvl" aria-hidden="true"></li>')}</ol>
  <div class="hx-bar" role="img" aria-label="${STG[li][0]} 진행 ${Math.round(lvP)}%"><u style="width:${Math.max(4,lvP)}%"></u></div><p class="hx-need">${STG[li][0]} ${STG[li][1]} · ${lvTxt}</p></div>
  <div class="hx-card"><div class="td-h"><b>오늘 할 것</b><span>${Math.min(A.t,A.n)}/${A.n}</span></div>
  <div class="gg${A.done?' full':''}${A.fin?' fin':''}" role="img" aria-label="오늘 ${Math.min(A.t,A.n)}/${A.n}개 했어요">${dots}<em aria-hidden="true">${A.done?'🏆':'🎁'}</em>${A.fin?confS():''}</div>
@@ -1015,11 +1027,11 @@ const DRILLS=[
  {id:'sum',lv:2,name:'요약하기',sub:'핵심 한 문장 고르기',ex:'긴 이야기 → 이유와 결과를 묶은 한 문장',run:()=>mcq(SUMM)},
  {id:'rst',lv:2,name:'들었어',sub:'상대 말 바꿔 말하기',ex:'네 말은 걸어가는 게 좋다는 거지?',run:()=>speakDrill(RST)},
  {id:'ally',lv:2,name:'우군 만들기',sub:'들었어→맞아→그런데→그럼 같이',ex:'맞아, 쉬는 건 중요해. 그럼 30분만 같이 할까?',run:()=>speakDrill(ALLY)},
- {id:'test2',lv:2,name:'L2 승급 시험',sub:'세 가지를 무작위로 한 번씩 · 모두 만점이면 L3',ex:'요약하기 3문제 · 들었어 · 우군 만들기를 모두 만점으로',run:()=>test2()},
+ {id:'test2',lv:2,name:'L2 승급 시험',sub:'세 가지를 무작위로 한 번씩 · 모두 만점 + 부모님 확인',ex:'요약하기 3문제 · 들었어 · 우군 만들기를 모두 만점으로',run:()=>test2()},
  {id:'reb',lv:3,name:'반박 받아치기',sub:'맞아 → 그런데로 답하기',ex:'맞아, 재밌긴 해. 그런데 오래 하면 눈이 아파. 그래서 30분이 좋아.',run:()=>speakDrill(REB)},
  {id:'evd',lv:3,name:'근거 대기',sub:'이유 + 예 + 출처, 도움 질문에 답하기',ex:'게임은 30분만! 눈이 아프거든. 예를 들면 오래 하면 눈이 뻑뻑해져. 이건 보건 선생님께 들었어.',run:()=>evid()},
  {id:'foul',name:'반칙 벨 퀴즈',sub:'이 말에 반칙이 있을까?',ex:'"그냥 좋아" → 이유가 없는 반칙',run:()=>quiz()},
- {id:'test',name:'승급 시험',sub:'별 15개면 열려요',ex:'엘리베이터 30초를 3번, 매번 체크 3개를 모두 받기',run:()=>test()}];
+ {id:'test',name:'승급 시험',sub:'별 15개면 열려요 · 부모님 확인',ex:'엘리베이터 30초를 3번, 매번 체크 3개를 모두 받기',run:()=>test()}];
 
 /* ===== L2 말새싹 ===== */
 const SUMM={title:'요약하기',how:'글을 읽고 핵심을 가장 잘 담은 한 문장을 골라요. 이유와 결과가 함께 있는 문장이 좋은 요약이에요.',
@@ -1056,7 +1068,7 @@ const SUMM={title:'요약하기',how:'글을 읽고 핵심을 가장 잘 담은 
 ].map(a=>mk3(...a))};
 const HEARD=['나는 학교에 갈 때 걸어가는 게 좋아. 걸으면서 친구를 만날 수 있거든.','나는 방학이 길면 좋겠어. 여행도 가고 늦잠도 잘 수 있으니까.','나는 숙제를 저녁에 하는 게 좋아. 낮에는 놀고 싶거든.','나는 반장이 되고 싶어. 친구들 이야기를 잘 들어 줄 수 있어.','나는 주말에 집에 있고 싶어. 쉬어야 월요일에 힘이 나.','나는 고양이가 더 좋아. 조용하고 혼자서도 잘 지내거든.'];
 const RST={name:'들었어',how:'들려 주는 말을 "네 말은 ~라는 거지?"로 바꿔 말해요. 읽어 주기 버튼을 눌러 들어도 되고, 어른이 읽어 줘도 돼요. 내 생각은 섞지 않아요.',think:5,speak:20,
- topic:()=>pick(HEARD),say:t=>t,show:t=>`<div class="topic quote">🔊 <b>읽어 주기</b>를 눌러 들어요. 한 번 더 들어도 돼요.<details style="margin-top:8px"><summary class="note">글로 보기</summary><span class="note">${esc(t)}</span></details></div>`,
+ topic:()=>fresh('heard',HEARD),say:t=>t,show:t=>`<div class="topic quote">🔊 <b>읽어 주기</b>를 눌러 들어요. 한 번 더 들어도 돼요.<details style="margin-top:8px"><summary class="note">글로 보기</summary><span class="note">${esc(t)}</span></details></div>`,
  hints:[[0,'네 말은…'],[8,'핵심 + 이유를 넣어요'],[15,'맞는지 물어봐요: ~라는 거지?']],
  checks:['"네 말은 ~라는 거지?"로 시작했다','주장과 이유를 둘 다 말했다','내 생각을 섞지 않았다']};
 const REBS=[
@@ -1077,30 +1089,30 @@ const REBS=[
 {c:'쉬는 시간에 복도에서는 걸어 다니자.',r:'조금 뛰는 건 괜찮아. 어차피 금방 가잖아.'},
 {c:'책을 읽고 나면 한 줄 느낌을 적어 보자.',r:'읽는 것만 해도 힘든데 쓰기까지 하면 재미없어.'}];
 const REB={name:'반박 받아치기',how:'상대가 내 주장에 반박했어요. 이기려 하지 말고 "맞아 → 그런데" 순서로 답해요. 사람 말고 생각만 이야기해요.',think:15,speak:40,
- topic:()=>pick(REBS),say:t=>`내 주장은 ${t.c} 상대의 반박은 ${t.r}`,
+ topic:()=>fresh('reb',REBS),say:t=>`내 주장은 ${t.c} 상대의 반박은 ${t.r}`,
  show:t=>`<div class="topic">내 주장: “${esc(t.c)}”<br>상대의 반박: “${esc(t.r)}”<div class="note" style="margin-top:6px">예) 맞아, 재밌긴 해. 그런데 오래 하면 눈이 아파. 그래서 30분이 좋아.</div></div>`,
  hints:[[0,'맞아: 상대 말 중 맞는 부분'],[10,'그런데: 내 이유 하나'],[25,'그래서: 내 주장을 다시 한 번 말해요'],[33,'"어떻게 생각해?" 물어봐도 좋아요']],
  checks:['"맞아"로 상대 말 중 맞는 부분을 인정했다','"그런데"로 내 이유를 말했다','사람이 아니라 생각만 이야기했다','끝에 내 주장을 다시 말했다']};
 const OPPO=['게임은 평일에도 해도 돼.','쉬는 시간에는 운동장에 꼭 나가야 해.','용돈은 필요할 때마다 받는 게 좋아.','숙제는 없어지면 좋겠어.','급식은 먹기 싫은 건 안 먹어도 돼.','주말 늦잠은 하루 종일 자도 돼.'];
 const ALLY={name:'우군 만들기',how:'반대 의견을 이기려 하지 말고 우군으로 만들어요. 들었어 → 맞아 → 그런데 → 그럼 같이.',think:15,speak:40,
- topic:()=>pick(OPPO),show:t=>`<div class="topic">상대: "${esc(t)}"<div class="note" style="margin-top:6px">예) 네 말은 쉬고 싶다는 거지? 맞아, 쉬는 건 중요해. 그런데 오래 하면 눈이 아파. 그럼 30분만 같이 할까?</div></div>`,
+ topic:()=>fresh('ally',OPPO),show:t=>`<div class="topic">상대: "${esc(t)}"<div class="note" style="margin-top:6px">예) 네 말은 쉬고 싶다는 거지? 맞아, 쉬는 건 중요해. 그런데 오래 하면 눈이 아파. 그럼 30분만 같이 할까?</div></div>`,
  hints:[[0,'들었어: 네 말은 ~라는 거지?'],[10,'맞아: 맞는 부분을 인정해요'],[20,'그런데: 내 생각 하나'],[30,'그럼 같이: 함께 정할 방법']],
  checks:['상대 말을 먼저 바꿔 말했다','상대 말에서 맞는 부분을 인정했다','"그런데"로 내 생각을 말했다','"그럼 같이"로 함께 정할 방법을 말했다']};
 
 function menu(){
  if(finGate())return;stop();CURD=null;const p=P(),open=p.stars>=GOAL||p.passed;
- const locked=d=>(d.id==='test'&&!open)||(d.lv===2&&!p.passed)||(d.lv===3&&!p.passed2)||(d.id==='test2'&&p.passed2);
+ const locked=d=>!!lockWhy(p,d);
  const rec=recommend(p,locked,open);
  const card=d=>{const L=locked(d);return `<button class="dr${L?' lock':''}" data-a="go" data-id="${d.id}"${L?' aria-disabled="true"':''}><span class="ic" aria-hidden="true">${L?'🔒':DMETA[d.id][0]}</span><span class="tx"><b>${d.name}</b><span>${d.sub}</span><small class="ex">예) ${d.ex}</small></span></button>`};
- const secs=[['🎤 말하기 근육',['ele','two','grp'],''],['🧠 생각 근육',['gen','rea','evi','qmk','map','foul'],''],['🤝 우군 만들기 · L2',['sum','rst','ally','test2'],'승급 시험을 통과하면 열려요'],['🌳 말나무 · L3',['reb','evd'],'L2 승급 시험을 통과하면 열려요'],['🏅 승급 시험',['test'],'']];
+ const secs=[['🎤 말하기 근육',['ele','two','grp'],''],['🧠 생각 근육',['gen','rea','evi','qmk','map','foul'],''],['🏅 승급 시험 · L1',['test'],''],['🤝 우군 만들기 · L2',['sum','rst','ally','test2'],'승급 시험을 통과하면 열려요'],['🌳 말나무 · L3',['reb','evd','src','test3'],'L2 승급 시험을 통과하면 열려요'],['🍎 말열매 · L4',['rbt','flow','newc','test4'],'L3 승급 시험을 통과하면 열려요'],['🌲 말숲 · L5',['flip','prep','test5'],'L4 승급 시험을 통과하면 열려요'],['🤝 우군 메이커 · L6',['stl','cons','test6'],'L5 승급 시험을 통과하면 열려요']];
  app.innerHTML=`<section class="band" data-tab="menu">${seg('solo')}
  <div class="me"><div>${seed(p.stars,p.passed)}</div><div><h2>${esc(kreal(p.name))}의 화분</h2>
- <p>${p.passed2?'승급 성공! 지금은 L3 말나무예요.':p.passed?'지금은 L2 말새싹이에요. L2 승급 시험에 도전해 봐요!':open?'승급 시험이 열렸어요!':`승급 시험까지 별 ${GOAL-p.stars}개`}</p>
+ <p>${(()=>{const L=LVL(p);return L<0?'우군 메이커! 모든 레벨을 통과했어요.':L===0?(open?'승급 시험이 열렸어요!':`승급 시험까지 별 ${GOAL-p.stars}개`):`지금은 ${LV(p)}예요. L${L+1} 승급 시험에 도전해 봐요!`})()}</p>
  <div class="meter"><i style="width:${Math.min(100,p.stars/GOAL*100)}%"></i></div></div></div>
  ${rec?`<button class="next" data-a="go" data-id="${rec.id}"><span class="ic" aria-hidden="true">${DMETA[rec.id][0]}</span><span><small>오늘의 한 걸음</small><b>${rec.name}</b><small>${rec.sub}</small></span><span class="go">시작 ▶</span></button>`:''}
  <h3 class="sh">🔄 입장 바꾸기 · 따로 연습</h3><div class="drills"><button class="dr" data-a="swh"><span class="ic" aria-hidden="true">🔄</span><span class="tx"><b>입장 바꿔 말하기</b><span>연습 ${swp(p).tot}번 · 부모님 확인 ${p.sw.v}번</span><small class="ex">예) 내 입장 → 반대편 입장 → "그럼 같이 ~"</small></span></button></div>
  ${secs.map(([t,ids,why])=>{const ds=ids.map(id=>DRILLS.find(d=>d.id===id));const all=ds.every(locked)&&why;return `<h3 class="sh">${t}</h3>${all?`<p class="note">🔒 ${why}</p>`:`<div class="drills">${ds.map(card).join('')}</div>`}`}).join('')}</section>`;
- H={home,sgo,swh:soloHub,go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id);if(d.id==='test'&&!open){toast('별 15개를 모으면 열려요');return}if(d.lv===2&&!p.passed){toast('승급 시험을 통과하면 열려요');return}if(d.lv===3&&!p.passed2){toast('L2 승급 시험을 통과하면 열려요');return}if(d.id==='test2'&&p.passed2){toast('이미 L3 말나무예요!');return}d.run()}};
+ H={home,sgo,swh:soloHub,go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=lockWhy(p,d);if(L){toast(L);return}if(d.id!=='test'&&tDone(p,d)){toast('이미 통과한 시험이에요!');return}d.run()}};
 }
 
 function speakDrill(o,fin){
@@ -1156,7 +1168,7 @@ function result(n,name,again){
 }
 
 function quiz(){
- stop();const qs=shuffle(pool(FOULS,5)).slice(0,5);let i=0,ok=0;
+ stop();const qs=fresh('foul',pool(FOULS,5),5);let i=0,ok=0;
  const q=()=>{
   const f=qs[i];
   app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>반칙 벨 ${i+1}/5</h2><div class="prog" aria-hidden="true"><i style="width:${i/5*100}%"></i></div><p class="how">이 말에 반칙이 있을까요? 있으면 어떤 반칙일까요?</p>
@@ -1175,8 +1187,8 @@ function test(){
  let round=0,pass=0;
  const go=()=>speakDrill({...ELE,name:`승급 시험 ${round+1}/3`,how:'체크 3개를 모두 받으면 통과! 3번 모두 통과하면 승급해요. 녹음해 두면 좋아요.'},n=>{round++;if(n===3)pass++;if(round<3)go();else finish()});
  const finish=()=>{
-  const p=P(),won=pass===3;if(won)p.passed=true;award(won?3:1,'승급 시험');
-  app.innerHTML=`<section class="band center"><div class="stars">${'★'.repeat(pass)}${'☆'.repeat(3-pass)}</div><h2>${won?'승급 성공! L2 말새싹이 되었어요':`${pass}번 통과! 조금만 더 연습해요`}</h2>
+  const p=P(),won0=pass===3;if(won0&&!finish.ok){pgate(()=>{finish.ok=1;finish()},()=>{finish.skip=1;finish.ok=1;finish()});return}const won=won0&&!finish.skip;if(won)p.passed=true;award(won?3:1,'승급 시험');
+  app.innerHTML=`<section class="band center"><div class="stars">${'★'.repeat(pass)}${'☆'.repeat(3-pass)}</div><h2>${won?'승급 성공! L2 말새싹이 되었어요':finish.skip?'모두 통과! 부모님 앞에서 한 번 더 보여 줘요':`${pass}번 통과! 조금만 더 연습해요`}</h2>
   <div class="mid">${seed(p.stars,p.passed)}</div><p>${won?'이제 요약하기·들었어·우군 만들기가 열렸어요!':'엘리베이터 30초를 몇 번 더 하고 다시 도전해요.'}</p>
   <div class="row"><button class="btn" data-a="menu">메뉴</button></div></section>`;
   H={menu};
@@ -1193,9 +1205,9 @@ function test2(){
   else{const o=k==='rst'?RST:ALLY;speakDrill({...o,name:`${tag} · ${o.name}`,how:`체크를 모두 받으면 이번 라운드 통과! 세 라운드를 모두 통과하면 L3로 승급해요. ${o.how}`},n=>next(n===o.checks.length))}
  };
  const finish=()=>{
-  const p=P(),pass=res.filter(Boolean).length,won=pass===3;if(won)p.passed2=true;award(won?3:1,'L2 승급 시험');
-  app.innerHTML=`<section class="band center"><div class="stars">${'★'.repeat(pass)}${'☆'.repeat(3-pass)}</div><h2>${won?'승급 성공! L3 말나무가 되었어요':`${pass}번 통과! 조금만 더 연습해요`}</h2>
-  <div class="mid">${seed(p.stars,p.passed)}</div><p>${won?'L3 메뉴 반박 받아치기와 근거 대기가 열렸어요!':'요약하기·들었어·우군 만들기를 몇 번 더 하고 다시 도전해요. 시험은 몇 번이든 볼 수 있어요.'}</p>
+  const p=P(),pass=res.filter(Boolean).length,won0=pass===3;if(won0&&!finish.ok){pgate(()=>{finish.ok=1;finish()},()=>{finish.skip=1;finish.ok=1;finish()});return}const won=won0&&!finish.skip;if(won)p.passed2=true;award(won?3:1,'L2 승급 시험');
+  app.innerHTML=`<section class="band center"><div class="stars">${'★'.repeat(pass)}${'☆'.repeat(3-pass)}</div><h2>${won?'승급 성공! L3 말나무가 되었어요':finish.skip?'모두 통과! 부모님 앞에서 한 번 더 보여 줘요':`${pass}번 통과! 조금만 더 연습해요`}</h2>
+  <div class="mid">${seed(p.stars,p.passed)}</div><p>${won?'L3 말나무가 열렸어요. 반박 받아치기·근거 대기·출처 따지기를 해 봐요!':'요약하기·들었어·우군 만들기를 몇 번 더 하고 다시 도전해요. 시험은 몇 번이든 볼 수 있어요.'}</p>
   <div class="row"><button class="btn" data-a="menu">메뉴</button></div></section>`;
   H={menu};
  };
@@ -1220,7 +1232,7 @@ const CLAIMS=[
 {c:'비 오는 날에는 우산을 미리 챙겨 두면 좋겠어.',ex:'미리 챙기면 좋아. 이유는 갑자기 비가 와도 젖지 않기 때문이야. 예를 들면 가방에 작은 우산이 있으면 걱정이 없어. 이건 내가 우산이 없어서 젖어 본 적이 있거든.'}];
 const HECKS=[['예를 들면?','"예를 들면 어떤 때야?"'],['출처는?','"그걸 어디서 알았어?"'],['왜 그래?','"왜 그렇게 생각해?"'],['정말 그래?','"모든 경우에 그럴까?"'],['다른 방법은?','"다른 방법도 있지 않을까?"']];
 const EVD={name:'근거 대기',how:'주장 → 이유 → 예 → 출처 순서로 말해요. 출처는 "내가 겪은 일", "책에서 읽었어", "선생님께 들었어"처럼 어디서 알았는지예요. 모르는 걸 아는 척하지 않아요.',think:15,speak:45,
- topic:()=>pick(CLAIMS),say:t=>t.c,
+ topic:()=>fresh('evd',CLAIMS),say:t=>t.c,
  show:t=>`<div class="topic">내 주장: “${esc(t.c)}”<div class="note" style="margin-top:6px">예) ${esc(t.ex)}</div></div>`,
  hints:[[0,'주장을 먼저 말해요'],[8,'이유: 왜냐하면…'],[20,'예: 예를 들면…'],[33,'출처: 이건 …에서 알았어']],
  checks:['주장 뒤에 이유를 말했다','"예를 들면"으로 예를 들었다','어디서 알았는지(출처)를 말했다','도움 카드에 화내지 않고 한 문장으로 답했다']};
@@ -1274,12 +1286,12 @@ function record(){
 
 /* ===== 혼자 드릴: 토론거리 판별 · 이유만 평가하기 ===== */
 function mcq(cfg,fin,N){
- N=N||5;stop();const qs=shuffle(pool(cfg.items,N)).slice(0,N);let i=0,ok=0;
+ N=N||5;stop();const qs=fresh('mc'+qid(cfg.items[0]),pool(cfg.items,N),N);let i=0,ok=0;
  const q=()=>{
   const f=qs[i];
   app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${cfg.title} ${i+1}/${N}</h2><div class="prog" aria-hidden="true"><i style="width:${i/N*100}%"></i></div><p class="how">${cfg.how}</p>${cfg.show(f)}
   <div class="opts">${cfg.opts.map(o=>`<button class="opt" data-a="ans" data-k="${o[0]}">${o[1]}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></section>`;
-  H={menu,ans:b=>{
+  H={menu,tts:()=>{if(cfg.say)say(cfg.say(f))},ans:b=>{
    const right=b.dataset.k===f.k;if(right)ok++;
    app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k===f.k)x.classList.add('good');else if(x===b)x.classList.add('bad')});
    document.getElementById('fb').innerHTML=`<div class="fb"><b>${right?'딩동댕!':'아쉬워요!'}</b><span>${esc(f.b)}</span><button class="btn" data-a="nx">${i<N-1?'다음':'결과 보기'}</button></div>`;
@@ -1606,7 +1618,7 @@ const EVI={title:'증거 카드',how:'이 증거 카드는 어느 편에 도움�
 /* ===== 질문 만들기 ===== */
 const SCN=['민수는 비 오는 날 우산을 두고 와서 친구 우산을 같이 썼어요.','하윤이는 새로 산 운동화를 한 번도 신지 않고 상자에 넣어 두었어요.','우리 동네 공원의 분수가 갑자기 멈췄어요.','지호네 반은 쉬는 시간에 운동장 대신 교실에 있기로 했어요.','할머니 댁 강아지가 밥을 주어도 먹지 않아요.','서윤이는 친구와 한 약속을 잊어서 한 시간 늦게 도착했어요.'];
 function qmake(){
- stop();let sc=pick(SCN),qs=[];
+ stop();let sc=fresh('scn',SCN),qs=[];
  const TY=[['f','사실','사실 질문','누가, 언제, 무엇? (예: 누가 우산을 빌려줬어?)',1],['r','이유','이유 질문','왜 그랬을까? (예: 왜 우산을 두고 왔을까?)',2],['h','가정','가정 질문','만약 ~했다면? (예: 만약 우산을 못 빌렸다면?)',3]];
  const draw=()=>{
   app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>질문 만들기</h2><p class="how">이야기를 읽고 궁금한 걸 질문으로 만들어요. 쓰거나 말로 하고, 어떤 질문인지 눌러서 담아요. 이유나 가정 질문이 점수가 높아요.</p>
@@ -1616,7 +1628,7 @@ function qmake(){
   <ol class="log">${qs.map(q=>`<li><span>${TY.find(t=>t[0]===q.t)[1]}</span>${esc(q.q)}</li>`).join('')}</ol>
   <div class="row"><button class="btn ghost" data-a="sw">다른 이야기</button><button class="btn" data-a="dn">끝내기 (${qs.length}개)</button></div>
   <div class="row"><button class="btn spk" data-a="spk">🗣️ 앞에서 말로 했어요 → 넘어가기</button></div></section>`;
-  H={menu,sw:()=>{sc=pick(SCN);draw()},
+  H={menu,sw:()=>{sc=fresh('scn',SCN);draw()},
    add:b=>{const v=document.getElementById('qq').value.trim();qs.push({q:v||'(말로 한 질문)',t:b.dataset.t});sfx('ok');draw()},
    spk:()=>{if(!qs.length){toast('말로 한 질문의 종류를 아래 버튼으로 하나 담아요');return}const k=qs.length;qs.forEach(q=>S.fam.qlog.push({d:Date.now(),name:P().name,q:q.q,t:q.t}));S.fam.qlog=S.fam.qlog.slice(-120);save();toast('말로 한 질문, 잘했어요!');const n=qs.length?(1+(qs.some(q=>q.t==='r')?1:0)+(qs.some(q=>q.t==='h')?1:0)):2;result(n,'질문 만들기',qmake)},
    dn:()=>{
@@ -1754,7 +1766,7 @@ const SWT=['게임은 평일에도 해도 된다','숙제는 없어져야 한다
 /* ===== 입장 바꿔 말하기 (v28) ===== */
 function swapTalk(){
  stop();const kids=[S.players[0].name,S.players[1].name];
- let topic=pick(SWT),a=Math.random()<.5?0:1;
+ let topic=fresh('swt',SWT),a=Math.random()<.5?0:1;
  const setup=()=>{
   const A=kids[a],B=kids[1-a];
   app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>입장 바꿔 말하기</h2>
@@ -1762,7 +1774,7 @@ function swapTalk(){
   <div class="topic">${esc(topic)}</div>
   <div class="sides"><div><small>찬성 · 맞아</small><b>${esc(A)}</b></div><div><small>반대 · 아니야</small><b>${esc(B)}</b></div></div>
   <div class="row"><button class="btn ghost" data-a="nxt">다른 주제</button><button class="btn ghost" data-a="flip">쪽 바꾸기</button><button class="btn" data-a="go">시작</button></div></section>`;
-  H={tog:together,nxt:()=>{topic=pick(SWT);setup()},flip:()=>{a=1-a;setup()},go:()=>turn(0)};
+  H={tog:together,nxt:()=>{topic=fresh('swt',SWT);setup()},flip:()=>{a=1-a;setup()},go:()=>turn(0)};
  };
  const topicHtml=()=>`<div class="topic small">${esc(topic)}</div>`;
  const turn=i=>{
@@ -1804,7 +1816,7 @@ function soloHub(){
 }
 function soloSwap(show){
  stop();const p=P(),w=swp(p),c=p.swc,sec=c.sec,mg=Math.max(20,Math.round(sec/2));
- let topic=pick(SWT),pro=Math.random()<.5;
+ let topic=fresh('swt',SWT),pro=Math.random()<.5;
  const side=()=>pro?'찬성 · 맞아':'반대 · 아니야',oth=()=>pro?'반대 · 아니야':'찬성 · 맞아';
  const setup=()=>{
   app.innerHTML=`<section class="band"><button class="back" data-a="bk">← 그만하기</button><h2>${show?'부모님께 보여 주기':'혼자 연습'}</h2>
@@ -1812,7 +1824,7 @@ function soloSwap(show){
   <div class="topic">${esc(topic)}</div>
   <div class="sides"><div><small>먼저 말할 내 입장</small><b>${side()}</b></div><div><small>다음에 말할 반대편</small><b>${oth()}</b></div></div>
   <div class="row"><button class="btn ghost" data-a="nx">다른 주제</button><button class="btn ghost" data-a="fl">입장 바꾸기</button><button class="btn" data-a="go">시작</button></div></section>`;
-  H={bk:soloHub,nx:()=>{topic=pick(SWT);setup()},fl:()=>{pro=!pro;setup()},go:()=>step(0)};
+  H={bk:soloHub,nx:()=>{topic=fresh('swt',SWT);setup()},fl:()=>{pro=!pro;setup()},go:()=>step(0)};
  };
  const tH=()=>`<div class="topic small">${esc(topic)}</div>`;
  const step=i=>{
@@ -1968,7 +1980,7 @@ let CURD=null;
 const doneToday=p=>{const k=dayKey(Date.now()),st=[];p.log.forEach(l=>{if(l.d&&dayKey(l.d)===k&&!st.includes(l.drill))st.push(l.drill)});return st};
 const planOf=p=>{const k=dayKey(Date.now()),n=dayp(p);
  if(p.plan&&p.plan.k===k&&p.plan.n===n&&Array.isArray(p.plan.ids))return p.plan;
- const dt=doneToday(p),all=UNITS.flatMap(u=>u.ids).filter(id=>id!=='test'&&id!=='test2').map(id=>DRILLS.find(x=>x.id===id)).filter(d=>d&&!lockWhy(p,d));
+ const dt=doneToday(p),all=UNITS.flatMap(u=>u.ids).filter(id=>!TESTF[id]).map(id=>DRILLS.find(x=>x.id===id)).filter(d=>d&&!lockWhy(p,d));
  const first=all.filter(d=>dt.includes(d.name)),rest=all.filter(d=>!dt.includes(d.name)),fresh=rest.filter(d=>!(lastTs(p,d)>0)),old=rest.filter(d=>lastTs(p,d)>0).sort((a,b)=>lastTs(p,a)-lastTs(p,b));
  p.plan={k,n,ids:[...first,...fresh,...old].slice(0,n).map(d=>d.id)};save();return p.plan};
 const todayList=p=>{const pl=planOf(p),dt=doneToday(p);return pl.ids.map(id=>{const d=DRILLS.find(x=>x.id===id);return {id,d,done:dt.includes(d.name)}})};
@@ -2075,6 +2087,185 @@ const hudFill=()=>{const b=app.querySelector('.band');if(!b||b.querySelector('.h
 const tabsUpdate=()=>{const el=app.querySelector('[data-tab]'),home=!!el&&el.dataset.tab==='home',vw=el?(el.dataset.view||''):'';nav.hidden=!el;document.body.classList.toggle('hastabs',!!el);document.body.classList.toggle('lob',vw==='lob');document.body.classList.toggle('pth',vw==='pth');document.body.classList.toggle('bsky',!home&&vw!=='pth');if(!home)hudFill();nav.querySelectorAll('button').forEach(b=>{if(el&&b.dataset.t===el.dataset.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&tabGo[b.dataset.t])tabGo[b.dataset.t]()});
 try{new MutationObserver(tabsUpdate).observe(app,{childList:true})}catch(e){}
+
+
+/* ===== v56: 문제은행 확장 + L3~L6 새 연습 ===== */
+HEARD.push('나는 체육 시간이 더 많았으면 좋겠어. 몸을 움직이면 공부할 때 집중이 잘 되거든.','나는 아침에 일찍 일어나는 게 좋아. 조용할 때 책을 읽을 수 있으니까.','나는 생일 파티는 작게 하는 게 좋아. 친한 친구랑 오래 이야기할 수 있거든.','나는 학교 급식에 과일이 매일 나왔으면 좋겠어. 비타민도 먹고 입가심도 되니까.','나는 숙제를 금요일에 다 끝내고 싶어. 그래야 주말에 마음 편히 쉴 수 있거든.','나는 모둠 활동이 좋아. 혼자 생각 못 한 걸 친구한테 배울 수 있어.','나는 겨울이 더 좋아. 눈싸움도 하고 따뜻한 음식도 맛있거든.','나는 반려동물로 거북이를 키우고 싶어. 조용하고 오래 같이 살 수 있으니까.','나는 놀이공원보다 캠핑이 좋아. 가족이랑 밤에 별을 보면서 이야기할 수 있어.','나는 휴대폰 알림을 꺼 두는 게 좋아. 알림이 오면 하던 일을 자꾸 멈추게 되거든.','나는 교실 자리를 한 달마다 바꾸면 좋겠어. 여러 친구랑 친해질 수 있으니까.','나는 도서관에서 공부하는 게 좋아. 집에서는 자꾸 침대에 눕고 싶거든.','우리 반은 청소 당번을 요일마다 바꾸면 좋겠어. 한 사람만 힘들지 않게 되니까.','나는 영어 단어를 노래로 외우는 게 좋아. 리듬이 있으면 잘 안 까먹거든.','나는 시험 전날엔 일찍 자는 게 좋다고 생각해. 잠을 자야 외운 게 머리에 남는대.','나는 학급 문고에 만화책도 있었으면 좋겠어. 책을 안 읽던 친구도 손이 가니까.','나는 졸업 여행을 바다로 가고 싶어. 친구들이랑 같이 물놀이한 기억이 오래 남을 것 같아.','나는 용돈 기입장을 쓰는 게 좋아. 어디에 돈을 썼는지 보면 다음엔 아껴 쓰게 돼.');
+OPPO.push('스마트폰은 잘 때도 옆에 두는 게 좋아.','체험학습은 무조건 놀이공원으로 가야 해.','숙제는 엄마가 대신 확인해 주면 안 돼.','반장은 공부 잘하는 사람이 해야 해.','주말에는 공부를 하나도 안 해야 해.','학원은 많이 다닐수록 좋아.','형이니까 동생한테 무조건 양보해야 해.','급식 반찬은 내가 고르게 해야 해.','친구랑 싸우면 먼저 사과하는 사람이 지는 거야.','방 청소는 엄마가 하는 거야.','게임 아이템은 용돈으로 마음대로 사도 돼.','시험 점수가 나쁘면 다 내 잘못이야.','교실에 에어컨은 하루 종일 켜 둬야 해.','유튜브는 하루에 세 시간도 괜찮아.','운동은 잘하는 사람만 하면 돼.','반려동물은 사 오는 게 제일 좋아.','쉬는 시간엔 교실에서 조용히만 있어야 해.','모둠 숙제는 잘하는 친구가 다 하면 돼.');
+SCN.push('서준이는 반 대표 달리기 선수로 뽑혔는데 전날 발목을 삐었어요.','도서관에서 빌린 책에 누가 낙서를 해 놓았어요.','우리 반 화분이 갑자기 시들기 시작했어요.','소윤이는 친구 생일 파티에 초대받지 못했어요.','학교 앞 문구점이 다음 달에 문을 닫는대요.','지우는 처음 본 강아지가 자기를 계속 따라와서 당황했어요.','급식에 처음 보는 반찬이 나왔는데 아무도 먹지 않았어요.','태오는 매일 가던 길이 공사 중이라 다른 길로 학교에 갔어요.','우리 동네에 무인 아이스크림 가게가 세 곳이나 생겼어요.','하린이는 그림 대회에서 상을 받았는데 기뻐하지 않았어요.','체육 시간에 피구를 하다가 공이 창문 쪽으로 날아갔어요.','민재는 시험 전날 공부를 다 했는데 시험을 망쳤어요.','반 친구가 전학을 간다고 갑자기 말했어요.','엄마가 이번 주말에는 가족 모두 휴대폰 없이 지내자고 했어요.','학교에서 운동장에 인조 잔디를 깔기로 했어요.','동생이 내 레고 작품을 실수로 부숴 버렸어요.','우리 아파트 놀이터에 새 규칙 안내문이 붙었어요.','현서는 발표 시간에 말을 하려다 갑자기 머릿속이 하얘졌어요.');
+REBS.push(
+{c:'급식은 남기지 않고 다 먹어야 해.',r:'싫어하는 반찬까지 억지로 먹으라는 건 너무해.'},
+{c:'방학 숙제는 줄여야 해.',r:'방학에 하나도 안 하면 개학하고 다 까먹잖아.'},
+{c:'학교에서 휴대폰은 가방에 넣어 둬야 해.',r:'급할 때 부모님한테 연락을 못 하잖아.'},
+{c:'반장은 돌아가면서 해 보는 게 좋아.',r:'잘하는 사람이 계속하는 게 반에 더 좋지.'},
+{c:'주말에는 가족이 같이 운동하면 좋겠어.',r:'주말엔 쉬어야지. 운동은 피곤해.'},
+{c:'교실 자리는 한 달마다 바꾸면 좋겠어.',r:'친한 친구랑 계속 앉고 싶은 사람도 있잖아.'},
+{c:'용돈 기입장을 써야 해.',r:'귀찮기만 하고 적어도 달라지는 게 없어.'},
+{c:'졸업 여행은 우리가 장소를 정하면 좋겠어.',r:'우리가 정하면 놀기만 하는 곳으로 정할 거야.'},
+{c:'유튜브는 하루 한 시간만 보자.',r:'공부에 도움 되는 영상도 있는데 한 시간은 너무 짧아.'},
+{c:'학급 문고에 만화책도 두자.',r:'만화책만 보고 글 많은 책은 안 읽게 될 거야.'});
+SWT.push('반장은 돌아가면서 맡아야 한다','교실 자리는 매달 바꿔야 한다','졸업 여행 장소는 학생이 정해야 한다','학교에서 휴대폰은 걷어 두어야 한다','유튜브는 하루 한 시간만 봐야 한다','용돈은 성적과 상관없이 받아야 한다','체험학습은 박물관이 놀이공원보다 낫다','시험 점수를 친구에게 말하지 않는 게 좋다','반려동물은 입양하는 게 사는 것보다 낫다','형제는 같은 학원에 다니는 게 좋다','주말에도 정해진 시간에 일어나야 한다','AI로 숙제를 도움받아도 된다');
+
+/* L3 출처 따지기 */
+const SRC={title:'출처 따지기',how:'이 말을 어디서 알았는지 보고 믿을 만한지 골라요. 출처가 분명하면 믿을 만하고, 파는 사람·한 사람 말·떠도는 글은 더 알아봐야 해요.',
+ show:f=>`<div class="topic quote">“${esc(f.t)}”</div>`,
+ opts:[['ok','믿을 만한 출처예요'],['chk','출처는 있지만 더 알아봐야 해요'],['no','출처라고 하기 어려워요']],
+ items:[
+ {t:'학교 보건 선생님이 손을 30초 넘게 씻으면 세균이 많이 줄어든다고 하셨어.',k:'ok',b:'건강을 잘 아는 분이 직접 하신 말이라 믿을 만해요.'},
+ {t:'누가 그랬는데 우유를 많이 마시면 감기에 안 걸린대.',k:'no',b:'"누가 그랬는데"는 누가 말했는지 몰라서 출처가 아니에요.'},
+ {t:'친구가 그러는데 내일 비가 온대.',k:'chk',b:'친구가 어디서 들었는지 몰라요. 일기 예보를 확인해 봐요.'},
+ {t:'기상청 예보에 따르면 내일 오후에 비가 와요.',k:'ok',b:'날씨를 맡은 기관의 발표라 믿을 만해요.'},
+ {t:'광고에서 이 운동화를 신으면 더 빨리 달린대.',k:'chk',b:'파는 쪽이 하는 말이라 다른 자료로 확인해야 해요.'},
+ {t:'내 생각엔 원래 다 그래.',k:'no',b:'내 생각은 출처가 아니에요. 어디서 알았는지가 있어야 해요.'},
+ {t:'백과사전에 고래는 젖을 먹여 키우는 포유류라고 나와 있어.',k:'ok',b:'여러 사람이 확인해 만든 사전이라 믿을 만해요.'},
+ {t:'형이 그러는데 게임을 하면 머리가 좋아진대.',k:'chk',b:'형 한 사람의 말이에요. 형은 어디서 알았는지 물어봐요.'},
+ {t:'어린이 신문 기사에 따르면 우리 시에 도서관이 세 곳 더 생긴대요.',k:'ok',b:'언제, 어디서 나온 기사인지 밝힐 수 있어서 믿을 만해요.'},
+ {t:'단톡방에 돌던 글에서 내일 학교가 쉰대.',k:'chk',b:'누가 처음 썼는지 모르는 글이에요. 학교 알림장으로 확인해요.'},
+ {t:'옛날부터 다들 그렇게 말했어.',k:'no',b:'"다들"은 누구인지 몰라서 출처가 될 수 없어요.'},
+ {h:1,t:'통계청 자료에 따르면 우리나라 초등학생 수가 해마다 줄고 있어요.',k:'ok',b:'나라에서 조사한 숫자라 믿을 만해요. 몇 년 자료인지도 함께 말하면 더 좋아요.'},
+ {h:1,t:'인터넷에서 봤는데 금붕어 기억력은 3초래.',k:'chk',b:'인터넷 어디인지 알 수 없어요. 실제로는 더 오래 기억한다는 연구도 있어서 확인이 필요해요.'},
+ {h:1,t:'구독자 100만 명인 유튜버가 이 영양제를 먹으면 키가 큰대.',k:'chk',b:'유명하다고 정확한 건 아니에요. 광고일 수도 있어서 전문가 자료로 확인해요.'},
+ {h:1,t:'내가 일주일 동안 직접 재 보니 학교까지 걸어서 평균 15분 걸렸어.',k:'ok',b:'내가 직접 잰 경험은 내 경우에 대해 믿을 만한 출처예요. 다른 사람에게도 같을지는 따로 봐야 해요.'},
+ {h:1,t:'어떤 연구에서 그렇다고 하던데, 무슨 연구인지는 기억이 안 나.',k:'no',b:'어떤 연구인지 말하지 못하면 확인할 수 없어서 아직 출처가 아니에요.'}]};
+
+/* L4 반론 4가지 */
+const RBT={title:'반론 4가지',how:'상대의 말과 내 반론을 읽고, 내 반론이 어떤 방법인지 골라요.',
+ show:f=>`<div class="topic quote" style="text-align:left">상대: “${esc(f.c)}”<br><br>내 반론: “${esc(f.t)}”</div>`,
+ opts:[['fact','사실이 틀렸어'],['weak','근거가 부족해'],['link','이유와 주장이 안 이어져'],['more','더 중요한 게 있어']],
+ items:[
+ {c:'게임을 오래 하면 성적이 떨어져. 우리 반 1등은 게임을 안 하거든.',t:'한 명만 보고 모두 그렇다고 하기는 어려워.',k:'weak',b:'예가 한 명뿐이라 근거가 부족하다고 짚었어요.'},
+ {c:'급식 남기기 벌점이 필요해. 잔반이 작년보다 두 배 늘었대.',t:'학교 소식지를 보니 작년보다 오히려 조금 줄었어.',k:'fact',b:'상대가 말한 숫자 자체가 틀렸다고 자료로 보여 줬어요.'},
+ {c:'교복은 없애야 해. 교복은 비싸니까.',t:'비싸다는 건 값을 낮추자는 이유지, 없애자는 이유는 아니야.',k:'link',b:'이유(비싸다)가 주장(없애자)으로 바로 이어지지 않는다고 짚었어요.'},
+ {c:'쉬는 시간을 늘리면 친구랑 더 놀 수 있어서 좋아.',t:'노는 것도 좋지만, 늘리면 하교가 늦어져서 학원 가는 친구들이 더 힘들어.',k:'more',b:'상대 이유는 인정하고, 더 무거운 다른 점을 올려놓았어요.'},
+ {c:'스마트폰은 눈에 나빠. 그러니까 초등학생은 아예 쓰면 안 돼.',t:'눈이 걱정이면 시간을 정하면 되지, 아예 금지할 이유는 아니야.',k:'link',b:'눈 걱정은 시간 제한으로 이어지지, 완전 금지로 이어지지 않는다고 했어요.'},
+ {c:'아파트에서 개를 키우면 안 돼. 개는 다 짖으니까.',t:'잘 짖지 않는 개도 많고 훈련으로 줄일 수도 있어.',k:'fact',b:'"다 짖는다"는 사실이 틀렸다고 짚었어요.'},
+ {c:'숙제는 필요 없어. 내가 숙제 안 하고도 시험 잘 봤거든.',t:'한 번 경험만으로 모두에게 그렇다고 하기는 어려워.',k:'weak',b:'자기 경험 하나뿐이라 근거가 부족해요.'},
+ {c:'체험학습은 놀이공원으로 가자. 제일 재밌잖아.',t:'재미도 중요하지만 체험학습은 배우러 가는 거라 배울 거리가 더 중요해.',k:'more',b:'재미를 인정하고, 체험학습의 목적이 더 중요하다고 했어요.'},
+ {c:'반장은 키 큰 사람이 해야 해. 앞에 서면 잘 보이니까.',t:'잘 보이는 것과 반장을 잘하는 건 별 상관이 없어.',k:'link',b:'키라는 이유가 반장을 잘하는 것과 이어지지 않는다고 했어요.'},
+ {c:'도서관은 밤 10시까지 열어야 해. 다들 원하니까.',t:'누가 얼마나 원하는지 조사한 게 있어?',k:'weak',b:'"다들 원한다"에 근거가 없다고 물었어요.'},
+ {c:'에어컨은 하루 종일 켜도 전기 요금이 거의 안 나와.',t:'관리비 고지서를 보니 여름에 전기 요금이 제일 많이 나왔어.',k:'fact',b:'실제 자료로 상대 말이 사실과 다르다고 보여 줬어요.'},
+ {c:'용돈은 많이 받을수록 좋아. 사고 싶은 걸 살 수 있으니까.',t:'사고 싶은 걸 사는 것보다 돈을 계획해서 쓰는 법을 배우는 게 더 중요해.',k:'more',b:'상대 이유보다 더 중요한 가치를 내세웠어요.'},
+ {h:1,c:'AI로 숙제를 하면 안 돼. AI는 늘 틀린 답을 줘.',t:'늘 틀리는 건 아니야. 맞는 답도 많은데 가끔 틀려서 확인이 필요한 거야.',k:'fact',b:'"늘 틀린다"는 말이 사실과 다르다고 짚었어요. 대신 확인이 필요하다는 점은 받아들였어요.'},
+ {h:1,c:'학원을 많이 다니면 꼭 성공해. 성공한 사람은 다 학원을 다녔대.',t:'누가 그렇게 조사했는지, 정말 다 그런지 알 수 없어.',k:'weak',b:'"다 그렇다"의 출처와 근거가 없다고 짚었어요.'},
+ {h:1,c:'운동장 개방을 늘리면 학교가 시끄러워지니까 안 돼.',t:'조금 시끄러워져도 아이들이 마음껏 뛰어노는 건강이 더 중요해.',k:'more',b:'시끄러움을 인정하고 건강을 더 무겁게 놓았어요.'},
+ {h:1,c:'학급 회의는 없애자. 그 시간에 공부하면 점수가 오르니까.',t:'회의를 없앤다고 그 시간에 다들 공부한다는 보장은 없어.',k:'link',b:'회의를 없애는 것과 점수가 오르는 것 사이 연결이 약하다고 짚었어요.'},
+ {h:1,c:'무인 가게는 없어져야 해. 지난주 뉴스에 무인 가게 도난 사건이 나왔어.',t:'사건 하나로 모든 무인 가게가 문제라고 하기는 어려워. 전체 숫자를 봐야 해.',k:'weak',b:'뉴스 한 건만으로는 전체를 말할 근거가 부족하다고 했어요.'},
+ {h:1,c:'시험 점수를 공개하면 다들 공부를 더 열심히 할 거야.',t:'점수가 공개되면 열심히 하기보다 창피해서 학교에 오기 싫어하는 친구도 생겨. 마음 다치지 않는 게 더 중요해.',k:'more',b:'공부 의욕보다 친구 마음을 더 중요한 것으로 올려놓았어요.'}]};
+
+/* L4 듣고 메모 */
+const mkF=(s,q,c,w1,w2,b,h)=>Object.assign(mk3(q,c,w1,w2,b,h),{s});
+const FLOW={title:'듣고 메모',how:'🔊 읽어 주기로 상대의 말을 듣고, 손가락으로 이유를 세며 기억해요. 들은 뒤 질문에 답해요.',say:f=>f.s,
+ show:f=>`<div class="topic quote"><button class="btn ghost" data-a="tts" type="button">🔊 상대 말 듣기</button><details style="margin-top:8px"><summary class="note">글로 보기 (다 들은 뒤에)</summary><span class="note">${esc(f.s)}</span></details><p style="margin:12px 0 0"><b>${esc(f.t)}</b></p></div><ol class="log" style="margin-top:12px"><li><span>가</span>${esc(f.x)}</li><li><span>나</span>${esc(f.y)}</li><li><span>다</span>${esc(f.z)}</li></ol>`,
+ opts:[['a','가'],['b','나'],['c','다']],items:[
+ mkF('저는 쉬는 시간을 20분으로 늘려야 한다고 생각합니다. 이유는 두 가지입니다. 첫째, 화장실 줄이 길어서 10분으로는 부족합니다. 둘째, 밖에서 잠깐 뛰고 오면 다음 수업에 더 집중할 수 있습니다.','두 번째 이유는 무엇이었나요?','뛰고 오면 다음 수업에 더 집중할 수 있다','화장실 줄이 길어서 10분은 부족하다','친구와 이야기할 시간이 생긴다','첫째는 화장실, 둘째는 집중이었어요. 말하지 않은 이유를 고르지 않게 조심해요.'),
+ mkF('저는 급식 메뉴를 학생 투표로 한 달에 한 번 정하자고 제안합니다. 먹고 싶은 메뉴가 나오면 남기는 음식이 줄어듭니다. 또 우리가 직접 정해 보면 영양을 생각하는 법도 배울 수 있습니다.','상대가 말한 이유는 몇 개였나요?','두 개','한 개','세 개','남기는 음식이 줄어든다, 영양을 생각하는 법을 배운다, 두 개였어요.'),
+ mkF('저는 교실에 화분을 두자고 생각합니다. 식물이 있으면 교실 공기가 조금 더 맑아지고, 돌보면서 책임감도 기를 수 있습니다. 예를 들어 옆 반은 당번을 정해 물을 주고 있습니다.','상대가 든 예는 무엇이었나요?','옆 반이 당번을 정해 물을 준다','우리 집 화분이 잘 자랐다','지난 주말에 가족과 함께 식물원에 다녀왔다','예는 옆 반 이야기였어요. 이유와 예를 따로 기억해요.'),
+ mkF('저는 휴대폰을 수업 시간에만 걷자고 말씀드립니다. 하루 종일 걷으면 하교 때 부모님과 연락하기 어렵습니다. 하지만 수업 중에는 알림 때문에 집중이 깨지니까 그때만 걷는 것이 좋습니다.','상대의 결론은 무엇이었나요?','수업 시간에만 휴대폰을 걷자','하루 종일 휴대폰을 걷자','휴대폰을 아예 가져오지 말자','"수업 시간에만"이 결론이에요. 비슷한 말과 헷갈리지 않게 조건까지 들어요.'),
+ mkF('반장은 돌아가며 맡는 게 좋다고 생각합니다. 첫째, 여러 사람이 앞에서 말해 볼 기회가 생깁니다. 둘째, 한 사람에게 일이 몰리지 않습니다. 셋째, 해 본 사람은 반장의 어려움을 알게 되어 서로 더 잘 돕습니다.','세 번째 이유는 무엇이었나요?','해 보면 어려움을 알게 되어 서로 더 잘 돕는다','한 사람에게 일이 몰리지 않는다','반장이 되면 칭찬을 많이 받는다','셋째 이유를 물었어요. 번호를 붙여 들으면 기억하기 쉬워요.'),
+ mkF('저는 숙제를 줄이는 데 반대합니다. 숙제는 배운 것을 다시 꺼내 보는 시간이 됩니다. 물론 너무 많으면 쉬지 못하는 건 맞습니다. 그래서 양을 줄이기보다 하루 30분 안에 끝나도록 맞추자고 제안합니다.','상대가 인정한 점은 무엇이었나요?','숙제가 너무 많으면 쉬지 못한다','숙제는 배운 것을 다시 꺼내 보게 한다','숙제는 30분이면 충분하다','"물론 ~는 맞습니다"가 인정한 부분이에요. 인정한 말을 들으면 우군 만들기에 쓸 수 있어요.',1),
+ mkF('체험학습 장소로 과학관을 추천합니다. 직접 만져 보는 전시가 많아 교과서 내용을 눈으로 확인할 수 있습니다. 또 비가 와도 실내라서 일정이 바뀌지 않습니다. 놀이공원보다 비용도 적게 듭니다.','상대가 말하지 않은 이유는 무엇인가요?','친구들이 가장 많이 원한다','비가 와도 일정이 바뀌지 않는다','비용이 적게 든다','많이 원한다는 말은 없었어요. 말하지 않은 것을 덧붙이지 않고 들은 것만 메모해요.',1),
+ mkF('저는 학교 앞 도로 속도를 더 낮춰야 한다고 생각합니다. 속도가 낮으면 차가 멈추는 거리가 짧아집니다. 실제로 지난달 신문에 속도를 낮춘 지역에서 사고가 줄었다는 기사가 있었습니다.','상대가 댄 출처는 무엇이었나요?','지난달 신문 기사','경찰관 아저씨의 말','학교 안내문','출처는 "지난달 신문 기사"였어요. 출처가 있었는지도 메모해요.',1),
+ mkF('저는 시험 점수를 반 전체에 공개하는 데 반대합니다. 첫째, 점수가 낮은 친구는 창피함을 느낄 수 있습니다. 둘째, 친구끼리 비교하게 되어 사이가 나빠질 수 있습니다. 상대는 공부 의욕이 생긴다고 하겠지만, 의욕은 자기 점수만 봐도 생깁니다.','상대가 미리 받아친 반대 의견은 무엇이었나요?','공개하면 공부 의욕이 생긴다','점수가 낮으면 창피하다','친구끼리 사이가 나빠진다','"상대는 ~하겠지만"으로 미리 받아친 부분이에요. 상급자는 이런 말까지 메모해요.',1),
+ mkF('우리 동네 공원에 반려견 놀이터를 만들자는 데 찬성합니다. 개들이 목줄 없이 뛸 곳이 생기면 산책로에서 갑자기 달려드는 일이 줄어듭니다. 그리고 견주들이 한곳에 모이면 배변 봉투 관리도 쉬워집니다.','첫 번째 이유는 무엇이었나요?','산책로에서 개가 달려드는 일이 줄어든다','배변 봉투 관리가 쉬워진다','개들이 마음껏 뛰어서 더 건강해지고 덜 짖게 된다','첫째 이유는 산책로 안전이었어요. 건강 이야기는 하지 않았어요.',1),
+ mkF('저는 우리 집 주말 게임 시간을 두 시간으로 정하자고 제안합니다. 평일에는 숙제 때문에 못 하니 주말에 몰아서 하면 기다리는 재미가 있습니다. 대신 두 시간이 지나면 스스로 끄겠다고 약속하겠습니다.','상대가 하겠다고 약속한 것은 무엇이었나요?','두 시간이 지나면 스스로 끄기','평일에는 숙제를 먼저 하기','게임 아이템을 사지 않기','약속은 "스스로 끄기"였어요. 상대의 약속을 들으면 합의안을 만들 때 쓸 수 있어요.'),
+ mkF('저는 형제가 방을 따로 쓰는 게 좋다고 생각합니다. 혼자만의 공간이 있으면 숙제에 집중하기 쉽습니다. 그리고 잠드는 시간이 달라도 서로 방해하지 않습니다.','상대의 주장은 무엇이었나요?','형제는 방을 따로 쓰는 게 좋다','형제는 같은 방을 쓰는 게 좋다','숙제는 거실에서 하는 게 좋다','주장은 첫 문장에 있었어요. 결론을 먼저 메모하고 이유를 그 밑에 적어요.')]};
+
+/* L4 새 주장일까 */
+const NEWC={title:'새 주장일까?',how:'반박 시간에는 이미 한 말을 더 키우거나 상대 말을 겨냥해요. 반박 시간에 처음 꺼내는 새 이유는 반칙이에요.',
+ show:f=>`<div class="topic quote" style="text-align:left"><small class="note">처음에 내가 한 말</small><br>“${esc(f.a)}”<br><br><small class="note">상대가 한 말</small><br>“${esc(f.o)}”<br><br><small class="note">반박 시간에 내가 한 말</small><br><b>“${esc(f.t)}”</b></div>`,
+ opts:[['hit','상대 말을 겨냥했어요'],['ext','내가 한 말을 키웠어요'],['new','새 주장이에요 (반박 땐 반칙)']],
+ items:[
+ {a:'게임은 하루 30분만 해야 해. 오래 하면 눈이 아프거든.',o:'스스로 조절할 수 있으니 시간을 정하지 말자.',t:'스스로 조절한다고 했지만 우리 반 친구 절반은 시간을 넘긴다고 했어.',k:'hit',b:'상대의 "스스로 조절" 이유를 직접 겨냥했어요.'},
+ {a:'게임은 하루 30분만 해야 해. 오래 하면 눈이 아프거든.',o:'스스로 조절할 수 있으니 시간을 정하지 말자.',t:'눈이 아프다고 했잖아. 보건 선생님도 화면을 오래 보면 눈이 뻑뻑해진다고 하셨어.',k:'ext',b:'처음 이유(눈)에 출처를 붙여 키웠어요.'},
+ {a:'게임은 하루 30분만 해야 해. 오래 하면 눈이 아프거든.',o:'스스로 조절할 수 있으니 시간을 정하지 말자.',t:'그리고 게임은 돈도 많이 들어.',k:'new',b:'처음에 없던 이유(돈)를 반박 때 새로 꺼냈어요.'},
+ {a:'쉬는 시간은 20분이 되어야 해. 10분은 화장실 가기도 빠듯해.',o:'쉬는 시간이 길면 하교가 늦어져.',t:'늘어나는 건 하루 몇 분이라 하교가 크게 늦어지지 않아.',k:'hit',b:'상대가 걱정한 "하교 시간"을 직접 겨냥했어요.'},
+ {a:'쉬는 시간은 20분이 되어야 해. 10분은 화장실 가기도 빠듯해.',o:'쉬는 시간이 길면 하교가 늦어져.',t:'게다가 쉬는 시간이 길면 친구와 사이도 좋아져.',k:'new',b:'친구 사이 이야기는 처음에 없던 새 이유예요.'},
+ {a:'교실에 화분을 두자. 돌보면서 책임감이 생기거든.',o:'화분은 금방 시들어서 쓰레기만 돼.',t:'당번을 정해 물을 주면 시들지 않고, 그게 바로 책임감 연습이야.',k:'ext',b:'처음 이유(책임감)를 상대 걱정과 이어 더 키웠어요.'},
+ {a:'반장은 돌아가며 맡자. 여러 사람이 말해 볼 기회가 생기니까.',o:'잘하는 사람이 계속하는 게 반에 좋아.',t:'처음엔 서툴러도 해 보면 실력이 는다는 게 내 첫 이유였어. 기회가 있어야 늘어.',k:'ext',b:'"기회"라는 처음 이유를 다시 키웠어요.'},
+ {a:'반장은 돌아가며 맡자. 여러 사람이 말해 볼 기회가 생기니까.',o:'잘하는 사람이 계속하는 게 반에 좋아.',t:'잘하는 사람이 계속하면, 그 사람만 앞에 서고 나머지는 배울 기회가 없어.',k:'hit',b:'상대의 "잘하는 사람이 계속" 주장을 겨냥했어요.'},
+ {h:1,a:'휴대폰은 수업 시간에만 걷자. 하교 때는 연락이 필요하니까.',o:'하루 종일 걷어야 쉬는 시간에도 친구랑 놀아.',t:'쉬는 시간에 놀게 하려면 쉬는 시간 규칙을 따로 정하면 돼. 연락 문제는 하루 종일 걷으면 해결이 안 돼.',k:'hit',b:'상대 이유(쉬는 시간)에 직접 답하면서 내 이유로 돌아왔어요.'},
+ {h:1,a:'휴대폰은 수업 시간에만 걷자. 하교 때는 연락이 필요하니까.',o:'하루 종일 걷어야 쉬는 시간에도 친구랑 놀아.',t:'그리고 휴대폰으로 사진을 찍어서 숙제를 할 수도 있어.',k:'new',b:'사진 숙제는 처음에 없던 새 이유예요. 반박 시간엔 쓰면 안 돼요.'},
+ {h:1,a:'시험 점수 공개에 반대해. 낮은 친구가 창피할 수 있어.',o:'공개하면 다들 공부를 더 열심히 해.',t:'열심히 하게 만들려면 각자 자기 점수 변화만 보여 주면 돼. 창피함 없이도 의욕은 생겨.',k:'hit',b:'상대의 "의욕" 이유를 겨냥해 다른 방법을 보여 줬어요.'},
+ {h:1,a:'시험 점수 공개에 반대해. 낮은 친구가 창피할 수 있어.',o:'공개하면 다들 공부를 더 열심히 해.',t:'창피함은 생각보다 오래 가. 어떤 친구는 그 일로 발표를 피하게 됐다고 했어.',k:'ext',b:'처음 이유(창피함)를 예를 들어 더 키웠어요.'}]};
+
+/* L5 입장 뒤집기 · 준비 입론 */
+const FLIP={name:'입장 뒤집기',how:'한 주제로 찬성을 먼저 말하고, 바로 반대를 말한 뒤 "그럼 같이"로 마무리해요. 두 쪽 모두 진지하게!',think:20,speak:70,
+ topic:()=>pickT(),hints:[[0,'찬성: 맞아, 왜냐하면…'],[25,'반대: 아니야, 왜냐하면…'],[52,'그럼 같이: 둘 다 생각하면…']],
+ checks:['찬성 쪽 이유를 말했다','반대 쪽 이유를 말했다','두 쪽 모두 진지하게 말했다 (놀리지 않았다)','"그럼 같이"로 마무리했다']};
+const PREP={name:'준비 입론',how:'1분 30초 생각하고, 1분 30초 동안 입론을 말해요. 결론 → 이유 두 가지 → 예 → 상대가 할 말에 미리 답하기 → 다시 결론.',think:90,speak:90,
+ topic:()=>fresh('prep',TOPICS_H),hints:[[0,'결론: 저는 ~라고 생각해요'],[10,'이유는 두 가지예요. 첫째…'],[35,'둘째… 예를 들면…'],[58,'상대는 ~라고 하겠지만…'],[78,'그래서 다시 결론']],
+ checks:['결론을 먼저 말했다','이유 두 개를 첫째, 둘째로 말했다','예를 하나 들었다','상대가 할 말에 미리 답했다','결론으로 끝냈다']};
+
+/* L6 상대 편 먼저 세우기 · 합의안 고르기 */
+const STL={name:'상대 편 먼저 세우기',how:'상대 생각을 상대보다 더 그럴듯하게 먼저 말해 줘요. 그다음 인정 → 내 생각 → 그럼 같이. 상대가 "맞아, 내 말이 그거야" 할 만큼!',think:20,speak:60,
+ topic:()=>fresh('ally',OPPO),show:t=>`<div class="topic">상대: "${esc(t)}"<div class="note" style="margin-top:6px">예) 네 말이 맞을 수 있는 이유는, 주말까지 참았으니 마음껏 쉬고 싶은 거잖아. 그건 정말 중요해. 그런데 나는 다음 날 피곤할까 걱정돼. 그럼 같이 3시간으로 정하고 중간에 쉬는 건 어때?</div></div>`,
+ hints:[[0,'상대 편: 네 말이 맞을 수 있는 이유는…'],[20,'인정: 그 점은 정말 중요해'],[34,'내 생각: 그런데 나는…'],[47,'그럼 같이: …은 어때?']],
+ checks:['상대 이유를 상대보다 더 그럴듯하게 말했다','맞는 점을 분명히 인정했다','내 생각과 이유를 말했다','둘 다 받아들일 안을 냈다']};
+const CONS={title:'합의안 고르기',how:'두 사람 의견을 읽고, 두 사람이 모두 "그거 좋다"고 할 만한 안을 골라요. 한쪽만 이기거나 대충 넘어가는 안은 합의가 아니에요.',
+ show:f=>`<div class="topic quote" style="text-align:left">${esc(f.t)}</div><ol class="log" style="margin-top:12px"><li><span>가</span>${esc(f.x)}</li><li><span>나</span>${esc(f.y)}</li><li><span>다</span>${esc(f.z)}</li></ol>`,
+ opts:[['a','가'],['b','나'],['c','다']],items:[
+ ['형: 주말에 게임 3시간 하고 싶어. 엄마: 눈이 걱정이야.','1시간 하고 쉬기를 세 번 나눠서 하기','형이 원하니까 이번 주말엔 형 말대로 3시간을 내리 하기','게임 이야기는 꺼내지 않기','형이 원하는 시간과 엄마의 걱정(눈)을 둘 다 살렸어요. 한쪽 편만 드는 안과 미루는 안은 합의가 아니에요.'],
+ ['성준: 저녁에 치킨! 현준: 피자 먹고 싶어.','이번 주엔 치킨, 다음 주엔 피자로 둘이 순서를 정해서 번갈아 먹기','더 크게 조르는 사람이 먹고 싶은 걸로 정하기로 하기','둘이 다투니까 오늘은 아무것도 시키지 않고 밥 먹기','순서를 정하면 둘 다 원하는 걸 먹어요. 조르기는 반칙이고, 아무것도 안 하면 둘 다 손해예요.'],
+ ['나: 방학 숙제 하루에 몰아서 할래. 아빠: 매일 조금씩 해야지.','첫 주에 반을 하고, 나머지는 매일 조금씩 하기','아빠 말이 맞으니 내 생각은 접고 매일 조금씩만 하기','숙제 이야기는 개학 전날 하기','내가 원하는 "몰아서"와 아빠의 "매일"을 섞은 안이에요.'],
+ ['동생: 거실 TV로 만화 보고 싶어. 형: 거실에서 숙제할래.','형은 방에서 숙제하고, 끝나면 같이 만화 보기','동생에게 무조건 양보하기','자꾸 싸우니까 거실 TV를 아예 치워 버리기로 하기','두 사람이 원하는 걸 장소와 순서로 나눴어요.'],
+ ['친구 A: 모둠 발표는 포스터로 하자. 친구 B: 영상으로 하자.','포스터를 함께 만들고, 그 포스터를 보여 주는 짧은 영상도 같이 찍어서 발표하기','가위바위보로 진 사람이 자기 의견을 포기하기로 하기','우리끼리 못 정하니 선생님께 정해 달라고 하고 의견은 안 내기','두 의견의 좋은 점을 모두 살린 제3의 안이에요.'],
+ ['나: 강아지 키우고 싶어. 엄마: 돌볼 시간이 없어.','한 달 동안 산책 당번을 맡아 보고 다시 이야기하기','엄마가 반대하니까 몰래 친구 강아지를 데려와 키워 보기','강아지 이야기는 그만하기','내 바람을 지키면서 엄마의 걱정(돌봄)을 직접 시험해 보는 안이에요.'],
+ {h:1,t:'반 회의: 체험학습을 놀이공원으로 하자는 쪽과 과학관으로 하자는 쪽이 반반이에요.',c:'오전엔 과학관, 오후엔 가까운 공원에서 놀기',w1:'다수결로 정하기',w2:'의견이 반반으로 갈리니 올해는 체험학습을 쉬기로 하기',b:'배움과 놀이라는 두 쪽의 바람을 모두 담았어요. 다수결도 방법이지만 반쪽은 실망해요.'},
+ {h:1,t:'형: 방을 따로 쓰고 싶어. 동생: 혼자 자면 무서워.',c:'방은 따로 쓰고, 무서운 날엔 문을 열어 두기로 약속하기',w1:'형이 나이가 많으니 형 마음대로 방을 따로 쓰고 동생은 참기',w2:'둘 다 거실에서 자기',b:'형의 공간과 동생의 무서움을 둘 다 챙겼어요. 엉뚱한 안은 둘 다 원하지 않아요.'},
+ {h:1,t:'학급 회의: 휴대폰을 하루 종일 걷자 vs 수업 시간에만 걷자.',c:'수업 시간엔 걷고, 쉬는 시간엔 꺼내되 게임은 하지 않기',w1:'목소리 큰 쪽으로 정하기',w2:'규칙을 정하면 다툼이 생기니 각자 알아서 하고 규칙은 만들지 않기',b:'연락이 필요하다는 쪽과 놀이가 방해된다는 쪽의 걱정을 모두 다뤘어요.'},
+ {h:1,t:'가족 여행: 아빠는 산, 엄마는 바다, 아이들은 놀이공원을 원해요.',c:'바다 근처 숙소에 묵으면서 하루는 가까운 산을 산책하고, 마지막 날은 놀이공원에 가기',w1:'여행비를 내는 사람이 아빠니까 아빠가 원하는 산으로만 다녀오기',w2:'세 사람 의견이 다 달라 다툼이 생길 테니 이번엔 여행을 가지 않기',b:'세 쪽의 바람을 날짜로 나눠 담았어요.'},
+ {h:1,t:'친구 A: 축구하자. 친구 B: 축구는 못해서 싫어.',c:'B도 할 수 있게 패스 놀이를 먼저 하고 이어서 경기하기',w1:'축구가 싫으면 B는 옆에서 구경만 하고 A는 다른 친구들과 경기하기',w2:'그냥 집에 가기',b:'A의 축구와 B의 걱정(실력)을 같이 풀었어요. 한 사람을 빼는 건 합의가 아니에요.'},
+ {h:1,t:'우리 반: 청소를 매일 다 같이 하자 vs 당번만 하자.',c:'당번이 돌아가며 하고, 금요일엔 다 같이 10분 대청소',w1:'매일 다 같이 하기',w2:'정하기 어려우니 선생님이 화내시기 전까지는 아무도 청소하지 않기',b:'매일의 부담은 줄이고 함께하는 시간도 남겼어요.'}
+ ].map(a=>Array.isArray(a)?mk3(...a):mk3(a.t,a.c,a.w1,a.w2,a.b,1))};
+
+/* 승급 시험 L3~L6 (모두 마지막에 부모 확인) */
+const LVN=['말씨앗','말새싹','말나무','말열매','말숲','우군 메이커'];const iga=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172&&c%28?'이':'가'};
+const pgate=(ok,no)=>{const a=3+Math.floor(Math.random()*7),b=3+Math.floor(Math.random()*7);
+ app.innerHTML=`<section class="band"><h2>부모님 확인</h2><p class="how">승급은 부모님이 들어 보고 정해요. 끝까지 들으셨으면 아래 계산을 풀어 주세요. ${a} × ${b} = ?</p>
+ <div class="recard"><label>답<input id="pgg" inputmode="numeric" autocomplete="off"></label></div>
+ <div class="row"><button class="btn" data-a="ok">확인했어요 · 승급</button></div><div class="row"><button class="btn ghost" data-a="no">부모님 없이 다음에 할게요</button></div></section>`;
+ H={ok:()=>{if(+document.getElementById('pgg').value===a*b)ok();else toast('다시 한 번 계산해 주세요')},no}};
+function lvTest(lv,rounds){
+ let i=0;const res=[],tag=`L${lv} 승급 시험`;
+ const next=okk=>{res.push(okk);i++;if(i<rounds.length)go();else fin()};
+ const go=()=>{const r=rounds[i],t=`${tag} ${i+1}/${rounds.length}`;
+  if(r.mc)mcq({...r.mc,title:`${t} · ${r.mc.title}`},c=>next(c===3),3);
+  else speakDrill({...r.o,name:`${t} · ${r.o.name}`,how:`체크를 모두 받으면 이번 라운드 통과! ${r.o.how}`},n=>next(n===r.o.checks.length))};
+ const fin=()=>{const p=P(),pass=res.filter(Boolean).length,won=pass===rounds.length,F='passed'+lv;
+  const show=(ok,skip)=>{if(ok)p[F]=true;award(ok?3:1,tag);save();const nx=lv<6?`L${lv+1} ${LVN[lv]}`:'';
+   app.innerHTML=`<section class="band center">${ok?confetti():''}<div class="stars">${'★'.repeat(pass)}${'☆'.repeat(rounds.length-pass)}</div><h2>${ok?(lv<6?`승급 성공! ${nx}${iga(nx)} 되었어요`:'우군 메이커가 되었어요!'):skip?'모두 통과! 부모님 앞에서 한 번 더 보여 줘요':`${pass}/${rounds.length} 통과! 조금만 더 연습해요`}</h2>
+   <div class="mid">${seed(p.stars,p.passed)}</div><p>${ok?(lv<6?`새 연습이 열렸어요. 연습의 길에서 ${LVN[lv]} 단원을 찾아봐요.`:'이제 가족 토론에서 심판과 합의안 만들기를 맡아 봐요.'):'시험은 몇 번이든 볼 수 있어요.'}</p>
+   <div class="row"><button class="btn" data-a="menu">메뉴</button></div></section>`;H={menu}};
+  if(won)pgate(()=>show(true),()=>show(false,true));else show(false)};
+ go()}
+const TESTF={test:'passed',test2:'passed2',test3:'passed3',test4:'passed4',test5:'passed5',test6:'passed6'};
+DRILLS.splice(DRILLS.findIndex(d=>d.id==='foul'),0,
+ {id:'src',lv:3,name:'출처 따지기',sub:'믿을 만한 출처일까?',ex:'"기상청 예보에 따르면" → 믿을 만해요',run:()=>mcq(SRC)},
+ {id:'test3',lv:3,name:'L3 승급 시험',sub:'출처 3문제 · 근거 대기 · 받아치기 · 부모님 확인',ex:'출처 따지기 3문제 만점, 근거 대기와 반박 받아치기 체크 모두',run:()=>lvTest(3,[{mc:SRC},{o:EVD},{o:REB}])},
+ {id:'rbt',lv:4,name:'반론 4가지',sub:'사실·근거·연결·더 중요한 것',ex:'"비싸다는 건 값을 낮추자는 이유지 없애자는 이유는 아니야" → 연결',run:()=>mcq(RBT)},
+ {id:'flow',lv:4,name:'듣고 메모',sub:'상대 이유를 듣고 기억하기',ex:'"두 번째 이유는?" → 들은 대로 고르기',run:()=>mcq(FLOW)},
+ {id:'newc',lv:4,name:'새 주장일까?',sub:'반박 시간 규칙 알기',ex:'반박 때 처음 꺼낸 이유 → 새 주장(반칙)',run:()=>mcq(NEWC)},
+ {id:'test4',lv:4,name:'L4 승급 시험',sub:'반론 3문제 · 듣고 메모 3문제 · 받아치기 · 부모님 확인',ex:'반론 4가지와 듣고 메모 만점, 반박 받아치기 체크 모두',run:()=>lvTest(4,[{mc:RBT},{mc:FLOW},{o:REB}])},
+ {id:'flip',lv:5,name:'입장 뒤집기',sub:'찬성 → 반대 → 그럼 같이',ex:'맞아, 왜냐하면… / 아니야, 왜냐하면… / 그럼 같이…',run:()=>speakDrill(FLIP)},
+ {id:'prep',lv:5,name:'준비 입론',sub:'1분 30초 준비, 1분 30초 입론',ex:'결론 → 이유 둘 → 예 → 상대 말에 미리 답 → 결론',run:()=>speakDrill(PREP)},
+ {id:'test5',lv:5,name:'L5 승급 시험',sub:'준비 입론 · 입장 뒤집기 · 부모님 확인',ex:'두 가지 모두 체크를 다 받기',run:()=>lvTest(5,[{o:PREP},{o:FLIP}])},
+ {id:'stl',lv:6,name:'상대 편 먼저 세우기',sub:'상대보다 더 그럴듯하게',ex:'네 말이 맞을 수 있는 이유는… 그 점은 중요해. 그런데… 그럼 같이…',run:()=>speakDrill(STL)},
+ {id:'cons',lv:6,name:'합의안 고르기',sub:'둘 다 좋다고 할 안 찾기',ex:'치킨 vs 피자 → 이번엔 치킨, 다음엔 피자',run:()=>mcq(CONS)},
+ {id:'test6',lv:6,name:'L6 승급 시험',sub:'합의안 3문제 · 상대 편 먼저 세우기 · 부모님 확인',ex:'합의안 만점, 상대 편 먼저 세우기 체크 모두',run:()=>lvTest(6,[{mc:CONS},{o:STL}])});
+Object.assign(DMETA,{src:['🔎'],test3:['🏵️'],rbt:['🎯'],flow:['📋'],newc:['🆕'],test4:['🎗️'],flip:['🔁'],prep:['⏱️'],test5:['🏆'],stl:['🤲'],cons:['🕊️'],test6:['👑']});
+Object.assign(INTRO,{
+ src:{why:'근거가 아무리 좋아도 어디서 왔는지 모르면 믿기 어려워요.',steps:['말을 읽어요','어디서 알았는지 찾아요','믿을 만한지 골라요'],demo:[['"누가 그랬는데…"',0],['누가인지 몰라요.',1],['그래서 출처가 아니에요.',2]]},
+ test3:{why:'근거와 출처를 갖춘 말하기를 보여 주면 L4로 올라가요.',steps:['출처 3문제','근거 대기','받아치기 + 부모님 확인']},
+ rbt:{why:'반론에도 방법이 있어요. 어디를 찌를지 알면 싸우지 않고 정확하게 말해요.',steps:['상대 말과 내 반론 읽기','어디를 찔렀는지 보기','4가지 중 고르기'],demo:[['"교복은 비싸니까 없애자."',0],['비싼 건 값을 낮출 이유지…',1],['→ 연결이 안 돼요!',2]]},
+ flow:{why:'상대 이유를 정확히 기억해야 그 이유에 답할 수 있어요.',steps:['상대 말 듣기','이유 개수 세기','질문에 답하기'],demo:[['"이유는 두 가지입니다."',0],['손가락 두 개!',1],['첫째, 둘째를 기억해요.',2]]},
+ newc:{why:'반박 시간에 새 이유를 꺼내면 상대가 답할 기회가 없어서 반칙이에요.',steps:['처음 한 말 보기','반박 때 한 말 보기','겨냥·키우기·새 주장 고르기']},
+ test4:{why:'상대 말을 듣고 정확히 반론하면 L5로 올라가요.',steps:['반론 3문제','듣고 메모 3문제','받아치기 + 부모님 확인']},
+ flip:{why:'양쪽을 다 말해 보면 상대 마음도 알고, 내 생각도 단단해져요.',steps:['찬성','반대','그럼 같이'],demo:[['맞아, 숙제는 복습이 돼.',0],['아니야, 너무 많으면 못 쉬어.',1],['그럼 같이 30분만 하자.',2]]},
+ prep:{why:'짧게 준비해서 짜임새 있게 말하는 힘이 실제 토론의 힘이에요.',steps:['결론과 이유 둘','예와 미리 답하기','다시 결론']},
+ test5:{why:'준비 입론과 양쪽 말하기를 보여 주면 L6로 올라가요.',steps:['준비 입론','입장 뒤집기','부모님 확인']},
+ stl:{why:'상대가 "맞아, 그거야" 하고 느끼면 그때부터 상대가 내 말을 들어요.',steps:['상대 편 세우기','인정하고 내 생각','그럼 같이'],demo:[['주말까지 참았으니 쉬고 싶은 거지?',0],['그건 중요해. 그런데…',1],['그럼 같이 3시간 어때?',2]]},
+ cons:{why:'좋은 합의는 한쪽이 지는 게 아니라 둘 다 얻는 거예요.',steps:['두 의견 읽기','각자 원하는 것 찾기','둘 다 얻는 안 고르기']},
+ test6:{why:'상대를 존중하며 함께 답을 찾는 우군 메이커가 되는 마지막 시험이에요.',steps:['합의안 3문제','상대 편 먼저 세우기','부모님 확인']}});
 
 DRILLS.forEach(d=>{const r=d.run;d.run=()=>{CURD=d.id;intro(d,r)}});
 home();tabsUpdate();
