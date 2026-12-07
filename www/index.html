@@ -937,7 +937,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v61 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v62 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1145,7 +1145,7 @@ function menu(){
  const locked=d=>!!lockWhy(p,d);
  const rec=recommend(p,locked,open);
  const card=d=>{const L=locked(d);return `<button class="dr${L?' lock':''}" data-a="go" data-id="${d.id}"${L?' aria-disabled="true"':''}><span class="ic" aria-hidden="true">${L?'🔒':DMETA[d.id][0]}</span><span class="tx"><b>${d.name}</b><span>${d.sub}</span><small class="ex">예) ${d.ex}</small></span></button>`};
- const secs=[['🗓️ 이달의 주제 · 한 달 준비',['mon'],''],['🎤 말하기 근육',['ele','two','grp'],''],['🧠 생각 근육',['gen','rea','evi','qmk','map','foul'],''],['🏅 승급 시험 · L1',['test'],''],['🤝 우군 만들기 · L2',['sum','rst','ally','test2'],'승급 시험을 통과하면 열려요'],['🌳 말나무 · L3',['reb','evd','src','test3'],'L2 승급 시험을 통과하면 열려요'],['🍎 말열매 · L4',['rbt','flow','newc','test4'],'L3 승급 시험을 통과하면 열려요'],['🌲 말숲 · L5',['flip','prep','test5'],'L4 승급 시험을 통과하면 열려요'],['🤝 우군 메이커 · L6',['stl','cons','test6'],'L5 승급 시험을 통과하면 열려요']];
+ const secs=[['🗓️ 이달의 주제 · 한 달 준비',['mon'],'L3 말나무가 되면 열려요'],['🎤 말하기 근육',['ele','two','grp'],''],['🧠 생각 근육',['gen','rea','evi','qmk','map','foul'],''],['🏅 승급 시험 · L1',['test'],''],['🤝 우군 만들기 · L2',['sum','rst','ally','test2'],'승급 시험을 통과하면 열려요'],['🌳 말나무 · L3',['reb','evd','src','test3'],'L2 승급 시험을 통과하면 열려요'],['🍎 말열매 · L4',['rbt','flow','newc','test4'],'L3 승급 시험을 통과하면 열려요'],['🌲 말숲 · L5',['flip','prep','test5'],'L4 승급 시험을 통과하면 열려요'],['🤝 우군 메이커 · L6',['stl','cons','test6'],'L5 승급 시험을 통과하면 열려요']];
  app.innerHTML=`<section class="band" data-tab="menu">${seg('solo')}
  <div class="me"><div>${seed(p.stars,p.passed)}</div><div><h2>${esc(kreal(p.name))}의 화분</h2>
  <p>${(()=>{const L=LVL(p);return L<0?'우군 메이커! 모든 레벨을 통과했어요.':L===0?(open?'승급 시험이 열렸어요!':`승급 시험까지 별 ${GOAL-p.stars}개`):`지금은 ${LV(p)}예요. L${L+1} 승급 시험에 도전해 봐요!`})()}</p>
@@ -2022,10 +2022,10 @@ const dayp=p=>{if(!S.d7){S.d7=1;S.players.forEach(x=>{x.dayN=7});save()}if(!S.d2
 let CURD=null;
 const doneToday=p=>{const k=dayKey(Date.now()),st=[];p.log.forEach(l=>{if(l.d&&dayKey(l.d)===k&&!st.includes(l.drill))st.push(l.drill)});return st};
 const planOf=p=>{const k=dayKey(Date.now()),n=dayp(p);
- if(p.plan&&p.plan.k===k&&p.plan.n===n&&Array.isArray(p.plan.ids)&&p.plan.ids[0]==='mon')return p.plan;
+ if(p.plan&&p.plan.k===k&&p.plan.n===n&&Array.isArray(p.plan.ids)&&p.plan.m===!!p.passed2)return p.plan;
  const dt=doneToday(p),all=UNITS.flatMap(u=>u.ids).filter(id=>!TESTF[id]).map(id=>DRILLS.find(x=>x.id===id)).filter(d=>d&&!lockWhy(p,d));
  const first=all.filter(d=>dt.includes(d.name)),rest=all.filter(d=>!dt.includes(d.name)),fresh=rest.filter(d=>!(lastTs(p,d)>0)),old=rest.filter(d=>lastTs(p,d)>0).sort((a,b)=>lastTs(p,a)-lastTs(p,b));
- p.plan={k,n,ids:['mon',...[...first,...fresh,...old].filter(d=>d.id!=='mon').slice(0,Math.max(0,n-1)).map(d=>d.id)]};save();return p.plan};
+ const mo=!!p.passed2,rest2=[...first,...fresh,...old].filter(d=>d.id!=='mon');p.plan={k,n,m:mo,ids:mo?['mon',...rest2.slice(0,Math.max(0,n-1)).map(d=>d.id)]:rest2.slice(0,n).map(d=>d.id)};save();return p.plan};
 const todayList=p=>{const pl=planOf(p),dt=doneToday(p);return pl.ids.map(id=>{const d=DRILLS.find(x=>x.id===id);return {id,d,done:dt.includes(d.name)}})};
 const todayN=p=>todayList(p).filter(x=>x.done).length;
 const prevDrill=()=>{if(!CURD)return null;const p=P(),pl=planOf(p),i=pl.ids.indexOf(CURD);return i>0?DRILLS.find(x=>x.id===pl.ids[i-1]):null};
@@ -2451,7 +2451,7 @@ function homeOne(){
  </div>
 
  <div class="h6-quick">
-  <button data-a="mon"><span aria-hidden="true">🗓️</span><b>이달의 주제</b><small>${esc(mt.t)}<br>${monSub()}</small></button>
+  <button data-a="mon"><span aria-hidden="true">🗓️</span><b>이달의 주제</b><small>${esc(mt.t)}<br>${p.passed2?monSub():'L3부터 한 달 준비가 열려요'}</small></button>
   <button data-a="menu2"><span aria-hidden="true">🧭</span><b>다른 연습</b><small>혼자 · 함께 · 토론 경기</small></button>
  </div>
  <p class="h6-week">이번 주 ${wd}일 연습 · 별 ${ws}개</p>
@@ -2508,7 +2508,7 @@ function monthDrill(){
   hints:[[0,`결론: 저는 ${my}합니다`],[10,'이유는 두 가지예요. 첫째…'],[35,'둘째… 예를 들면…'],[58,'상대는 ~라고 하겠지만…'],[78,'그래서 다시 결론']],
   checks:['결론을 먼저 말했다','이유 두 개를 번호로 말했다','예나 출처를 댔다','상대 말에 미리 답했다','결론으로 끝냈다']},fin)};
 }
-DRILLS.unshift({id:'mon',lv:0,name:'이달의 주제',get sub(){return monSub()},ex:'한 달 동안 한 주제로 준비해서 마지막 주에 토론 경기',run:()=>monthDrill()});
+DRILLS.unshift({id:'mon',lv:3,name:'이달의 주제',get sub(){return monSub()},ex:'한 달 동안 한 주제로 준비해서 마지막 주에 토론 경기',run:()=>monthDrill()});
 DMETA.mon=['🗓️'];
 INTRO.mon={why:'한 주제를 한 달 동안 준비하면 근거가 쌓이고 말이 단단해져요. 마지막 주에 준비한 걸로 토론 경기를 해요.',steps:['근거 모으기','입론 다듬기','받아치기 → 경기']};
 
