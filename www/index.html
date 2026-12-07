@@ -665,7 +665,7 @@ body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left
 .x9strip li.now{opacity:1;border-color:var(--ic);transform:scale(1.06);box-shadow:0 3px 10px color-mix(in srgb,var(--ic) 30%,transparent)}
 .x9strip .x9n{width:22px;height:22px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.x9strip li.now{transform:none}}
-</style>
+.btn.spk{background:var(--sun);color:#3a2300;box-shadow:0 4px 0 #c97800}</style>
 </head>
 <body>
 <main id="app"></main>
@@ -830,7 +830,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v51 · 2026-12-05';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v52 · 2026-12-05';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1556,9 +1556,11 @@ function qmake(){
   <div class="recard"><label>내 질문 (말로만 했으면 비워 둬도 돼요)<input id="qq" maxlength="60" style="width:100%;margin:6px 0 0"></label></div>
   <div class="opts">${TY.map(t=>`<button class="opt" data-a="add" data-t="${t[0]}"><b>${t[2]}</b>으로 담기<br><span class="note">${t[3]}</span></button>`).join('')}</div>
   <ol class="log">${qs.map(q=>`<li><span>${TY.find(t=>t[0]===q.t)[1]}</span>${esc(q.q)}</li>`).join('')}</ol>
-  <div class="row"><button class="btn ghost" data-a="sw">다른 이야기</button><button class="btn" data-a="dn">끝내기 (${qs.length}개)</button></div></section>`;
+  <div class="row"><button class="btn ghost" data-a="sw">다른 이야기</button><button class="btn" data-a="dn">끝내기 (${qs.length}개)</button></div>
+  <div class="row"><button class="btn spk" data-a="spk">🗣️ 앞에서 말로 했어요 → 넘어가기</button></div></section>`;
   H={menu,sw:()=>{sc=pick(SCN);draw()},
    add:b=>{const v=document.getElementById('qq').value.trim();qs.push({q:v||'(말로 한 질문)',t:b.dataset.t});sfx('ok');draw()},
+   spk:()=>{const k=qs.length?qs.length:1;qs.forEach(q=>S.fam.qlog.push({d:Date.now(),name:P().name,q:q.q,t:q.t}));S.fam.qlog=S.fam.qlog.slice(-120);save();toast('말로 한 질문, 잘했어요!');const n=qs.length?(1+(qs.some(q=>q.t==='r')?1:0)+(qs.some(q=>q.t==='h')?1:0)):2;result(n,'질문 만들기',qmake)},
    dn:()=>{
     if(qs.length<2){toast(`질문을 ${2-qs.length}개 더 담아요 (말로 했으면 종류만 눌러도 돼요)`);return}
     const has=t=>qs.some(q=>q.t===t),n=1+(has('r')?1:0)+(has('h')?1:0);
