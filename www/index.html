@@ -73,6 +73,19 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .note{color:var(--mut);font-size:14px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;text-align:center;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.show{opacity:1}
+.hz-me{display:flex;align-items:center;gap:12px;margin:14px 4px 10px}.hz-ico{font-size:40px;width:60px;height:60px;display:grid;place-items:center;background:rgba(255,255,255,.18);border-radius:20px;flex:none}
+.hz-me small{display:block;font-size:13px;opacity:.85}.hz-me b{display:block;font-size:24px;line-height:1.2}.hz-me span:not(.hz-ico){display:block;font-size:14px;opacity:.92;word-break:keep-all}
+.hz-next{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 6px;padding:14px;border:0;border-radius:20px;background:var(--c,#0E7490);color:#fff;text-align:left;font:inherit;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.hz-next .ic{font-size:30px;width:48px;height:48px;display:grid;place-items:center;background:rgba(255,255,255,.2);border-radius:14px;flex:none}.hz-next small{display:block;font-size:12px;opacity:.9}.hz-next b{display:block;font-size:19px}.hz-next em{display:block;font-style:normal;font-size:13px;opacity:.9}.hz-next .hz-pl{margin-left:auto;font-size:20px;flex:none}.hz-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.25);font-size:11px;font-style:normal}.hz-test{display:block;width:100%;margin:0 0 12px;padding:12px;border:0;border-radius:16px;background:var(--sun);color:#3a2300;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.hz-done{margin:14px 0 6px;padding:14px;border-radius:18px;background:var(--tint);text-align:center;font-weight:700}
+.hz-list summary{cursor:pointer;color:var(--mut);font-size:14px;padding:8px 2px;list-style:none}.hz-list summary::before{content:'▸ '}.hz-list[open] summary::before{content:'▾ '}.hz-list .tdl{margin:4px 0 10px}
+.hz-ch{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;padding:0}.hz-ch li{display:flex;gap:4px;align-items:center;padding:6px 10px;border-radius:999px;background:var(--tint);font-size:13px;opacity:.75}.hz-ch li.dn{opacity:1;background:light-dark(#dcfce7,#14361f);font-weight:700}.hz-ch li.ts{border:2px dashed var(--line)}.hz-ch li.ts.op{border-color:var(--sun);opacity:1}
+.hz-lv{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:4px}.hz-lv li{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;opacity:.55}.hz-lv li.dn{opacity:.85}.hz-lv li.cu{opacity:1;background:var(--tint);outline:2px solid var(--c,#0E7490)}
+.hz-lv .hz-n{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:var(--tint);font-size:20px;flex:none}.hz-lv li.dn .hz-n{background:light-dark(#dcfce7,#14361f);font-weight:800}.hz-lv b{display:block;font-size:15px}.hz-lv small{display:block;font-size:12px;color:var(--mut);word-break:keep-all}.hz-lv em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;white-space:nowrap}
+.hz-mon{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-align:left;font:inherit;cursor:pointer}.hz-mon>span:first-child{font-size:26px}.hz-mon small{display:block;font-size:12px;color:var(--mut)}.hz-mon b{display:block;font-size:15px;word-break:keep-all}.hz-mon i{margin-left:auto;font-style:normal}
+.pk2{display:grid;grid-template-columns:1fr;gap:0}.alb.pro h3{color:#047857}.alb.con h3{color:#B45309}.mlist{padding-left:0;list-style:none}.mlist button{display:block;width:100%;text-align:left;padding:8px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;border-radius:10px}.mlist button[aria-current]{background:var(--tint);font-weight:700}
+.hz .hx-card+.hx-card{margin-top:14px}
+
 #upd{position:fixed;top:0;left:0;right:0;z-index:70;display:none;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 body.hastabs #upd.on{display:flex}#upd span{flex:1}#upd button{min-height:40px;padding:0 14px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
 body.hasupd.hastabs #app{padding-top:64px}#upd .ug{background:#FFC857;color:#2b2100}#upd .un{background:transparent;color:inherit;opacity:.8}
@@ -690,7 +703,7 @@ S.players.forEach(p=>{if(typeof p.passed2!=='boolean')p.passed2=false;if(!Array.
 if(!['auto','light','dark'].includes(S.theme))S.theme='auto';const applyTheme=()=>{const r=document.documentElement;if(S.theme==='auto'){r.removeAttribute('data-theme');r.style.colorScheme='light dark'}else{r.dataset.theme=S.theme;r.style.colorScheme=S.theme}try{let m=document.querySelector('meta[name=color-scheme]');if(!m){m=document.createElement('meta');m.name='color-scheme';document.head.appendChild(m)}m.content=S.theme==='auto'?'light dark':S.theme}catch(e){}};applyTheme();
 if(!S.fam)S.fam={promise:null,talks:0};
 if(!Array.isArray(S.fam.tours))S.fam.tours=[];if(!Array.isArray(S.fam.refl))S.fam.refl=[];if(!S.fam.reflN)S.fam.reflN=0;
-['votes','qlog','assess','maps'].forEach(k=>{if(!Array.isArray(S.fam[k]))S.fam[k]=[]});if(S.fam.vote===undefined)S.fam.vote=null;
+['votes','qlog','assess','maps','matches'].forEach(k=>{if(!Array.isArray(S.fam[k]))S.fam[k]=[]});if(S.fam.vote===undefined)S.fam.vote=null;
 {const RN={'첫째':'Ryan','둘째':'Jayden'},rn=o=>{if(Array.isArray(o))o.forEach((v,i)=>{if(typeof v==='string'&&RN[v])o[i]=RN[v];else rn(v)});else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{const v=o[k];if(typeof v==='string'&&RN[v])o[k]=RN[v];else rn(v)})};rn(S.players);rn(S.fam)}
 /* ===== v46: 기기끼리 기록 맞추기 (Supabase · 가족 코드) — 이 화면이 외부 접속을 막으면 조용히 건너뜀 ===== */
 const SBU='https://fmesbxtrtwlzwdotedwv.supabase.co/rest/v1/rpc/',SBK='sb_publishable_TNZOLPzlrFvAWbHLFdlDvg_Bxj5AXxA',SK='malssiat-sync';
@@ -705,7 +718,7 @@ const mergeP=(a,b)=>{const o=Object.assign({},b,a);o.stars=Math.max(a.stars||0,b
  o.dn=Object.assign({},b.dn);Object.keys(a.dn||{}).forEach(k=>{o.dn[k]=Math.max(a.dn[k]||0,(b.dn||{})[k]||0)});
  const ds=new Map();[...(b.ds||[]),...(a.ds||[])].forEach(x=>{const q=ds.get(x.d);if(!q||x.n>q.n)ds.set(x.d,x)});o.ds=[...ds.values()].slice(-120);
  if(b.sw&&(!a.sw||(b.sw.tot||0)>(a.sw.tot||0)))o.sw=b.sw;return o};
-const mergeF=(a,b)=>{const o=Object.assign({},b,a);['tours','refl','votes','qlog','assess','maps'].forEach(k=>{o[k]=uni(a[k],b[k])});o.talks=Math.max(a.talks||0,b.talks||0);o.reflN=Math.max(a.reflN||0,b.reflN||0);o.promise=a.promise||b.promise||null;if(o.vote==null)o.vote=b.vote==null?null:b.vote;return o};
+const mergeF=(a,b)=>{const o=Object.assign({},b,a);['tours','refl','votes','qlog','assess','maps','matches'].forEach(k=>{o[k]=uni(a[k],b[k])});o.talks=Math.max(a.talks||0,b.talks||0);o.reflN=Math.max(a.reflN||0,b.reflN||0);o.promise=a.promise||b.promise||null;if(o.vote==null)o.vote=b.vote==null?null:b.vote;return o};
 const mergeS=(a,b)=>({players:a.players.map((p,i)=>b.players&&b.players[i]?mergeP(p,b.players[i]):p),fam:mergeF(a.fam||{},b.fam||{})});
 const snap=()=>JSON.parse(jx({players:S.players,fam:S.fam}));
 const applyS=m=>{if(!m||!Array.isArray(m.players)||m.players.length<2)return;S.players=m.players;S.fam=m.fam||S.fam;S.players.forEach(p=>{p.dn=(p.dn&&typeof p.dn==='object')?p.dn:{};if(!Array.isArray(p.log))p.log=[]});['votes','qlog','assess','maps','tours','refl'].forEach(k=>{if(!Array.isArray(S.fam[k]))S.fam[k]=[]});if(S.cur>=S.players.length)S.cur=0;try{localStorage.setItem(KEY,jx(S))}catch(e){}};
@@ -863,7 +876,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v56 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v57 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -915,40 +928,7 @@ function pathHome(o){
 }
 
 /* ===== 처음 화면(기본): 오늘의 연습 하나만 ===== */
-function homeOne(){
- stop();armed=false;popId=null;
- const p=P(),w=weekInfo(),q=quests(),qd=q.filter(x=>x[2]).length,total=S.players.reduce((a,x)=>a+x.stars,0),open=p.stars>=GOAL||p.passed;
- const all=UNITS.flatMap(u=>u.ids.map(id=>DRILLS.find(x=>x.id===id)));
- const doneOf=d=>TESTF[d.id]?tDone(p,d):lastTs(p,d)>0;
- const A=dayAnim(p),list=todayList(p),nextI=list.findIndex(x=>!x.done);
- const L0=LVL(p),li=L0<0?5:L0,need=Math.max(0,GOAL-p.stars);
- const uL=UNITS.filter(u=>u.n==='L'+(li+1)).flatMap(u=>u.ids).filter(id=>!TESTF[id]).map(id=>DRILLS.find(x=>x.id===id)),uLd=uL.filter(doneOf).length;
- const lvP=L0<0?100:li===0?Math.min(1,p.stars/GOAL)*100:uL.length?uLd/uL.length*100:0;
- const lvTxt=L0<0?'우군 메이커가 되었어요!':li===0?(open?'승급 시험을 볼 수 있어요':`승급 시험까지 별 ${need}개`):(uLd>=uL.length?`L${li+1} 승급 시험에 도전해 봐요`:`L${li+1} 승급 시험까지 ${uL.length-uLd}단계`);
- const STG=[['L1','말씨앗','🌱'],['L2','말새싹','🌿'],['L3','말나무','🌳'],['L4','말열매','🍎'],['L5','말숲','🌲'],['L6','우군','🤝']];
- const curU=UNITS.findIndex(u=>u.ids.some(id=>{const d=DRILLS.find(x=>x.id===id);return !lockWhy(p,d)&&!doneOf(d)}));
- const cu=curU<0?UNITS.length-1:curU;
- const kid=(x,i)=>`<button class="hx-k k${i}" data-a="sel" data-i="${i}" aria-pressed="${i===S.cur}"><b>${esc(kreal(x.name))}</b>${knick(x.name)?`<small>${esc(knick(x.name))}</small>`:''}${i===S.cur?'<i aria-hidden="true">✓</i>':''}</button>`;
- const dots=Array.from({length:A.n},(_,i)=>`<i class="${i<A.t?'d':''}${i<A.t&&i>=A.prev?' nw':''}" style="--k:${Math.max(0,i-A.prev)}"></i>`).join('');
- const rows=list.map((x,i)=>{const L=lockWhy(p,x.d),cur=i===nextI;
-  return `<li><button class="tr${x.done?' dn':''}${cur?' cu':''}" data-a="go" data-id="${x.id}" aria-label="${i+1}번 ${x.d.name}, ${x.done?'했어요':cur?'지금 할 차례':'아직'}"><span class="tn" aria-hidden="true">${x.done?'✓':DMETA[x.id][0]}</span><span class="tt"><b>${x.d.name}</b><small>${x.d.sub}</small></span><span class="tg">${x.done?'다시':cur?'시작':'›'}</span></button></li>`}).join('');
- app.innerHTML=`<section class="pth one" data-tab="home" data-view="pth" style="--c:${UNITS[cu].c};--cd:${UNITS[cu].d}">
- <div class="hx"><div class="hx-top"><div class="hx-kids" role="group" aria-label="누가 연습할까요">${S.players.map(kid).join('')}</div><span class="hx-star" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
- <p class="hx-who k${S.cur}"><span aria-hidden="true">${seed(p.stars,p.passed)}</span><b>${esc(kreal(p.name))}</b><span class="ui">의 연습</span>${knick(p.name)?` <small>(${esc(knick(p.name))})</small>`:''}</p>
- <ol class="lvt six" aria-label="레벨 지도">${STG.map((g,i)=>`<li class="${i<li||L0<0?'dn':i===li?'cu':''}"><span class="lvi" aria-hidden="true">${i<li?'✓':g[2]}</span><b>${g[0]}</b><small>${g[1]}</small></li>`).join('<li class="lvl" aria-hidden="true"></li>')}</ol>
- <div class="hx-bar" role="img" aria-label="${STG[li][0]} 진행 ${Math.round(lvP)}%"><u style="width:${Math.max(4,lvP)}%"></u></div><p class="hx-need">${STG[li][0]} ${STG[li][1]} · ${lvTxt}</p></div>
- <div class="hx-card"><div class="td-h"><b>오늘 할 것</b><span>${Math.min(A.t,A.n)}/${A.n}</span></div>
- <div class="gg${A.done?' full':''}${A.fin?' fin':''}" role="img" aria-label="오늘 ${Math.min(A.t,A.n)}/${A.n}개 했어요">${dots}<em aria-hidden="true">${A.done?'🏆':'🎁'}</em>${A.fin?confS():''}</div>
- <ul class="tdl">${rows}</ul>${A.done&&!A.ok?'<button class="hx-go" data-a="dayc">부모님께 보여 주기</button>':A.ok?`<p class="dk2">오늘 하루치 도장 완료 ✓ · 도장 ${p.ds.length}개</p>`:''}</div>
- <div class="hx-card jn"><div class="td-h"><b>내 연습 길</b><button class="lk" data-a="path">전체 보기 ›</button></div>
- <ol class="jul">${UNITS.map((u,i)=>{const ds=u.ids.map(id=>DRILLS.find(x=>x.id===id)),dn=ds.filter(doneOf).length,L=lockWhy(p,ds[0]);return `<li class="${i===cu?'cu':''}${L&&i>cu?' lk':''}${dn===ds.length?' dn':''}" style="--c:${u.c}"><span class="ju">${u.n}</span><span class="jt"><b>${u.t}</b><small>${dn===ds.length?'다 했어요 ✓':i===cu?`지금 여기 · ${dn}/${ds.length}`:i<cu?`${dn}/${ds.length}`:'앞으로'}</small></span><i><u style="width:${dn/ds.length*100}%"></u></i></li>`}).join('')}</ol></div>
- <div class="hx-list"><button class="hx-r" data-a="menu2"><span>다른 연습 고르기<small>혼자 · 함께 · 연습의 길</small></span><i aria-hidden="true">›</i></button></div>
- <p class="hx-q">${qd===3?'이번 주 퀘스트를 모두 끝냈어요':`이번 주 퀘스트 ${qd}/3`}${w.n?` · ${w.n}주 연속`:''}</p></section>`;
- H={dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');homeOne()},
-  go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=lockWhy(p,d);if(L){toast(L);return}d.run()},
-  menu2:()=>menu(),path:()=>pathHome(),lob:()=>{S.hv='lob';save();sfx('ok');home()},par:parent,
-  snd:()=>{S.sound=S.sound===false;save();if(S.sound)sfx('ok');homeOne()}};
-}
+/* homeOne은 v57에서 새로 정의 */
 const seg=m=>`<div class="seg" role="group" aria-label="연습 방식">${[['solo','🧍 혼자'],['tog','👨‍👩‍👦 함께'],['path','🛤️ 연습의 길']].map(([k,t])=>`<button type="button" data-a="sgo" data-m="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>`;
 const sgo=b=>{sfx('ok');({solo:()=>menu(),tog:()=>together(),path:()=>pathHome()})[b.dataset.m]()};
 const home0=o=>{CURD=null;return S.hv==='lob'?lobby(o):homeOne(o)};
@@ -1404,6 +1384,8 @@ function together(){
  stop();armed=false;
  app.innerHTML=`<section class="band" data-tab="menu">${seg('tog')}<h2>함께 모드</h2><p class="how">폰을 식탁 가운데 두고 아이 둘과 어른이 같이 해요. 한 사람이 화면을 눌러 주세요.</p>
  <div class="drills">${[
+ ['mt','토론 경기','찬성·반대 입론 → 반박 → 그럼 같이 (L5)','끼어들기 ✋ · 출처? · 심판 카드'],
+ ['mp','이달의 토론 주제',monthT().t,'배경 · 찬반 근거 카드 · 생각할 질문'],
  ['pr','약속 만들기',S.fam.promise?'우리가 만든 약속 보기':'말하기 약속을 같이 골라요','"끝까지 듣기"는 초록, "비웃기"는 빨강'],
  ['tk','생각 문장 토크','맞아 · 아니야 · 잘 모르겠어를 동시에','"게임은 평일에도 해도 된다" → 맞아/아니야 → 왜?'],
  ['sw','입장 바꿔 말하기',(S.fam.swaps&&S.fam.swaps.length)?`지금까지 ${S.fam.swaps.length}번 했어요`:'상대 입장을 상대보다 잘 말해 봐요','"네 생각은 ~지? 그럼 같이 ~할까?"'],
@@ -1422,7 +1404,7 @@ function together(){
  <li><b>기다리기:</b> 질문 뒤에 3초 기다려요. 어른도 가끔 "듣고 보니 생각이 바뀌었어"를 보여 주세요.</li>
  <li><b>엉뚱해도 먼저 환영하기:</b> 이상한 의견이 나와도 먼저 "재밌네, 왜?"로 받아 주세요.</li>
  </ul></details></section>`;
- H={home,sgo,sw:swapTalk,pr:()=>S.fam.promise?poster():sortRules(),tk:talkMenu,rf:reflect,vt:ripen,sp:split,bk:backExp,tn:tourney,as:assess,al:album};
+ H={home,sgo,mt:()=>debateMatch(),mp:()=>topicPack(),sw:swapTalk,pr:()=>S.fam.promise?poster():sortRules(),tk:talkMenu,rf:reflect,vt:ripen,sp:split,bk:backExp,tn:tourney,as:assess,al:album};
 }
 
 function sortRules(){
@@ -2266,6 +2248,144 @@ Object.assign(INTRO,{
  stl:{why:'상대가 "맞아, 그거야" 하고 느끼면 그때부터 상대가 내 말을 들어요.',steps:['상대 편 세우기','인정하고 내 생각','그럼 같이'],demo:[['주말까지 참았으니 쉬고 싶은 거지?',0],['그건 중요해. 그런데…',1],['그럼 같이 3시간 어때?',2]]},
  cons:{why:'좋은 합의는 한쪽이 지는 게 아니라 둘 다 얻는 거예요.',steps:['두 의견 읽기','각자 원하는 것 찾기','둘 다 얻는 안 고르기']},
  test6:{why:'상대를 존중하며 함께 답을 찾는 우군 메이커가 되는 마지막 시험이에요.',steps:['합의안 3문제','상대 편 먼저 세우기','부모님 확인']}});
+
+
+/* ===== v57: 월별 토론 주제 자료 ===== */
+const MONTHS=[
+ {t:'초등학생에게 숙제가 꼭 필요하다',bg:['숙제는 학교에서 배운 것을 집에서 다시 해 보는 공부예요.','숙제를 줄이거나 없앤 학교도 있고, 그대로 두는 학교도 있어요.'],pro:['배운 것을 다시 꺼내 보면 더 오래 기억해요.','스스로 시간을 정해 공부하는 습관이 생겨요.','부모님이 내가 무엇을 배우는지 알 수 있어요.'],con:['숙제가 많으면 쉬고 놀 시간이 줄어요.','집에서 도와줄 사람이 없는 친구는 불리해요.','억지로 하면 공부가 더 싫어질 수 있어요.'],q:['"숙제가 있다"와 "숙제가 많다"는 같은 문제일까?','어떤 숙제라면 양쪽 모두 괜찮다고 할까?']},
+ {t:'반려동물을 키우려면 자격 시험이 필요하다',bg:['반려동물을 키우는 집이 많아졌어요.','버려지는 동물을 줄이려고 교육을 받게 하자는 의견이 있어요.'],pro:['먹이·병·산책을 미리 알면 동물이 덜 아파요.','키우기 전에 한 번 더 생각해서 쉽게 버리지 않아요.','이웃에게 피해를 주는 일을 줄일 수 있어요.'],con:['시험이 어려우면 좋은 주인도 못 키울 수 있어요.','시험 비용과 시간이 부담이 돼요.','시험보다 키우면서 배우는 게 더 많을 수 있어요.'],q:['시험 대신 교육만 받게 하면 어떨까?','누가 시험을 만들고 채점해야 할까?']},
+ {t:'숙제와 공부에 AI를 써도 된다',bg:['AI에게 물어보면 바로 답이나 설명을 들을 수 있어요.','AI가 틀린 답을 그럴듯하게 말할 때도 있어요.'],pro:['모르는 것을 바로 물어볼 수 있어 공부가 빨라요.','설명을 여러 번, 쉬운 말로 다시 들을 수 있어요.','앞으로 AI를 잘 쓰는 것도 중요한 실력이에요.'],con:['답만 베끼면 내 실력이 늘지 않아요.','틀린 내용을 믿을 수 있어요.','선생님이 내 진짜 실력을 알기 어려워요.'],q:['"답을 받기"와 "설명을 듣기"는 어떻게 다를까?','AI를 쓸 때 꼭 지킬 규칙 하나를 정한다면?']},
+ {t:'동물원은 없어져야 한다',bg:['동물원에서는 여러 나라의 동물을 가까이 볼 수 있어요.','좁은 곳에 사는 동물이 힘들어한다는 걱정도 있어요.'],pro:['동물은 넓은 자연에서 사는 게 더 자연스러워요.','갇혀 있으면 같은 행동을 반복하는 등 스트레스를 받을 수 있어요.','영상과 책으로도 동물을 배울 수 있어요.'],con:['멸종 위기 동물을 보호하고 번식시키는 일을 해요.','직접 보면 동물을 아끼는 마음이 생겨요.','다친 동물을 치료하고 돌보는 곳이기도 해요.'],q:['동물이 지내기 좋은 동물원은 어떤 모습일까?','"없애기"와 "바꾸기" 중 무엇이 나을까?']},
+ {t:'어린이 스마트폰 사용 시간은 부모가 정해야 한다',bg:['스마트폰으로 공부도 하고 게임도 하고 친구와 연락도 해요.','얼마나 쓸지를 누가 정할지로 집마다 다툼이 생겨요.'],pro:['어린이는 시간 조절이 아직 어려울 수 있어요.','잠과 눈 건강을 지킬 수 있어요.','가족이 같이 보내는 시간이 늘어요.'],con:['스스로 정해 봐야 조절하는 힘이 자라요.','부모가 정하면 몰래 쓰게 될 수 있어요.','공부에 필요한 사용까지 막힐 수 있어요.'],q:['함께 정한다면 어떤 순서로 정할까?','약속을 어겼을 때는 어떻게 하면 좋을까?']},
+ {t:'운동선수에게는 재능보다 노력이 중요하다',bg:['타고난 몸과 감각을 재능이라고 해요.','매일 연습하는 것을 노력이라고 해요.'],pro:['재능이 있어도 연습하지 않으면 실력이 늘지 않아요.','꾸준히 연습해서 늦게 꽃핀 선수도 있어요.','노력은 내가 정할 수 있지만 재능은 정할 수 없어요.'],con:['키나 체격처럼 노력으로 바꾸기 어려운 것도 있어요.','같은 연습을 해도 실력이 느는 속도가 달라요.','재능을 일찍 알아보면 맞는 종목을 고를 수 있어요.'],q:['"재능"과 "노력" 말고 중요한 것이 또 있을까?','리틀야구 친구들을 보면 어떤 생각이 들어?']},
+ {t:'여름방학을 지금보다 늘려야 한다',bg:['여름방학은 보통 한 달 정도예요.','방학이 길면 좋지만 학기 수업이 빡빡해질 수 있어요.'],pro:['더운 날 쉬면서 가족과 여행하거나 체험할 수 있어요.','몸과 마음이 충분히 쉬면 2학기에 힘이 나요.','하고 싶은 공부나 취미에 오래 집중할 수 있어요.'],con:['배운 것을 잊어버리기 쉬워요.','맞벌이 가정은 아이를 돌보기 어려워요.','학기 중 수업이 늘어 더 힘들어질 수 있어요.'],q:['방학을 늘린다면 겨울방학은 어떻게 할까?','방학 동안 꼭 지킬 것 하나는?']},
+ {t:'급식에서 먹기 싫은 반찬은 안 받아도 된다',bg:['급식은 영양을 생각해서 여러 반찬이 나와요.','먹기 싫은 반찬을 받아서 남기면 음식이 버려져요.'],pro:['안 먹을 반찬을 안 받으면 버리는 음식이 줄어요.','억지로 먹으면 급식 시간이 싫어져요.','알레르기나 입맛은 사람마다 달라요.'],con:['골고루 먹어야 몸이 튼튼해져요.','조금씩 먹어 보면 싫던 음식도 좋아질 수 있어요.','다들 안 받으면 영양사 선생님이 메뉴를 짜기 어려워요.'],q:['"한 입만 받기"는 좋은 방법일까?','싫어하는 반찬을 맛있게 만드는 방법은?']},
+ {t:'교실에서 휴대폰은 아침에 걷어야 한다',bg:['휴대폰은 연락할 때 필요하지만 수업 중 알림이 울리기도 해요.','학교마다 휴대폰 규칙이 달라요.'],pro:['수업과 쉬는 시간에 친구와 더 많이 이야기해요.','알림 때문에 집중이 깨지지 않아요.','휴대폰을 잃어버리거나 다툼이 생기는 일이 줄어요.'],con:['급한 일이 있을 때 연락하기 어려워요.','스스로 조절하는 연습을 할 기회가 없어요.','공부에 쓸 수 있는 앱도 못 써요.'],q:['급한 연락은 어떻게 해결할 수 있을까?','"걷기" 말고 다른 규칙은 없을까?']},
+ {t:'학급 회장은 돌아가며 맡아야 한다',bg:['보통 회장은 선거로 한 명을 뽑아요.','여러 사람이 해 보자는 의견도 있어요.'],pro:['많은 친구가 앞에서 말하고 이끌어 볼 수 있어요.','한 사람에게 일이 몰리지 않아요.','해 보면 회장의 어려움을 알아서 서로 더 도와요.'],con:['하고 싶지 않은 친구도 해야 해요.','자주 바뀌면 반 일이 이어지지 않아요.','선거로 뽑으면 친구들의 뜻이 담겨요.'],q:['선거와 돌아가며 하기를 섞을 수 있을까?','좋은 회장의 조건 하나는?']},
+ {t:'무인 가게가 늘어나는 것은 좋은 일이다',bg:['직원 없이 손님이 스스로 계산하는 가게가 늘고 있어요.','편리하다는 의견과 걱정된다는 의견이 함께 있어요.'],pro:['밤늦게나 이른 아침에도 물건을 살 수 있어요.','가게 주인이 운영 비용을 아낄 수 있어요.','기다리지 않고 빨리 살 수 있어요.'],con:['일자리가 줄어들 수 있어요.','계산을 안 하고 가져가는 일이 생길 수 있어요.','기계 사용이 어려운 사람은 불편해요.'],q:['무인 가게에서 꼭 지켜야 할 약속은?','어른과 아이 모두 편한 무인 가게는 어떤 모습일까?']},
+ {t:'게임 시간은 아이 스스로 정해야 한다',bg:['게임은 재미있고 친구와 함께할 수 있어요.','오래 하면 잠이나 숙제에 영향을 줄 수 있어요.'],pro:['스스로 정하면 약속을 더 잘 지켜요.','내 하루 계획을 세우는 연습이 돼요.','게임의 좋은 점(친구, 스트레스 풀기)도 챙길 수 있어요.'],con:['재미있는 일은 멈추기가 어려워요.','잠과 숙제 시간이 줄 수 있어요.','처음에는 어른과 같이 정하는 게 더 쉬워요.'],q:['내가 정하고 부모님이 확인한다면 어떨까?','"시간" 말고 "언제" 할지도 정해야 할까?']}];
+const monthT=()=>MONTHS[new Date().getMonth()];
+function topicPack(i,back){
+ stop();i=i===undefined?new Date().getMonth():i;const m=MONTHS[i],cur=i===new Date().getMonth();back=back||together;
+ app.innerHTML=`<section class="band"><button class="back" data-a="bk">← 돌아가기</button><h2>${cur?'이달의':(i+1)+'월'} 토론 주제</h2>
+ <div class="topic">${esc(m.t)}</div>
+ <div class="alb"><h3>알아 두기</h3><ul>${m.bg.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="pk2"><div class="alb pro"><h3>찬성 근거 카드</h3><ol>${m.pro.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+ <div class="alb con"><h3>반대 근거 카드</h3><ol>${m.con.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>
+ <div class="alb"><h3>생각해 볼 질문</h3><ul>${m.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="note">근거 카드는 출발점이에요. 내 경험이나 기사에서 예와 출처를 하나 더 찾아 붙여 봐요.</p></div>
+ <div class="row"><button class="btn ghost" data-a="solo">혼자 준비 입론 연습</button><button class="btn" data-a="mt">이 주제로 토론 경기</button></div>
+ <details class="guide"><summary>다른 달 주제 보기</summary><ol class="mlist">${MONTHS.map((x,k)=>`<li><button data-a="pm" data-i="${k}"${k===i?' aria-current="true"':''}>${k+1}월 · ${esc(x.t)}</button></li>`).join('')}</ol></details></section>`;
+ H={bk:back,mt:()=>debateMatch(m.t),pm:b=>topicPack(+b.dataset.i,back),solo:()=>speakDrill({...PREP,topic:()=>m.t})};
+}
+
+/* ===== v57: L5 토론 경기 (입론 2 + 반박 2 + 그럼 같이, 끼어들기·근거 카드·심판 카드) ===== */
+if(!Array.isArray(S.fam.matches))S.fam.matches=[];
+function debateMatch(topic0){
+ stop();armed=false;const nm=S.players.map(p=>kreal(p.name));let topic=topic0||monthT().t,pro=0,prepS=180;
+ const setup=()=>{
+  app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>토론 경기</h2>
+  <p class="how">찬성과 반대가 입론 → 반박 → "그럼 같이" 순서로 말해요. 어른은 심판이에요. 이기는 것보다 결정타 한 줄과 합의 한 문장이 목표예요.</p>
+  <div class="topic">${esc(topic)}</div>
+  <div class="sides"><div><small>찬성</small><b>${esc(nm[pro])}</b></div><div><small>반대</small><b>${esc(nm[1-pro])}</b></div></div>
+  <div class="row"><button class="btn ghost" data-a="sw">편 바꾸기</button><button class="btn ghost" data-a="nt">다른 주제</button><button class="btn ghost" data-a="pk">근거 카드 보기</button></div>
+  <details class="guide"><summary>경기 규칙</summary><ul>
+  <li>입론 1분씩, 반박 45초씩, 마지막에 둘이 "그럼 같이" 30초.</li>
+  <li><b>끼어들기:</b> 상대 입론 중 처음·마지막 10초가 아닐 때 "✋"를 눌러 15초 질문. 말하는 사람이 받거나 거절해요. 하나는 받아 주면 좋아요.</li>
+  <li><b>근거 카드:</b> 말이 끝난 뒤 "출처?" "예를 들면?"을 던지면 한 문장으로 답해요.</li>
+  <li><b>반박에서는 새 주장 금지.</b> 입론에서 한 말을 키우거나 상대 말을 겨냥해요.</li></ul></details>
+  <div class="row"><button class="btn" data-a="go">준비 ${prepS/60}분 시작</button></div></section>`;
+  H={tog:together,sw:()=>{pro=1-pro;setup()},nt:()=>{topic=pickT();setup()},pk:()=>{const k=MONTHS.findIndex(x=>x.t===topic);if(k<0){toast('이 주제는 근거 카드가 없어요. 둘이 이유를 먼저 적어 봐요');return}topicPack(k,setup)},go:prep};
+ };
+ const log={poi:[0,0],acc:[0,0],ask:0};
+ const prep=()=>count(prepS,'준비 시간',[[0,'종이에 결론과 이유 둘을 적어요'],[60,'예나 출처를 하나 붙여요'],[120,'상대가 할 말을 하나 예상해요']],`<div class="topic small">${esc(topic)}</div>`,()=>step(0));
+ const ST=[['찬성 입론',()=>pro,60,true,[[0,'결론: 저는 찬성합니다'],[8,'이유는 두 가지예요. 첫째…'],[30,'둘째… 예를 들면…'],[50,'그래서 다시 결론']]],
+  ['반대 입론',()=>1-pro,60,true,[[0,'결론: 저는 반대합니다'],[8,'이유는 두 가지예요. 첫째…'],[30,'둘째… 예를 들면…'],[50,'그래서 다시 결론']]],
+  ['반대 반박',()=>1-pro,45,false,[[0,'상대의 첫째 이유는 ~인데'],[15,'사실·근거·연결·더 중요한 것 중 하나로'],[32,'그래서 우리 쪽이 더 낫습니다']]],
+  ['찬성 반박',()=>pro,45,false,[[0,'상대의 첫째 이유는 ~인데'],[15,'사실·근거·연결·더 중요한 것 중 하나로'],[32,'그래서 우리 쪽이 더 낫습니다']]],
+  ['그럼 같이',()=>-1,30,false,[[0,'상대 말 중 맞는 점 하나'],[12,'그럼 같이 ~하면 어때?']]]];
+ const step=i=>{if(i>=ST.length)return judge();const [lab,who,sec,poi,hints]=ST[i],w=who(),spk=w<0?'둘이 함께':nm[w],opp=w<0?'':nm[1-w];
+  stop();let t=sec,paused=false,np=0;const C=2*Math.PI*88;
+  app.innerHTML=`<section class="band center"><h2>${lab} · ${esc(spk)}</h2><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" class="trk"/><circle id="arc" cx="100" cy="100" r="88" class="arc" stroke-dasharray="${C}" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg><b id="num" role="timer">${t}</b></div>
+  <p id="hint" class="hint" aria-live="polite">${hints[0][1]}</p>${i>=2&&i<4?'<p class="note">⚠️ 반박에서는 새 주장을 꺼내지 않아요.</p>':''}
+  <div class="row">${poi?`<button class="btn ghost" data-a="poi" disabled>✋ ${esc(opp)} 끼어들기</button>`:''}<button class="btn" data-a="dn">다 말했어요</button></div><p class="note">${i+1}/${ST.length} 차례</p></section>`;
+  const num=document.getElementById('num'),arc=document.getElementById('arc'),hint=document.getElementById('hint'),pb=app.querySelector('[data-a=poi]');
+  const done=()=>{stop();after(i)};
+  H={dn:done,poi:()=>{if(pb.disabled)return;paused=true;np++;log.poi[1-w]++;
+    const box=document.createElement('div');box.className='fb';box.innerHTML=`<b>✋ ${esc(opp)}의 끼어들기</b><span>${esc(spk)}, 받을까요? 받으면 ${esc(opp)}이(가) 15초 안에 질문해요.</span><div class="row"><button class="btn" data-a="pa">받을게요</button><button class="btn ghost" data-a="pr">이따가요</button></div>`;
+    app.querySelector('section').appendChild(box);
+    H.pa=()=>{log.acc[w]++;box.innerHTML=`<b id="pq">질문 15초</b><span>짧게 묻고, ${esc(spk)}은(는) 답한 뒤 하던 말로 돌아가요.</span><div class="row"><button class="btn" data-a="pz">다음으로</button></div>`;let q=15;const qt=setInterval(()=>{q--;const e=document.getElementById('pq');if(e)e.textContent=`질문 ${Math.max(q,0)}초`;if(q<=0)clearInterval(qt)},1000);H.pz=()=>{clearInterval(qt);box.remove();paused=false}};
+    H.pr=()=>{box.remove();paused=false}}};
+  timer=setInterval(()=>{if(paused)return;t--;num.textContent=Math.max(t,0);arc.style.strokeDashoffset=C*(1-Math.max(t,0)/sec);const el=sec-t;let h=hints[0][1];hints.forEach(([s,x])=>{if(el>=s)h=x});hint.textContent=h;
+   if(pb)pb.disabled=!(el>=10&&t>=10&&np<2);if(t<=0){stop();setTimeout(()=>after(i),500)}},1000);
+ };
+ const after=i=>{const [lab,who]=ST[i],w=who();if(w<0||i>=4)return step(i+1);
+  app.innerHTML=`<section class="band"><h2>${esc(lab)} 끝</h2><p class="how">${esc(nm[1-w])}은(는) 근거 카드를 하나 던질 수 있어요. ${esc(nm[w])}은(는) 한 문장으로 답해요. 모르면 "그건 더 알아볼게"도 좋은 답이에요.</p>
+  <div class="opts"><button class="opt" data-a="hk" data-q="출처는 어디야?">출처?</button><button class="opt" data-a="hk" data-q="예를 들면?">예를 들면?</button></div>
+  <div class="row"><button class="btn" data-a="nx">다음 차례</button></div></section>`;
+  H={hk:b=>{log.ask++;say(b.dataset.q);b.classList.add('good')},nx:()=>step(i+1)}};
+ const PR=['결론을 먼저 말했다','이유를 번호로 말했다','예나 출처를 댔다','상대 이유를 직접 겨냥했다','상대 말을 인정했다','끼어들기에 차분히 답했다'],IM=['결론을 먼저','예·출처 더하기','상대 말 겨냥하기','시간 지키기','목소리 크게·또박또박'];
+ const judge=()=>pgate(card,()=>{toast('심판은 어른이 맡아요. 결과는 저장하지 않았어요');together()});
+ const card=()=>{const pk=[new Set(),new Set()],im=[null,null];let ko=null,joint=false;
+  const draw=()=>{app.innerHTML=`<section class="band"><h2>심판 카드</h2><p class="how">어른이 골라요. 아이마다 칭찬 2개, 다음에 해 볼 것 1개.</p>
+   ${[pro,1-pro].map(k=>`<div class="recard"><b>${esc(nm[k])} (${k===pro?'찬성':'반대'})</b><p class="sec">칭찬 (2개까지)</p><div class="checks">${PR.map((c,j)=>`<button class="chk" data-a="pk" data-k="${k}" data-j="${j}" aria-pressed="${pk[k].has(j)}">${c}</button>`).join('')}</div><p class="sec">다음에 해 볼 것</p><div class="checks">${IM.map((c,j)=>`<button class="chk" data-a="im" data-k="${k}" data-j="${j}" aria-pressed="${im[k]===j}">${c}</button>`).join('')}</div></div>`).join('')}
+   <p class="sec">오늘의 결정타는 누구 말이었나요?</p><div class="checks">${[[pro,`${nm[pro]} (찬성)`],[1-pro,`${nm[1-pro]} (반대)`],[2,'둘 다 비슷했어요']].map(([v,t])=>`<button class="chk" data-a="ko" data-v="${v}" aria-pressed="${ko===v}">${esc(t)}</button>`).join('')}</div>
+   <div class="checks"><button class="chk" data-a="jt" aria-pressed="${joint}">🤝 둘이 "그럼 같이" 합의 한 문장을 만들었어요 (둘 다 +1)</button></div>
+   <div class="row"><button class="btn" data-a="ok">결과 보기</button></div></section>`;
+   H={pk:b=>{const k=+b.dataset.k,j=+b.dataset.j;if(pk[k].has(j))pk[k].delete(j);else if(pk[k].size<2)pk[k].add(j);else{toast('칭찬은 2개까지예요');return}draw()},
+    im:b=>{const k=+b.dataset.k,j=+b.dataset.j;im[k]=im[k]===j?null:j;draw()},ko:b=>{ko=+b.dataset.v;draw()},jt:()=>{joint=!joint;draw()},
+    ok:()=>{if(ko===null){toast('결정타를 하나 골라 주세요');return}
+     const st=[0,1].map(k=>1+pk[k].size+(joint?1:0));[0,1].forEach(k=>award(Math.min(3,st[k]),'토론 경기',S.players[k]));
+     S.fam.matches.push({d:Date.now(),topic,pro:nm[pro],con:nm[1-pro],ko:ko===2?'둘 다':nm[ko],joint,poi:log.poi.slice(),acc:log.acc.slice()});S.fam.matches=S.fam.matches.slice(-30);save();
+     app.innerHTML=`<section class="band center">${joint?confetti():''}<h2>${joint?'합의까지 해냈어요!':'경기 끝!'}</h2><div class="topic small">${esc(topic)}</div>
+     ${[0,1].map(k=>`<div class="fb"><b>${esc(nm[k])} · 별 ${Math.min(3,st[k])}개</b><span>칭찬: ${[...pk[k]].map(j=>PR[j]).join(', ')||'참여 자체가 좋았어요'}${im[k]!==null?`<br>다음엔: ${IM[im[k]]}`:''}</span></div>`).join('')}
+     <p class="note">결정타: ${esc(ko===2?'둘 다 비슷했어요':nm[ko])} · 끼어들기 ${log.poi[0]+log.poi[1]}번 · 근거 카드 ${log.ask}번</p>
+     <div class="row"><button class="btn ghost" data-a="tog">함께 모드</button><button class="btn" data-a="again">한 판 더</button></div></section>`;H={tog:together,again:()=>debateMatch(topic)}}}};
+  draw()};
+ setup();
+}
+TMETA.mt='⚔️';TMETA.mp='🗓️';
+
+/* ===== v57: 홈 — 지금 나는 어디, 다음은 무엇, 앞으로 어디까지 ===== */
+const LDESC=['결론부터, 이유와 함께 말하기','상대 말을 듣고 요약하고 인정하기','근거와 출처를 대며 받아치기','상대 이유를 듣고 정확히 반론하기','짧게 준비해 양쪽 다 말하기','상대 편을 세우고 함께 정하기'];
+const LICO=['🌱','🌿','🌳','🍎','🌲','🤝'];
+function homeOne(){
+ stop();armed=false;popId=null;
+ const p=P(),total=S.players.reduce((a,x)=>a+x.stars,0),open=p.stars>=GOAL||p.passed;
+ const doneOf=d=>TESTF[d.id]?tDone(p,d):lastTs(p,d)>0;
+ const A=dayAnim(p),list=todayList(p),nextI=list.findIndex(x=>!x.done),nx=nextI>=0?list[nextI]:null;
+ const L0=LVL(p),li=L0<0?5:L0,fin=L0<0;
+ const ds=UNITS.filter(u=>u.n==='L'+(li+1)).flatMap(u=>u.ids).map(id=>DRILLS.find(x=>x.id===id));
+ const prac=ds.filter(d=>!TESTF[d.id]),pd=prac.filter(doneOf).length,tst=ds.find(d=>TESTF[d.id]),tOpen=tst&&!lockWhy(p,tst)&&!tDone(p,tst)&&(li===0||pd>=prac.length);
+ const lvP=fin?100:li===0?Math.min(1,p.stars/GOAL)*100:(prac.length?pd/prac.length*100:0);
+ const goal=fin?'모든 레벨을 통과했어요! 이제 가족 토론에서 심판과 합의를 맡아 봐요.':li===0?(open?'승급 시험이 열렸어요. 부모님과 함께 도전해 봐요!':`별 ${GOAL-p.stars}개를 더 모으면 승급 시험이 열려요`):(pd>=prac.length?'연습을 다 해 봤어요. 승급 시험에 도전할 차례예요!':`이 레벨 연습 ${prac.length-pd}개를 더 해 보면 승급 시험이에요`);
+ const cw=wkOf(Date.now()),wl=p.log.filter(l=>l.d&&wkOf(l.d)===cw),wd=new Set(wl.map(l=>dayKey(l.d))).size,ws=wl.reduce((a,l)=>a+(l.n||0),0);
+ const kid=(x,i)=>`<button class="hx-k k${i}" data-a="sel" data-i="${i}" aria-pressed="${i===S.cur}"><b>${esc(kreal(x.name))}</b>${knick(x.name)?`<small>${esc(knick(x.name))}</small>`:''}${i===S.cur?'<i aria-hidden="true">✓</i>':''}</button>`;
+ const dots=Array.from({length:A.n},(_,i)=>`<i class="${i<A.t?'d':''}${i<A.t&&i>=A.prev?' nw':''}" style="--k:${Math.max(0,i-A.prev)}"></i>`).join('');
+ const rows=list.map((x,i)=>`<li><button class="tr${x.done?' dn':''}${i===nextI?' cu':''}" data-a="go" data-id="${x.id}"><span class="tn" aria-hidden="true">${x.done?'✓':DMETA[x.id][0]}</span><span class="tt"><b>${x.d.name}</b><small>${x.d.sub}</small></span><span class="tg">${x.done?'다시':'›'}</span></button></li>`).join('');
+ const chips=prac.map(d=>`<li class="${doneOf(d)?'dn':''}"><span aria-hidden="true">${doneOf(d)?'✓':DMETA[d.id][0]}</span>${d.name}</li>`).join('')+(tst?`<li class="ts${tDone(p,tst)?' dn':tOpen?' op':''}"><span aria-hidden="true">${tDone(p,tst)?'✓':tOpen?'🏁':'🔒'}</span>승급 시험</li>`:'');
+ const next=nx?`<button class="hz-next" data-a="go" data-id="${nx.id}"><span class="ic" aria-hidden="true">${DMETA[nx.id][0]}</span><span><small>다음 할 것 · 오늘 ${nextI+1}번째${(nx.d.lv||1)<li+1?'<i class="hz-tag">복습</i>':'<i class="hz-tag">이 레벨</i>'}</small><b>${nx.d.name}</b><em>${nx.d.sub}</em></span><span class="hz-pl" aria-hidden="true">▶</span></button>`
+  :A.ok?`<p class="hz-done">🎉 오늘 하루치 완료! 도장 ${p.ds.length}개</p>`:`<button class="hz-next" data-a="dayc"><span class="ic" aria-hidden="true">🙋</span><span><small>오늘 할 것을 다 했어요</small><b>부모님께 보여 주기</b><em>보여 주면 하루치 도장을 받아요</em></span><span class="hz-pl" aria-hidden="true">▶</span></button>`;
+ const mt=monthT();
+ app.innerHTML=`<section class="pth one hz" data-tab="home" data-view="pth" style="--c:${UNITS.find(u=>u.n==='L'+(li+1)).c}">
+ <div class="hx"><div class="hx-top"><div class="hx-kids" role="group" aria-label="누가 연습할까요">${S.players.map(kid).join('')}</div><span class="hx-star" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
+ <div class="hz-me"><span class="hz-ico" aria-hidden="true">${LICO[li]}</span><div><small>${esc(kreal(p.name))}의 지금 레벨</small><b>L${li+1} ${LVN0[li]}${fin?' ✓':''}</b><span>${LDESC[li]}</span></div></div>
+ <div class="hx-bar" role="img" aria-label="승급까지 ${Math.round(lvP)}%"><u style="width:${Math.max(4,lvP)}%"></u></div>
+ <p class="hx-need">${goal}</p></div>
+ <div class="hx-card"><div class="td-h"><b>오늘</b><span>${Math.min(A.t,A.n)}/${A.n}</span></div>
+ <div class="gg${A.done?' full':''}${A.fin?' fin':''}" role="img" aria-label="오늘 ${Math.min(A.t,A.n)}/${A.n}개 했어요">${dots}<em aria-hidden="true">${A.done?'🏆':'🎁'}</em>${A.fin?confS():''}</div>
+ ${next}
+ <details class="hz-list"><summary>오늘 목록 전체 보기</summary><ul class="tdl">${rows}</ul></details></div>
+ ${fin?'':`<div class="hx-card jn"><div class="td-h"><b>L${li+1} 승급까지</b><span>${li===0?`⭐ ${Math.min(p.stars,GOAL)}/${GOAL}`:`${pd}/${prac.length}`}</span></div>
+ <ul class="hz-ch">${chips}</ul>${tOpen?`<button class="hz-test" data-a="go" data-id="${tst.id}">🏁 승급 시험 보기 · 부모님과 함께</button>`:''}</div>`}
+ <div class="hx-card jn"><div class="td-h"><b>내 성장 길</b><button class="lk" data-a="path">연습 전체 보기 ›</button></div>
+ <ol class="hz-lv">${LVN0.map((n,i)=>{const st=fin||i<li?'dn':i===li?'cu':'';return `<li class="${st}"><span class="hz-n" aria-hidden="true">${st==='dn'?'✓':LICO[i]}</span><span><b>L${i+1} ${n}</b><small>${LDESC[i]}</small></span><em>${st==='dn'?'통과':st==='cu'?'지금 여기':''}</em></li>`}).join('')}</ol></div>
+ <div class="hx-card jn"><div class="td-h"><b>이번 주</b><span>${wd}일 연습 · 별 ${ws}개</span></div>
+ <button class="hz-mon" data-a="mon"><span aria-hidden="true">🗓️</span><span><small>이달의 토론 주제</small><b>${esc(mt.t)}</b></span><i aria-hidden="true">›</i></button></div>
+ <div class="hx-list"><button class="hx-r" data-a="menu2"><span>다른 연습 고르기<small>혼자 · 함께 · 연습의 길</small></span><i aria-hidden="true">›</i></button></div></section>`;
+ H={dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');homeOne()},
+  go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=lockWhy(p,d);if(L){toast(L);return}d.run()},
+  menu2:()=>menu(),path:()=>pathHome(),mon:()=>topicPack(undefined,home),par:parent};
+}
 
 DRILLS.forEach(d=>{const r=d.run;d.run=()=>{CURD=d.id;intro(d,r)}});
 home();tabsUpdate();
