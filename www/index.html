@@ -888,7 +888,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v58 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v59 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1969,7 +1969,7 @@ function tourney(){
 
 /* ===== 하루치: 하루에 정한 개수만큼 하면 부모님께 보여 주고 도장 받기 ===== */
 const dayKey=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
-const dayp=p=>{if(!S.d7){S.d7=1;S.players.forEach(x=>{x.dayN=7});save()}if(!Array.isArray(p.ds))p.ds=[];if(![2,3,4,5,6,7,8,10].includes(p.dayN))p.dayN=7;return p.dayN};
+const dayp=p=>{if(!S.d7){S.d7=1;S.players.forEach(x=>{x.dayN=7});save()}if(!S.d2){S.d2=1;S.players.forEach(x=>{x.dayN=2;x.plan=null});save()}if(!Array.isArray(p.ds))p.ds=[];if(![1,2,3,4,5,6,7,8,10].includes(p.dayN))p.dayN=2;return p.dayN};
 let CURD=null;
 const doneToday=p=>{const k=dayKey(Date.now()),st=[];p.log.forEach(l=>{if(l.d&&dayKey(l.d)===k&&!st.includes(l.drill))st.push(l.drill)});return st};
 const planOf=p=>{const k=dayKey(Date.now()),n=dayp(p);
@@ -2035,10 +2035,10 @@ function syncCard(){
 function parentOpen(){
  armed=false;const snd=S.sound!==false;
  app.innerHTML=`<section class="band"><button class="back" data-a="home">← 처음으로</button><h2>어른 전용</h2><p class="ver">${APP_VER}</p>
- <div class="alb"><h3>안내</h3><ul><li>하루 7개(어른 전용에서 바꿀 수 있어요), 15분 안팎이면 충분해요. 식탁 토크 전후에 해도 좋아요.</li> <li>아이가 소리 내어 말하고, 끝나면 부모님이 체크해 주세요. 체크 하나가 별 하나예요.</li> <li>말하는 중에는 고쳐 주지 말고, 체크 화면에서 하나만 짚어 주세요.</li> <li>별 15개를 모으면 승급 시험이 열려요. 3번 모두 체크 3개를 다 받으면 L2 말새싹으로 승급해요.</li> <li>L2가 되면 L2 승급 시험(요약하기·들었어·우군 만들기를 무작위 순서로 한 번씩)에 도전해요. 세 라운드를 모두 만점으로 통과하면 L3 말나무가 돼요.</li> <li>L3 말나무가 되면 반박 받아치기가 열려요. 상대의 반박을 듣고 "맞아 → 그런데"로 답하는 연습이에요.</li> <li>L3 근거 대기는 주장에 이유·예·출처를 붙이는 연습이에요. 말이 끝나면 어른이 "예를 들면?" "출처는?" 카드를 읽어 줘요. 아이를 이기려는 질문이 아니라 말을 더 단단하게 도와주는 질문이에요.</li> <li>이 화면에서는 마이크를 쓸 수 없어요. 승급 시험은 휴대폰 녹음 앱으로 녹음해 두면 나중에 비교하기 좋아요.</li></ul></div>
+ <div class="alb"><h3>안내</h3><ul><li>하루 2가지(어른 전용에서 바꿀 수 있어요), 5~10분이면 충분해요. 식탁 토크 전후에 해도 좋아요.</li> <li>아이가 소리 내어 말하고, 끝나면 부모님이 체크해 주세요. 체크 하나가 별 하나예요.</li> <li>말하는 중에는 고쳐 주지 말고, 체크 화면에서 하나만 짚어 주세요.</li> <li>별 15개를 모으면 승급 시험이 열려요. 3번 모두 체크 3개를 다 받으면 L2 말새싹으로 승급해요.</li> <li>L2가 되면 L2 승급 시험(요약하기·들었어·우군 만들기를 무작위 순서로 한 번씩)에 도전해요. 세 라운드를 모두 만점으로 통과하면 L3 말나무가 돼요.</li> <li>L3 말나무가 되면 반박 받아치기가 열려요. 상대의 반박을 듣고 "맞아 → 그런데"로 답하는 연습이에요.</li> <li>L3 근거 대기는 주장에 이유·예·출처를 붙이는 연습이에요. 말이 끝나면 어른이 "예를 들면?" "출처는?" 카드를 읽어 줘요. 아이를 이기려는 질문이 아니라 말을 더 단단하게 도와주는 질문이에요.</li> <li>이 화면에서는 마이크를 쓸 수 없어요. 승급 시험은 휴대폰 녹음 앱으로 녹음해 두면 나중에 비교하기 좋아요.</li></ul></div>
  <div class="alb"><h3>소리 효과</h3><p class="note">정답·별 받을 때 짧은 소리가 나요. 식탁에서는 꺼 두어도 돼요.</p><div class="row"><button class="btn ghost" data-a="sn">${snd?'🔊 켜짐 · 끄기':'🔇 꺼짐 · 켜기'}</button></div></div>
  <div class="alb"><h3>입장 바꿔 말하기 맞춤</h3><p class="note">아이마다 말하는 시간과 문장 틀(빈칸 힌트)을 정해요. 틀을 언제 숨길지는 어른이 정해요.</p>${S.players.map((p,i)=>{swp(p);return `<div class="recard"><b>${esc(p.name)}</b> <span class="note">연습 ${p.sw.tot}번 · 통과 ${p.sw.v}번</span><label>시간 <select id="sws${i}">${[30,40,50,60,75,90].map(v=>`<option value="${v}"${p.swc.sec===v?' selected':''}>${v}초</option>`).join('')}</select></label><label><input type="checkbox" id="swh${i}"${p.swc.hint?' checked':''}> 문장 틀 보이기</label></div>`}).join('')}<div class="row"><button class="btn ghost" data-a="swv">저장</button></div></div>
- <div class="alb"><h3>하루치 연습 개수</h3><p class="note">하루에 이만큼 하면 "부모님께 보여 주기"가 열려요. 아이마다 정해요.</p>${S.players.map((p,i)=>{dayp(p);return `<div class="recard"><b>${esc(p.name)}</b> <span class="note">하루치 도장 ${p.ds.length}개</span><label>하루 개수 <select id="dyn${i}">${[3,5,7,10].concat([2,4,6,8].includes(p.dayN)?[p.dayN]:[]).sort((a,b)=>a-b).map(v=>`<option value="${v}"${p.dayN===v?' selected':''}>${v}개</option>`).join('')}</select></label></div>`}).join('')}<div class="row"><button class="btn ghost" data-a="dyv">저장</button></div></div> 
+ <div class="alb"><h3>하루치 연습 개수</h3><p class="note">하루에 이만큼 하면 "부모님께 보여 주기"가 열려요. 아이마다 정해요.</p>${S.players.map((p,i)=>{dayp(p);return `<div class="recard"><b>${esc(p.name)}</b> <span class="note">하루치 도장 ${p.ds.length}개</span><label>하루 개수 <select id="dyn${i}">${[1,2,3,5,7].concat([4,6,8,10].includes(p.dayN)?[p.dayN]:[]).sort((a,b)=>a-b).map(v=>`<option value="${v}"${p.dayN===v?' selected':''}>${v}개</option>`).join('')}</select></label></div>`}).join('')}<div class="row"><button class="btn ghost" data-a="dyv">저장</button></div></div> 
  <div class="alb"><h3>문제 난이도</h3><p class="note">요약하기·반칙 벨·토론거리 판별·이유 평가·말하기 주제에서 어떤 문제를 낼지 아이마다 정해요. 쉬움은 저학년용, 도전은 5~6학년용, 섞어서는 둘 다 나와요.</p>${S.players.map((p,i)=>`<div class="recard"><b>${esc(kfull(p.name))}</b><label>난이도 <select id="dlv${i}">${[['low','쉬움'],['all','섞어서'],['high','도전']].map(([v,t])=>`<option value="${v}"${DLV(p)===v?' selected':''}>${t}</option>`).join('')}</select></label></div>`).join('')}<div class="row"><button class="btn ghost" data-a="dlv">저장</button></div></div>
  ${syncCard()}
  <div class="alb"><h3>백업·옮기기</h3><p class="note">기록은 이 기기의 이 브라우저에만 저장돼요. 아래 글을 복사해 두었다가 다른 기기에서 붙여 넣으면 옮길 수 있어요. 가져오면 지금 기록이 바뀌어요.</p>
