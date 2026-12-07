@@ -73,6 +73,54 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .note{color:var(--mut);font-size:14px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;text-align:center;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.show{opacity:1}
+.h6{--br:light-dark(#0E7490,#22a3c4);--brd:light-dark(#0B5C73,#7fd3e6);display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.h6-top{display:flex;align-items:center;gap:10px}
+.h6-kids{flex:1;display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--tint)}
+.h6-kid{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--mut);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.h6-kid b{font-size:17px}.h6-kid small{font-size:11px}
+.h6-kid[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(15,42,51,.14)}
+.h6-star{font-weight:800;font-size:16px;padding:10px 12px;border-radius:14px;background:var(--tint);white-space:nowrap}
+.h6-hero{background:var(--br);color:#fff;border-radius:24px;padding:18px 18px 12px}
+.h6-lv{display:flex;gap:14px;align-items:center}
+.h6-big{font-size:34px;width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.16)}
+.h6-lv small{font-size:12px;opacity:.8}.h6-lv b{display:block;font-size:24px;line-height:1.2}.h6-lv p{margin:2px 0 0;font-size:14px;opacity:.9;word-break:keep-all}
+.h6-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.22);margin:16px 0 8px;overflow:hidden}.h6-bar u{display:block;height:100%;border-radius:99px;background:var(--sun);transition:width .6s}
+.h6-goal{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.h6-goal button{border:0;border-radius:12px;background:var(--sun);color:#3a2300;font:inherit;font-weight:800;padding:8px 12px;cursor:pointer}
+.h6-path{margin-top:12px;border-top:1px solid rgba(255,255,255,.18)}
+.h6-path summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 0 2px;cursor:pointer}.h6-path summary::-webkit-details-marker{display:none}
+.h6-track{list-style:none;margin:0;padding:0;flex:1;display:flex;justify-content:space-between}
+.h6-track li{display:flex;flex-direction:column;align-items:center;gap:1px;opacity:.5}.h6-track li span{width:28px;height:28px;display:grid;place-items:center;border-radius:99px;background:rgba(255,255,255,.14);font-size:14px}
+.h6-track li small{font-size:10px}.h6-track li.dn,.h6-track li.cu{opacity:1}.h6-track li.dn span{background:rgba(255,255,255,.3);font-weight:800}.h6-track li.cu span{background:#fff;box-shadow:0 0 0 3px var(--sun)}
+.h6-more{font-size:12px;font-weight:700;white-space:nowrap;opacity:.9}.h6-more::after{content:' ▾'}.h6-path[open] .h6-more::after{content:' ▴'}
+.h6-lvl{list-style:none;margin:10px 0 4px;padding:0;display:flex;flex-direction:column;gap:2px}
+.h6-lvl li{display:grid;grid-template-columns:32px 1fr;column-gap:10px;padding:6px 8px;border-radius:12px;opacity:.6}.h6-lvl li span{grid-row:span 2;display:grid;place-items:center;font-size:18px}
+.h6-lvl li b{font-size:14px}.h6-lvl li small{font-size:12px;opacity:.85}.h6-lvl li.cu{opacity:1;background:rgba(255,255,255,.14)}.h6-lvl li.dn{opacity:.85}
+.h6-need{margin:6px 2px 4px;font-size:12px;opacity:.9;line-height:1.6;word-break:keep-all}
+.h6-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px}
+.h6-h{display:flex;justify-content:space-between;align-items:baseline}.h6-h b{font-size:18px}.h6-h span{font-weight:800;color:var(--brd)}
+.h6-seg{display:flex;gap:6px;margin:12px 0 10px}.h6-seg i{flex:1;height:10px;border-radius:99px;background:var(--tint)}
+.h6-seg i.on{background:var(--br)}.h6-seg i.nw{animation:h6f .6s ease-out}.h6-seg.full i{background:var(--sun)}
+@keyframes h6f{from{transform:scaleX(.2);opacity:.3}}
+.h6-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.h6-list button{width:100%;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.h6-no{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:99px;background:var(--tint);font-size:13px;font-weight:800;color:var(--brd)}
+.h6-ic{font-size:24px;flex:none}.h6-tx{flex:1;min-width:0}.h6-tx b{display:block;font-size:16px}.h6-tx small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h6-go{font-size:13px;font-weight:800;color:var(--mut);flex:none}
+.h6-list li.cu button{border:2px solid var(--br);background:var(--tint);padding:14px 12px}
+.h6-list li.cu .h6-go{background:var(--br);color:#fff;padding:9px 14px;border-radius:12px;font-size:15px}
+.h6-list li.dn .h6-no{background:var(--br);color:#fff}.h6-list li.dn .h6-tx b{color:var(--mut)}
+.h6-end{margin:0 0 12px;padding:14px;border-radius:18px;background:light-dark(#FFF4DE,#3a2e10)}.h6-end p{margin:0;font-size:15px;word-break:keep-all}.h6-end .h6-sub{margin-top:4px;font-size:13px;color:var(--mut)}
+.h6-btns{display:flex;gap:8px;margin-top:12px}.h6-btns button{flex:1;min-height:48px;border-radius:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.h6-pri{border:0;background:var(--br);color:#fff}.h6-sec{border:2px solid var(--line);background:var(--card);color:inherit}
+.h6-quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.h6-quick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:96px}
+.h6-quick span{font-size:24px}.h6-quick b{font-size:15px}.h6-quick small{font-size:12px;color:var(--mut);word-break:keep-all;line-height:1.35}
+section[data-tab=menu] .drills .ex{display:none}
+.h6-week{margin:0 0 8px;text-align:center;font-size:13px;color:var(--mut)}
+.h6 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.h6-seg i.nw{animation:none}.h6-bar u{transition:none}}
+
 .hz-me{display:flex;align-items:center;gap:12px;margin:14px 4px 10px}.hz-ico{font-size:40px;width:60px;height:60px;display:grid;place-items:center;background:rgba(255,255,255,.18);border-radius:20px;flex:none}
 .hz-me small{display:block;font-size:13px;opacity:.85}.hz-me b{display:block;font-size:24px;line-height:1.2}.hz-me span:not(.hz-ico){display:block;font-size:14px;opacity:.92;word-break:keep-all}
 .hz-next{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 6px;padding:14px;border:0;border-radius:20px;background:var(--c,#0E7490);color:#fff;text-align:left;font:inherit;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18)}
@@ -888,7 +936,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v59 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v60 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -2364,38 +2412,49 @@ function homeOne(){
  stop();armed=false;popId=null;
  const p=P(),total=S.players.reduce((a,x)=>a+x.stars,0),open=p.stars>=GOAL||p.passed;
  const doneOf=d=>TESTF[d.id]?tDone(p,d):lastTs(p,d)>0;
- const A=dayAnim(p),list=todayList(p),nextI=list.findIndex(x=>!x.done),nx=nextI>=0?list[nextI]:null;
+ const A=dayAnim(p),list=todayList(p),nextI=list.findIndex(x=>!x.done);
  const L0=LVL(p),li=L0<0?5:L0,fin=L0<0;
  const ds=UNITS.filter(u=>u.n==='L'+(li+1)).flatMap(u=>u.ids).map(id=>DRILLS.find(x=>x.id===id));
- const prac=ds.filter(d=>!TESTF[d.id]),pd=prac.filter(doneOf).length,tst=ds.find(d=>TESTF[d.id]),tOpen=tst&&!lockWhy(p,tst)&&!tDone(p,tst)&&(li===0||pd>=prac.length);
+ const prac=ds.filter(d=>!TESTF[d.id]),pd=prac.filter(doneOf).length,tst=ds.find(d=>TESTF[d.id]);
+ const tOpen=tst&&!lockWhy(p,tst)&&!tDone(p,tst)&&(li===0||pd>=prac.length);
  const lvP=fin?100:li===0?Math.min(1,p.stars/GOAL)*100:(prac.length?pd/prac.length*100:0);
- const goal=fin?'모든 레벨을 통과했어요! 이제 가족 토론에서 심판과 합의를 맡아 봐요.':li===0?(open?'승급 시험이 열렸어요. 부모님과 함께 도전해 봐요!':`별 ${GOAL-p.stars}개를 더 모으면 승급 시험이 열려요`):(pd>=prac.length?'연습을 다 해 봤어요. 승급 시험에 도전할 차례예요!':`이 레벨 연습 ${prac.length-pd}개를 더 해 보면 승급 시험이에요`);
+ const goal=fin?'모든 레벨 통과!':li===0?(open?'승급 시험을 볼 수 있어요':`승급 시험까지 별 ${GOAL-p.stars}개`):(pd>=prac.length?'승급 시험을 볼 수 있어요':`승급 시험까지 연습 ${prac.length-pd}개`);
  const cw=wkOf(Date.now()),wl=p.log.filter(l=>l.d&&wkOf(l.d)===cw),wd=new Set(wl.map(l=>dayKey(l.d))).size,ws=wl.reduce((a,l)=>a+(l.n||0),0);
- const kid=(x,i)=>`<button class="hx-k k${i}" data-a="sel" data-i="${i}" aria-pressed="${i===S.cur}"><b>${esc(kreal(x.name))}</b>${knick(x.name)?`<small>${esc(knick(x.name))}</small>`:''}${i===S.cur?'<i aria-hidden="true">✓</i>':''}</button>`;
- const dots=Array.from({length:A.n},(_,i)=>`<i class="${i<A.t?'d':''}${i<A.t&&i>=A.prev?' nw':''}" style="--k:${Math.max(0,i-A.prev)}"></i>`).join('');
- const rows=list.map((x,i)=>`<li><button class="tr${x.done?' dn':''}${i===nextI?' cu':''}" data-a="go" data-id="${x.id}"><span class="tn" aria-hidden="true">${x.done?'✓':DMETA[x.id][0]}</span><span class="tt"><b>${x.d.name}</b><small>${x.d.sub}</small></span><span class="tg">${x.done?'다시':'›'}</span></button></li>`).join('');
- const chips=prac.map(d=>`<li class="${doneOf(d)?'dn':''}"><span aria-hidden="true">${doneOf(d)?'✓':DMETA[d.id][0]}</span>${d.name}</li>`).join('')+(tst?`<li class="ts${tDone(p,tst)?' dn':tOpen?' op':''}"><span aria-hidden="true">${tDone(p,tst)?'✓':tOpen?'🏁':'🔒'}</span>승급 시험</li>`:'');
- const next=nx?`<button class="hz-next" data-a="go" data-id="${nx.id}"><span class="ic" aria-hidden="true">${DMETA[nx.id][0]}</span><span><small>다음 할 것 · 오늘 ${nextI+1}번째${(nx.d.lv||1)<li+1?'<i class="hz-tag">복습</i>':'<i class="hz-tag">이 레벨</i>'}</small><b>${nx.d.name}</b><em>${nx.d.sub}</em></span><span class="hz-pl" aria-hidden="true">▶</span></button>`
-  :A.ok?`<p class="hz-done">🎉 오늘 하루치 완료! 도장 ${p.ds.length}개</p>`:`<button class="hz-next" data-a="dayc"><span class="ic" aria-hidden="true">🙋</span><span><small>오늘 할 것을 다 했어요</small><b>부모님께 보여 주기</b><em>보여 주면 하루치 도장을 받아요</em></span><span class="hz-pl" aria-hidden="true">▶</span></button>`;
- const mt=monthT();
- const extra=Math.max(0,doneToday(p).length-A.t);
- const tiles=list.map((x,i)=>`<li class="${x.done?'dn':''}${i===nextI?' cu':''}"><button data-a="go" data-id="${x.id}" aria-label="${i+1}번 ${x.d.name}, ${x.done?'했어요':i===nextI?'지금 할 차례':'아직'}"><i aria-hidden="true">${x.done?'✓':DMETA[x.id][0]}</i><small>${i+1}</small></button></li>`).join('');
- app.innerHTML=`<section class="pth one hz" data-tab="home" data-view="pth" style="--c:${UNITS.find(u=>u.n==='L'+(li+1)).c}">
- <div class="hx"><div class="hx-top"><div class="hx-kids" role="group" aria-label="누가 연습할까요">${S.players.map(kid).join('')}</div><span class="hx-star" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></div>
- <div class="hz-me"><span class="hz-ico" aria-hidden="true">${LICO[li]}</span><div><small>${esc(kreal(p.name))}의 지금 레벨</small><b>L${li+1} ${LVN0[li]}${fin?' ✓':''}</b><span>${LDESC[li]}</span></div></div>
- <div class="hx-bar" role="img" aria-label="승급까지 ${Math.round(lvP)}%"><u style="width:${Math.max(4,lvP)}%"></u></div>
- <p class="hx-need">${goal}</p></div>
- <div class="hx-card"><div class="td-h"><b>${A.done?'🎉 오늘 끝!':'오늘 연습'}</b><span>${Math.min(A.t,A.n)}/${A.n}</span></div>
- <ol class="hz-g${A.done?' full':''}${A.fin?' fin':''}" style="--n:${list.length}" aria-label="오늘 ${Math.min(A.t,A.n)}/${A.n}개 했어요">${tiles}${A.fin?confS():''}</ol>
- ${A.done?`<div class="hz-end"><b>오늘 ${A.n}개를 모두 해냈어요!</b><span>${extra?`보너스로 ${extra}개 더 했어요. `:''}${A.ok?`하루치 도장 완료 ✓ (도장 ${p.ds.length}개)`:'부모님께 보여 주면 하루치 도장을 받아요.'}</span>
- <div class="hz-eb">${A.ok?'':'<button class="hz-b1" data-a="dayc">🙋 부모님 확인</button>'}<button class="hz-b2" data-a="more">➕ 더 하기</button></div></div>`:`${next}<p class="hz-cap">순서대로 하면 칸이 차요. 칸을 눌러 골라 해도 돼요.</p>`}</div>
- ${fin?'':`<div class="hx-card jn"><div class="td-h"><b>L${li+1} 승급까지</b><span>${li===0?`⭐ ${Math.min(p.stars,GOAL)}/${GOAL}`:`${pd}/${prac.length}`}</span></div>
- <ul class="hz-ch">${chips}</ul>${tOpen?`<button class="hz-test" data-a="go" data-id="${tst.id}">🏁 승급 시험 보기 · 부모님과 함께</button>`:''}</div>`}
- <div class="hx-card jn"><div class="td-h"><b>내 성장 길</b><button class="lk" data-a="path">연습 전체 보기 ›</button></div>
- <ol class="hz-lv">${LVN0.map((n,i)=>{const st=fin||i<li?'dn':i===li?'cu':'';return `<li class="${st}"><span class="hz-n" aria-hidden="true">${st==='dn'?'✓':LICO[i]}</span><span><b>L${i+1} ${n}</b><small>${LDESC[i]}</small></span><em>${st==='dn'?'통과':st==='cu'?'지금 여기':''}</em></li>`}).join('')}</ol></div>
- <div class="hx-card jn"><div class="td-h"><b>이번 주</b><span>${wd}일 연습 · 별 ${ws}개</span></div>
- <button class="hz-mon" data-a="mon"><span aria-hidden="true">🗓️</span><span><small>이달의 토론 주제</small><b>${esc(mt.t)}</b></span><i aria-hidden="true">›</i></button></div>
- <div class="hx-list"><button class="hx-r" data-a="menu2"><span>다른 연습 고르기<small>혼자 · 함께 · 연습의 길</small></span><i aria-hidden="true">›</i></button></div></section>`;
+ const extra=Math.max(0,doneToday(p).length-A.t),mt=monthT();
+ const kid=(x,i)=>`<button class="h6-kid" data-a="sel" data-i="${i}" aria-pressed="${i===S.cur}"><b>${esc(kreal(x.name))}</b>${knick(x.name)?`<small>${esc(knick(x.name))}</small>`:''}</button>`;
+ const seg=Array.from({length:A.n},(_,i)=>`<i class="${i<A.t?'on':''}${i<A.t&&i>=A.prev?' nw':''}"></i>`).join('');
+ const rows=list.map((x,i)=>{const cur=i===nextI,rv=(x.d.lv||1)<li+1;
+  return `<li class="${x.done?'dn':''}${cur?' cu':''}"><button data-a="go" data-id="${x.id}" aria-label="${i+1}번 ${x.d.name}, ${x.done?'했어요':cur?'지금 할 차례':'아직'}">
+  <span class="h6-no" aria-hidden="true">${x.done?'✓':i+1}</span><span class="h6-ic" aria-hidden="true">${DMETA[x.id][0]}</span>
+  <span class="h6-tx"><b>${x.d.name}</b><small>${rv?'복습 · ':''}${x.d.sub}</small></span>
+  <span class="h6-go">${x.done?'다시':cur?'시작':'›'}</span></button></li>`}).join('');
+ const lv=LVN0.map((n,i)=>{const st=fin||i<li?'dn':i===li?'cu':'';return `<li class="${st}"><span>${st==='dn'?'✓':LICO[i]}</span><small>L${i+1}</small></li>`}).join('');
+ const lvList=LVN0.map((n,i)=>{const st=fin||i<li?'dn':i===li?'cu':'';return `<li class="${st}"><span aria-hidden="true">${st==='dn'?'✓':LICO[i]}</span><b>L${i+1} ${n}</b><small>${LDESC[i]}</small></li>`}).join('');
+ app.innerHTML=`<section class="h6" data-tab="home" data-view="pth">
+ <header class="h6-top"><div class="h6-kids" role="group" aria-label="누가 연습할까요">${S.players.map(kid).join('')}</div><span class="h6-star" role="status" aria-label="모은 별 ${total}개">⭐ ${total}</span></header>
+
+ <div class="h6-hero">
+  <div class="h6-lv"><span class="h6-big" aria-hidden="true">${LICO[li]}</span><div><small>지금 레벨</small><b>L${li+1} ${LVN0[li]}${fin?' ✓':''}</b><p>${LDESC[li]}</p></div></div>
+  <div class="h6-bar" role="img" aria-label="승급까지 ${Math.round(lvP)}%"><u style="width:${Math.max(3,lvP)}%"></u></div>
+  <div class="h6-goal"><span>${goal}</span>${tOpen?`<button data-a="go" data-id="${tst.id}">🏁 시험 보기</button>`:''}</div>
+  <details class="h6-path"><summary><ol class="h6-track" aria-label="레벨 지도">${lv}</ol><span class="h6-more">성장 길</span></summary>
+  <ol class="h6-lvl">${lvList}</ol>${fin?'':`<p class="h6-need">L${li+1}에서 할 연습: ${prac.map(d=>`${doneOf(d)?'✓':'·'} ${d.name}`).join('  ')}</p>`}</details>
+ </div>
+
+ <div class="h6-card">
+  <div class="h6-h"><b>${A.done?'🎉 오늘 끝!':'오늘 연습'}</b><span>${Math.min(A.t,A.n)} / ${A.n}</span></div>
+  <div class="h6-seg${A.done?' full':''}" role="img" aria-label="오늘 ${Math.min(A.t,A.n)}/${A.n}개 했어요">${seg}</div>
+  ${A.done?`<div class="h6-end"><p><b>오늘 ${A.n}가지를 모두 해냈어요!</b>${extra?` 보너스 ${extra}개도 했어요.`:''}</p><p class="h6-sub">${A.ok?`하루치 도장 완료 ✓ · 도장 ${p.ds.length}개`:'부모님께 보여 주면 도장을 받아요.'}</p>
+   <div class="h6-btns">${A.ok?'':'<button class="h6-pri" data-a="dayc">🙋 부모님 확인</button>'}<button class="h6-sec" data-a="more">➕ 더 하기</button></div></div>`:''}
+  <ol class="h6-list">${rows}</ol>
+ </div>
+
+ <div class="h6-quick">
+  <button data-a="mon"><span aria-hidden="true">🗓️</span><b>이달의 주제</b><small>${esc(mt.t)}</small></button>
+  <button data-a="menu2"><span aria-hidden="true">🧭</span><b>다른 연습</b><small>혼자 · 함께 · 토론 경기</small></button>
+ </div>
+ <p class="h6-week">이번 주 ${wd}일 연습 · 별 ${ws}개</p>
+ </section>`;
  H={dayc:dayCheck,sel:b=>{S.cur=+b.dataset.i;save();sfx('ok');homeOne()},
   go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=lockWhy(p,d);if(L){toast(L);return}d.run()},
   menu2:()=>menu(),path:()=>pathHome(),mon:()=>topicPack(undefined,home),par:parent,
