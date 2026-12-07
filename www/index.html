@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .log{list-style:none;padding:0;margin:10px 0 0}.log li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .log li span{color:var(--mut);white-space:nowrap;width:3.5em}.log li b{margin-left:auto;color:var(--star);white-space:nowrap}
 .note{color:var(--mut);font-size:14px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;text-align:center;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.show{opacity:1}
 #upd{position:fixed;top:0;left:0;right:0;z-index:70;display:none;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 body.hastabs #upd.on{display:flex}#upd span{flex:1}#upd button{min-height:40px;padding:0 14px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
@@ -835,7 +835,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v53 · 2026-12-07';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v54 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1391,11 +1391,15 @@ function choose(mine){
  <p class="note" id="cnt" aria-live="polite">0/4 골랐어요</p>
  <div class="recard"><label>우리 집 약속 1<input id="o1" maxlength="40" placeholder="예) 밥 먹을 땐 폰 없이 말해요" style="width:100%;margin:6px 0 0"></label>
  <label>우리 집 약속 2 (선택)<input id="o2" maxlength="40" style="width:100%;margin:6px 0 0"></label></div>
- <div class="row"><button class="btn" data-a="mk">포스터 만들기</button></div></section>`;
+ <div class="row"><button class="btn" data-a="mk">포스터 만들기</button></div>
+ <div class="row"><button class="btn spk" data-a="spk">🗣️ 약속은 말로 정했어요 → 넘어가기</button></div></section>`;
  H={tog:together,tg:b=>{const i=+b.dataset.i;if(sel.has(i)){sel.delete(i);b.setAttribute('aria-pressed','false')}else if(sel.size<4){sel.add(i);b.setAttribute('aria-pressed','true')}else{toast('4개까지만 고를 수 있어요')}document.getElementById('cnt').textContent=`${sel.size}/4 골랐어요`},
   mk:()=>{const o=[document.getElementById('o1').value.trim(),document.getElementById('o2').value.trim()].filter(Boolean);
-   if(sel.size!==4){toast('카드를 4개 골라 주세요');return}if(!o.length){toast('우리 집 약속을 하나 써 주세요');return}
-   S.fam.promise={picks:[...sel].sort((a,b)=>a-b).map(i=>cand[i].t),own:o,d:Date.now()};save();poster()}};
+   if(sel.size!==4){toast('카드를 4개 골라 주세요');return}if(!o.length){toast('우리 집 약속을 하나 써요. 말로 정했으면 아래 버튼을 눌러요');return}
+   S.fam.promise={picks:[...sel].sort((a,b)=>a-b).map(i=>cand[i].t),own:o,d:Date.now()};save();poster()},
+  spk:()=>{const o=[document.getElementById('o1').value.trim(),document.getElementById('o2').value.trim()].filter(Boolean);
+   if(sel.size!==4){toast('카드를 4개 골라 주세요');return}
+   S.fam.promise={picks:[...sel].sort((a,b)=>a-b).map(i=>cand[i].t),own:o.length?o:['우리 집 약속은 말로 정했어요'],d:Date.now()};save();poster()}};
 }
 
 function poster(){
@@ -1584,18 +1588,31 @@ function amap(){
  const F=[['c','내 주장은?','예) 탄산음료는 가끔 마셔도 돼요'],['r1','이유 1','예) 가끔은 몸에 큰 문제가 없어요'],['r2','이유 2 (선택)','예) 친구들과 함께하는 즐거움이 있어요'],['o','상대는 뭐라고 반박할까?','예) 자주 마시게 될 수 있어'],['a','그 반박에 내 답은?','예) 횟수를 정해 두면 괜찮아']];
  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>논증 지도</h2><p class="how">주장 하나에 이유를 달고, 상대의 반박과 내 답까지 가지로 이어 봐요.</p>
  <div class="recard">${F.map(f=>`<label>${f[1]}<input id="mp_${f[0]}" maxlength="60" placeholder="${esc(f[2])}" style="width:100%;margin:6px 0 10px"></label>`).join('')}</div>
- <div class="row"><button class="btn" data-a="mk">지도 만들기</button></div></section>`;
- H={menu,mk:()=>{
-  const v={};F.forEach(f=>v[f[0]]=document.getElementById('mp_'+f[0]).value.trim());
-  if(!v.c||!v.r1||!v.o||!v.a){toast('주장, 이유 1, 반박, 내 답은 꼭 써요');return}
-  const n=v.r2?3:2;
-  S.fam.maps.push({d:Date.now(),name:P().name,...v});S.fam.maps=S.fam.maps.slice(-20);save();
-  award(n,'논증 지도');const p=P();
+ <div class="row"><button class="btn" data-a="mk">지도 만들기</button></div>
+ <div class="row"><button class="btn spk" data-a="spk">🗣️ 말로 했어요 → 넘어가기</button></div>
+ <p class="note center">쓰기 힘들면 말로 해도 돼요. 옆 사람이 듣고 확인만 해 줘요.</p></section>`;
+ const read=()=>{const v={};F.forEach(f=>v[f[0]]=document.getElementById('mp_'+f[0]).value.trim());return v};
+ const fld=x=>x?esc(x):'<span class="note">🗣️ 말로 했어요</span>';
+ const finish=(v,n)=>{award(n,'논증 지도');const p=P();
   app.innerHTML=`<section class="band"><h2>우리 지도가 완성됐어요</h2>
-  <div class="tree"><div><small>주장</small>${esc(v.c)}</div><div class="l1"><small>이유 1</small>${esc(v.r1)}</div>${v.r2?`<div class="l1"><small>이유 2</small>${esc(v.r2)}</div>`:''}<div class="l2"><small>상대의 반박</small>${esc(v.o)}</div><div class="l3"><small>내 답</small>${esc(v.a)}</div></div>
+  <div class="tree"><div><small>주장</small>${fld(v.c)}</div><div class="l1"><small>이유 1</small>${fld(v.r1)}</div>${v.r2?`<div class="l1"><small>이유 2</small>${esc(v.r2)}</div>`:''}<div class="l2"><small>상대의 반박</small>${fld(v.o)}</div><div class="l3"><small>내 답</small>${fld(v.a)}</div></div>
   <p class="center stars" style="margin-top:14px">${'★'.repeat(n)}</p><p class="center">별 ${p.stars}개 · 이 지도를 보고 말로 한 번 해 봐요.</p>
   <div class="row"><button class="btn ghost" data-a="menu">메뉴</button><button class="btn" data-a="again">새 지도</button></div></section>`;
-  H={menu,again:amap};
+  H={menu,again:amap}};
+ /* 말로 한 경우: 옆 사람이 듣고 한 것만 눌러 준다(점검만) */
+ const CK=['주장을 말했어요','이유를 말했어요','이유를 하나 더 말했어요 (보너스)','상대의 반박을 생각했어요','반박에 내 답을 말했어요'];
+ const side=t=>{const on=CK.map(()=>false);
+  app.innerHTML=`<section class="band"><button class="back" data-a="bk">← 다시</button><h2>옆에서 확인해 줘요</h2><p class="how">말하는 사람이 혼자 말했어요. 옆 사람은 <b>들은 것만 눌러요.</b> 다 눌러야 하는 건 아니에요. 별은 말한 만큼 올라가요.</p>
+  <div class="checks">${CK.map((c,i)=>`<button class="chk" data-a="tg" data-i="${i}" aria-pressed="false">${c}</button>`).join('')}</div>
+  <div class="row"><button class="btn" data-a="ok">확인 끝 → 넘어가기</button></div></section>`;
+  H={menu,bk:amap,tg:b=>{const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]))},
+   ok:()=>{const core=[0,1,3,4].every(i=>on[i]),n=(core?2:1)+((on[2]||t.r2)?1:0);
+    S.fam.maps.push({d:Date.now(),name:P().name,c:t.c||'(말로 한 지도)',r1:t.r1||'',r2:t.r2||'',o:t.o||'',a:t.a||'',spoken:true});S.fam.maps=S.fam.maps.slice(-20);save();finish(t,n)}}};
+ H={menu,spk:()=>side(read()),mk:()=>{
+  const v=read();
+  if(!v.c||!v.r1||!v.o||!v.a){toast('주장, 이유 1, 반박, 내 답을 써요. 말로 했으면 아래 버튼을 눌러요');return}
+  const n=v.r2?3:2;
+  S.fam.maps.push({d:Date.now(),name:P().name,...v});S.fam.maps=S.fam.maps.slice(-20);save();finish(v,n);
  }};
 }
 
@@ -1613,18 +1630,21 @@ function rStart(){
  app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>숙성 투표</h2>
  <p class="how">각자 안을 내고 이야기한 뒤, 일주일 쉬면서 다른 사람의 안을 생각해요. 그다음 비밀투표로 정해요. 목표는 내 안이 이기는 게 아니라 <b>가장 좋은 안</b>을 찾는 거예요.</p>
  <div class="opts">${RT.map((t,i)=>`<button class="opt" data-a="tp" data-i="${i}">${t[0]}<br><span class="note">${t[1]}</span></button>`).join('')}</div>
- <div class="recard"><label>직접 정하기<input id="ct" maxlength="30" placeholder="예) 여름휴가 가고 싶은 곳" style="width:100%;margin:6px 0 0"></label><div class="row"><button class="btn ghost" data-a="ctb">이 주제로 시작</button></div></div>
+ <div class="recard"><label>직접 정하기<input id="ct" maxlength="30" placeholder="예) 여름휴가 가고 싶은 곳" style="width:100%;margin:6px 0 0"></label><div class="row"><button class="btn ghost" data-a="ctb">이 주제로 시작</button><button class="btn spk" data-a="cts">🗣️ 말로 정했어요</button></div></div>
  ${lastV?`<p class="note">지금까지 ${vs.length}번 정했어요. 가장 최근: ${esc(lastV.topic)} → ${esc(lastV.win)}</p>`:''}</section>`;
- H={tog:together,tp:b=>rPropose(RT[+b.dataset.i][0]),ctb:()=>{const t=document.getElementById('ct').value.trim();if(!t){toast('주제를 써 주세요');return}rPropose(t)}};
+ H={tog:together,tp:b=>rPropose(RT[+b.dataset.i][0]),ctb:()=>{const t=document.getElementById('ct').value.trim();if(!t){toast('주제를 써 주세요. 말로 정했으면 옆 버튼을 눌러요');return}rPropose(t)},
+  cts:()=>rPropose(document.getElementById('ct').value.trim()||'우리가 말로 정한 주제')};
 }
 function rPropose(topic){
  const nm=NAMES(),props=[];let i=0;
  const ask=()=>{
   app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>${esc(nm[i])}의 안</h2><p class="how">주제: <b>${esc(topic)}</b><br>다른 사람이 못 보게 한 줄로 써요. (${i+1}/3)</p>
   <div class="recard"><label>내 안<input id="pp" maxlength="40" style="width:100%;margin:6px 0 0"></label></div>
-  <div class="row"><button class="btn" data-a="nx">${i<2?'다음 사람':'안 다 모았어요'}</button></div></section>`;
-  H={tog:together,nx:()=>{const t=document.getElementById('pp').value.trim();if(!t){toast('안을 한 줄 써 주세요');return}
-   props.push({by:i,text:t});i++;if(i<3)handOver(nm[i],ask);else fin()}};
+  <div class="row"><button class="btn" data-a="nx">${i<2?'다음 사람':'안 다 모았어요'}</button></div>
+  <div class="row"><button class="btn spk" data-a="spk">🗣️ 말로 했어요 → 넘어가기</button></div></section>`;
+  const go=t=>{props.push({by:i,text:t});i++;if(i<3)handOver(nm[i],ask);else fin()};
+  H={tog:together,nx:()=>{const t=document.getElementById('pp').value.trim();if(!t){toast('안을 한 줄 써요. 말로 했으면 아래 버튼을 눌러요');return}go(t)},
+   spk:()=>go(document.getElementById('pp').value.trim()||'말로 낸 안')};
  };
  const fin=()=>{
   S.fam.vote={topic,props:shuffle(props).map((p,k)=>({...p,label:k+1})),stage:'wait',readyAt:Date.now()+7*864e5,ballots:[]};save();rWait();
@@ -1648,11 +1668,13 @@ function rBallot(){
  app.innerHTML=`<section class="band"><h2>${esc(nm[i])}의 비밀 투표</h2><p class="how">주제: <b>${esc(v.topic)}</b><br>가장 좋은 안 하나를 고르고, 이유를 한 줄 써요. 내 안이 아니어도 괜찮아요. (${i+1}/3)</p>
  <div class="checks" data-g="0">${v.props.slice().sort((a,b)=>a.label-b.label).map(p=>`<button class="chk" data-a="pk" data-k="${p.label}" aria-pressed="false">안 ${p.label} · ${esc(p.text)}</button>`).join('')}</div>
  <div class="recard"><label>이 안을 고른 이유 한 줄<input id="why" maxlength="60" style="width:100%;margin:6px 0 0"></label></div>
- <div class="row"><button class="btn" data-a="nx">투표하기</button></div></section>`;
+ <div class="row"><button class="btn" data-a="nx">투표하기</button></div>
+ <div class="row"><button class="btn spk" data-a="spk">🗣️ 이유는 말로 했어요 → 투표하기</button></div></section>`;
  let pick1=null;
  H={pk:b=>{pick1=+b.dataset.k;app.querySelectorAll('.chk').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))},
-  nx:()=>{const w=document.getElementById('why').value.trim();if(pick1===null){toast('안을 하나 골라요');return}if(!w){toast('이유를 한 줄 써 주세요');return}
-   v.ballots.push({voter:i,pick:pick1,why:w});save();if(v.ballots.length<3)handOver(nm[v.ballots.length],rBallot);else rResult()}};
+  nx:()=>cast(false),spk:()=>cast(true)};
+ const cast=spoken=>{const w=document.getElementById('why').value.trim();if(pick1===null){toast('안을 하나 골라요');return}if(!w&&!spoken){toast('이유를 한 줄 써요. 말로 했으면 아래 버튼을 눌러요');return}
+   v.ballots.push({voter:i,pick:pick1,why:w||'(이유는 말로 했어요)'});save();if(v.ballots.length<3)handOver(nm[v.ballots.length],rBallot);else rResult()};
 }
 function rResult(){
  const v=S.fam.vote,nm=NAMES();
@@ -1983,7 +2005,7 @@ function album(){
  const sec=(t,body,empty)=>`<div class="alb"><h3>${t}</h3>${body||`<p class="note">${empty}</p>`}</div>`;
  const pr=f.promise?`<ol>${[...f.promise.picks,...f.promise.own].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'';
  const vt=f.votes.length?`<ul>${f.votes.slice(-5).reverse().map(v=>`<li><b>${esc(v.topic)}</b> → ${esc(v.win)} <span class="note">(${esc(v.by)} · ${dt(v.d)})</span></li>`).join('')}</ul>`:'';
- const mp=f.maps.length?`<ul>${f.maps.slice(-3).reverse().map(m=>`<li>${esc(m.name)}: ${esc(m.c)}<br><span class="note">반박 “${esc(m.o)}” → ${esc(m.a)}</span></li>`).join('')}</ul>`:'';
+ const mp=f.maps.length?`<ul>${f.maps.slice(-3).reverse().map(m=>`<li>${esc(m.name)}: ${esc(m.c)}${m.o||m.a?`<br><span class="note">반박 “${esc(m.o)}” → ${esc(m.a)}</span>`:''}</li>`).join('')}</ul>`:'';
  const rf=f.refl.filter(e=>e.note).slice(-5).reverse();const rl=rf.length?`<ul>${rf.map(e=>`<li>${esc(e.note)} <span class="note">(${esc(e.name)} · ${dt(e.d)})</span></li>`).join('')}</ul>`:'';
  const joint=f.tours.reduce((a,t)=>a+(t.joint||0),0);
  const nums=`<ul><li>생각 문장 토크 ${f.talks||0}번</li><li>가족 우군 토너먼트 ${f.tours.length}번${f.tours.length?` · "그럼 같이" ${joint}번`:''}</li><li>1분 성찰 ${f.reflN||0}번 · 숙성 투표 ${f.votes.length}번 · 측정지 ${f.assess.length}번</li></ul>`;
