@@ -754,6 +754,15 @@ body[data-mode=match] #app>section.band:not([data-tab])::before{content:'🎯 �
 .rtag,.ptag{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;vertical-align:2px;white-space:nowrap}
 .rtag{background:#FFE4E8;color:#9F1239}.ptag{background:#E7F8EF;color:#0B6B3A}
 :root[data-theme=dark] body[data-mode=prac] #app>section.band:not([data-tab])::before{background:#0F3524;color:#A7F3C9}:root[data-theme=dark] body[data-mode=test] #app>section.band:not([data-tab])::before,:root[data-theme=dark] body[data-mode=match] #app>section.band:not([data-tab])::before{background:#4A1020;color:#FFC2CE}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body[data-mode=prac] #app>section.band:not([data-tab])::before{background:#0F3524;color:#A7F3C9}:root:not([data-theme=light]) body[data-mode=test] #app>section.band:not([data-tab])::before,:root:not([data-theme=light]) body[data-mode=match] #app>section.band:not([data-tab])::before{background:#4A1020;color:#FFC2CE}}
+
+.exc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.exc summary{font-weight:800;cursor:pointer}
+.exh{font-weight:800;margin:12px 0 6px;font-size:15px}.exh small{font-weight:600;opacity:.7}
+.exl,.frm ol{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+.exl li,.frm li{padding:8px 10px;border-radius:12px;border-left:6px solid;line-height:1.4;text-align:left}
+.exl li em{display:block;font-style:normal;font-size:11px;font-weight:800;opacity:.75}
+.exl .s0,.frm .s0{border-color:#4F46E5;background:rgba(79,70,229,.08)}.exl .s1,.frm .s1{border-color:#10B964;background:rgba(16,185,100,.08)}.exl .s2,.frm .s2{border-color:#F59E0B;background:rgba(245,158,11,.10)}.exl .s3,.frm .s3{border-color:#E11D48;background:rgba(225,29,72,.07)}
+.frm{margin:10px 0;text-align:left}.frm b{font-size:13px}.frm li{font-weight:700}
 </style>
 </head>
 <body>
@@ -947,7 +956,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v66 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v67 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1168,12 +1177,18 @@ function menu(){
 
 function speakDrill(o,fin){
  let topic=o.topic();
- const shown=t=>o.show?o.show(t):`<div class="topic">${esc(t)}</div>`;
+ const ex=()=>exOf(o,fin);
+ const shown0=t=>o.show?o.show(t):`<div class="topic">${esc(t)}</div>`;
+ const shown=t=>{const e=ex();return shown0(t)+(e?frameHtml(e):'')};
  const show=()=>{
-  stop();
-  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(o.name)}</h2><p class="how">${esc(o.how)}</p>${strip(-1)}${shown(topic)}
+  stop();const e=ex(),n=e?P().log.filter(l=>l.drill===o.name).length:0;
+  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(o.name)}</h2><p class="how">${esc(o.how)}</p>${strip(-1)}
+  ${e?(n>=3?`<details class="exc"><summary>👀 예시 다시 보기</summary>${exHtml(e)}</details>`:`<div class="exc"><p class="exh">👀 1. 먼저 예시를 봐요 <small>(다른 주제)</small></p>${exHtml(e)}<div class="row"><button class="btn ghost" data-a="exs">🔊 예시 듣기</button><button class="btn ghost" data-a="exr">🗣️ 예시 따라 읽기</button></div></div>`)+'<p class="exh">✏️ '+(n>=3?'':'2. ')+'이제 내 차례: 이 주제로 틀에 넣어 말해요</p>':''}
+  ${shown(topic)}
   <div class="row"><button class="btn ghost" data-a="tts">읽어 주기</button>${fin?'':'<button class="btn ghost" data-a="nxt">다른 질문</button>'}<button class="btn" data-a="start">시작 · 생각 ${o.think}초</button></div></section>`;
   H={menu,tts:()=>say(o.say?o.say(topic):topic),nxt:()=>{topic=o.topic();show()},
+   exs:()=>say(e.demo.map(x=>x[0]).join(' ')),
+   exr:()=>count(15,'예시 따라 읽기',null,`<div class="exc">${exHtml(e)}</div><p class="note">예시를 소리 내어 따라 읽어요. 다 읽으면 "바로 말할래요"를 눌러요.</p>`,show),
    start:()=>count(o.think,'생각하는 시간',null,shown(topic),()=>{skipLock=.5;count(o.speak,'말하는 시간',o.hints,shown(topic),()=>check(o.checks,n=>fin?fin(n):result(n,o.name,()=>speakDrill(o))))})};
  };
  show();
@@ -2581,7 +2596,7 @@ const essLv=p=>{const L=LVL(p);return L<0?6:L+1};
 const essPool=p=>{const lv=essLv(p),dl=DLV(p),g=dl==='low'?[0,1]:dl==='high'?[1,2]:[0,1,2];return ESS.filter(x=>ESY[x.y].l<=lv&&g.includes(x.g))};
 function essDrill(){
  let cur=null;const p=P();
- const o={name:'생각 넓히기',
+ const o={name:'생각 넓히기',get exKey(){return cur?'ess'+cur.y:''},
   topic:()=>(cur=fresh('ess',essPool(p))),
   get how(){return `[${ESY[cur.y].n}] ${ESY[cur.y].how}`},
   get think(){return ESY[cur.y].think},get speak(){return ESY[cur.y].speak},
@@ -2621,6 +2636,28 @@ updEl.querySelector('.ug').addEventListener('click',()=>{
 updEl.querySelector('.un').addEventListener('click',()=>{try{sessionStorage.setItem('mss-upd-skip',String(updWant))}catch(e){}updEl.classList.remove('on');document.body.classList.remove('hasupd')});
 chkUpd();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 
+
+/* ===== v67: L1~L3는 예시 보기 → 따라 읽기 → 틀에 넣어 말하기 ===== */
+const FRAMES={
+ ele:['___! (결론 한 단어)','왜냐하면 ___ 때문이야.','그래서 ___가 최고야.'],
+ two:['나는 ___가 좋아.','이유는 두 가지야.','첫째 ___, 둘째 ___.'],
+ grp:['크게 세 종류야.','첫째는 ___ 묶음이야.','둘째는 ___, 셋째는 ___ 묶음이야.'],
+ rst:['네 말은 ___라는 거지?','(내 생각은 넣지 않아요)','맞아?'],
+ ally:['네 말은 ___라는 거지? 맞아, ___는 중요해.','그런데 ___.','그럼 같이 ___ 할까?'],
+ reb:['맞아, ___긴 해.','그런데 ___.','그래서 ___가 좋아.'],
+ ess1:['저는 ___라고 생각해요.','왜냐하면 ___.','반대쪽은 ___라고 할 수도 있어요.','그래도 저는 ___예요.'],
+ ess2:['___는 ___이다.','그런데 ___는 이 뜻에 안 맞아요.','그래서 ___는 ___라고 고칠래요.'],
+ ess7:['___ 일이 있었어요.','그때 ___ 느꼈어요.','그래서 지금은 ___해요.']};
+const EXTRA={
+ ess1:{steps:['내 생각','이유','반대쪽 말','그래도 내 생각'],demo:[['저는 쉬는 시간에 책을 읽어도 된다고 생각해요.',0],['왜냐하면 조용히 쉬고 싶은 친구도 있거든요.',1],['반대쪽은 몸을 움직여야 한다고 할 수도 있어요.',2],['그래도 저는 고를 수 있으면 좋겠어요.',3]]},
+ ess2:{steps:['뜻 한 문장','안 맞는 예','고친 뜻'],demo:[['친구는 같이 노는 사람이에요.',0],['그런데 같이 놀아도 나를 자꾸 놀리는 사람은 친구 같지 않아요.',1],['그래서 친구는 같이 놀면서 서로 아껴 주는 사람이라고 고칠래요.',2]]},
+ ess7:{steps:['있었던 일','느낀 점','달라진 점'],demo:[['줄넘기 쌩쌩이를 처음엔 하나도 못 했어요.',0],['그때 속상했지만 매일 조금씩 연습했어요.',1],['그래서 지금은 어려운 것도 조금씩 해 봐요.',2]]}};
+const exOf=(o,fin)=>{if(fin)return null;const p=P();if(p.passed3)return null;
+ const d=DRILLS.find(x=>x.name===o.name);if(!d||(d.lv||1)>3)return null;
+ const k=d.id==='ess'?(o.exKey||''):d.id,src=EXTRA[k]||INTRO[k];
+ if(!src||!src.demo||!FRAMES[k])return null;return {steps:src.steps,demo:src.demo,frame:FRAMES[k]}};
+const exHtml=e=>`<ol class="exl">${e.demo.map(([t,i])=>`<li class="s${i%4}"><em>${esc(e.steps[i]||'')}</em>${esc(t)}</li>`).join('')}</ol>`;
+const frameHtml=e=>`<div class="frm"><b>말하기 틀</b><ol>${e.frame.map((t,i)=>`<li class="s${i%4}">${esc(t)}</li>`).join('')}</ol></div>`;
 /* ===== v66: 연습 vs 실전 표시 + 연습의 길을 탭으로 ===== */
 const setMode=m=>{if(m)document.body.dataset.mode=m;else delete document.body.dataset.mode};
 DRILLS.forEach(d=>{const r=d.run;d.run=(...a)=>{setMode(TESTF[d.id]?'test':'prac');return r(...a)}});
