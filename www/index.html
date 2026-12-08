@@ -744,7 +744,8 @@ body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left
 .x9strip li.now{opacity:1;border-color:var(--ic);transform:scale(1.06);box-shadow:0 3px 10px color-mix(in srgb,var(--ic) 30%,transparent)}
 .x9strip .x9n{width:22px;height:22px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.x9strip li.now{transform:none}}
-.btn.spk{background:var(--sun);color:#3a2300;box-shadow:0 4px 0 #c97800}</style>
+.btn.spk{background:var(--sun);color:#3a2300;box-shadow:0 4px 0 #c97800}.esst{margin:8px auto;border-collapse:collapse;font-size:14px}.esst th,.esst td{border:1px solid rgba(0,0,0,.15);padding:4px 10px}.esst th{background:rgba(0,0,0,.05)}
+</style>
 </head>
 <body>
 <main id="app"></main>
@@ -937,7 +938,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v63 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v64 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1145,7 +1146,7 @@ function menu(){
  const locked=d=>!!lockWhy(p,d);
  const rec=recommend(p,locked,open);
  const card=d=>{const L=locked(d);return `<button class="dr${L?' lock':''}" data-a="go" data-id="${d.id}"${L?' aria-disabled="true"':''}><span class="ic" aria-hidden="true">${L?'🔒':DMETA[d.id][0]}</span><span class="tx"><b>${d.name}</b><span>${d.sub}</span><small class="ex">예) ${d.ex}</small></span></button>`};
- const secs=[['🗓️ 이달의 주제 · 한 달 준비',['mon'],'L3 말나무가 되면 열려요'],['🎤 말하기 근육',['ele','two','grp'],''],['🧠 생각 근육',['gen','rea','evi','qmk','map','foul'],''],['🏅 승급 시험 · L1',['test'],''],['🤝 우군 만들기 · L2',['sum','rst','ally','test2'],'승급 시험을 통과하면 열려요'],['🌳 말나무 · L3',['reb','evd','src','test3'],'L2 승급 시험을 통과하면 열려요'],['🍎 말열매 · L4',['rbt','flow','newc','test4'],'L3 승급 시험을 통과하면 열려요'],['🌲 말숲 · L5',['flip','prep','test5'],'L4 승급 시험을 통과하면 열려요'],['🤝 우군 메이커 · L6',['stl','cons','test6'],'L5 승급 시험을 통과하면 열려요']];
+ const secs=[['🗓️ 이달의 주제 · 한 달 준비',['mon'],'L3 말나무가 되면 열려요'],['💭 생각 넓히기 · 논술 8유형',['ess'],'L3 말나무가 되면 열려요'],['🎤 말하기 근육',['ele','two','grp'],''],['🧠 생각 근육',['gen','rea','evi','qmk','map','foul'],''],['🏅 승급 시험 · L1',['test'],''],['🤝 우군 만들기 · L2',['sum','rst','ally','test2'],'승급 시험을 통과하면 열려요'],['🌳 말나무 · L3',['reb','evd','src','test3'],'L2 승급 시험을 통과하면 열려요'],['🍎 말열매 · L4',['rbt','flow','newc','test4'],'L3 승급 시험을 통과하면 열려요'],['🌲 말숲 · L5',['flip','prep','test5'],'L4 승급 시험을 통과하면 열려요'],['🤝 우군 메이커 · L6',['stl','cons','test6'],'L5 승급 시험을 통과하면 열려요']];
  app.innerHTML=`<section class="band" data-tab="menu">${seg('solo')}
  <div class="me"><div>${seed(p.stars,p.passed)}</div><div><h2>${esc(kreal(p.name))}의 화분</h2>
  <p>${(()=>{const L=LVL(p);return L<0?'우군 메이커! 모든 레벨을 통과했어요.':L===0?(open?'승급 시험이 열렸어요!':`승급 시험까지 별 ${GOAL-p.stars}개`):`지금은 ${LV(p)}예요. L${L+1} 승급 시험에 도전해 봐요!`})()}</p>
@@ -2342,20 +2343,20 @@ function topicPack(i,back){
 /* ===== v57: L5 토론 경기 (입론 2 + 반박 2 + 그럼 같이, 끼어들기·근거 카드·심판 카드) ===== */
 if(!Array.isArray(S.fam.matches))S.fam.matches=[];
 function debateMatch(topic0){
- stop();armed=false;const nm=S.players.map(p=>kreal(p.name));let topic=topic0||monthT().t,pro=0,prepS=180;
+ stop();armed=false;let lotN=0;const nm=S.players.map(p=>kreal(p.name));let topic=topic0||monthT().t,pro=0,prepS=180;
  const setup=()=>{
   app.innerHTML=`<section class="band"><button class="back" data-a="tog">← 함께 모드</button><h2>토론 경기</h2>
   <p class="how">찬성과 반대가 입론 → 반박 → "그럼 같이" 순서로 말해요. 어른은 심판이에요. 이기는 것보다 결정타 한 줄과 합의 한 문장이 목표예요.</p>
   <div class="topic">${esc(topic)}</div>
-  <div class="sides"><div><small>찬성</small><b>${esc(nm[pro])}</b></div><div><small>반대</small><b>${esc(nm[1-pro])}</b></div></div>
-  <div class="row"><button class="btn ghost" data-a="sw">편 바꾸기</button><button class="btn ghost" data-a="nt">다른 주제</button><button class="btn ghost" data-a="pk">근거 카드 보기</button></div>
+  ${lotN?'<p class="note">🎲 제비뽑기로 정한 편이에요. 내 생각과 달라도 그 편의 가장 좋은 이유를 말해요. 경기가 끝나면 "생각이 바뀐 곳" 한 줄을 말해 봐요.</p>':''}<div class="sides"><div><small>찬성</small><b>${esc(nm[pro])}</b></div><div><small>반대</small><b>${esc(nm[1-pro])}</b></div></div>
+  <div class="row"><button class="btn ghost" data-a="sw">편 바꾸기</button><button class="btn ghost" data-a="lot">🎲 제비뽑기</button><button class="btn ghost" data-a="nt">다른 주제</button><button class="btn ghost" data-a="pk">근거 카드 보기</button></div>
   <details class="guide"><summary>경기 규칙</summary><ul>
   <li>입론 1분씩, 반박 45초씩, 마지막에 둘이 "그럼 같이" 30초.</li>
   <li><b>끼어들기:</b> 상대 입론 중 처음·마지막 10초가 아닐 때 "✋"를 눌러 15초 질문. 말하는 사람이 받거나 거절해요. 하나는 받아 주면 좋아요.</li>
   <li><b>근거 카드:</b> 말이 끝난 뒤 "출처?" "예를 들면?"을 던지면 한 문장으로 답해요.</li>
   <li><b>반박에서는 새 주장 금지.</b> 입론에서 한 말을 키우거나 상대 말을 겨냥해요.</li></ul></details>
   <div class="row"><button class="btn" data-a="go">준비 ${prepS/60}분 시작</button></div></section>`;
-  H={tog:together,sw:()=>{pro=1-pro;setup()},nt:()=>{topic=pickT();setup()},pk:()=>{const k=MONTHS.findIndex(x=>x.t===topic);if(k<0){toast('이 주제는 근거 카드가 없어요. 둘이 이유를 먼저 적어 봐요');return}topicPack(k,setup)},go:prep};
+  H={tog:together,sw:()=>{pro=1-pro;lotN=0;setup()},lot:()=>{pro=Math.random()<.5?0:1;lotN=1;sfx('ok');setup();toast('편이 정해졌어요! 내 생각과 달라도 그 편의 가장 좋은 이유를 말해요')},nt:()=>{topic=pickT();setup()},pk:()=>{const k=MONTHS.findIndex(x=>x.t===topic);if(k<0){toast('이 주제는 근거 카드가 없어요. 둘이 이유를 먼저 적어 봐요');return}topicPack(k,setup)},go:prep};
  };
  const log={poi:[0,0],acc:[0,0],ask:0};
  const prep=()=>count(prepS,'준비 시간',[[0,'종이에 결론과 이유 둘을 적어요'],[60,'예나 출처를 하나 붙여요'],[120,'상대가 할 말을 하나 예상해요']],`<div class="topic small">${esc(topic)}</div>`,()=>step(0));
@@ -2511,6 +2512,81 @@ function monthDrill(){
 DRILLS.unshift({id:'mon',lv:3,name:'이달의 주제',get sub(){return monSub()},ex:'한 달 동안 한 주제로 준비해서 마지막 주에 토론 경기',run:()=>monthDrill()});
 DMETA.mon=['🗓️'];
 INTRO.mon={why:'한 주제를 한 달 동안 준비하면 근거가 쌓이고 말이 단단해져요. 마지막 주에 준비한 걸로 토론 경기를 해요.',steps:['근거 모으기','입론 다듬기','받아치기 → 경기']};
+/* ===== v64: 생각 넓히기 (대학 논술 8유형을 아이 눈높이로) ===== */
+const ESY={
+ 1:{n:'입장 고르기',l:3,think:15,speak:45,how:'찬성·반대 중 하나를 골라 말해요. 반대쪽이 할 말도 하나 꺼내고, 그래도 내 생각을 다시 말해요.',
+  h:[[0,'내 생각: 저는 ~라고 생각해요'],[10,'이유: 왜냐하면…'],[25,'반대쪽은 ~라고 할 수도 있어요'],[37,'그래도 저는 ~예요']],c:['내 생각을 먼저 말했어요','이유를 댔어요','반대쪽이 할 말을 하나 말했어요']},
+ 2:{n:'뜻 정하기',l:3,think:20,speak:45,how:'낱말의 뜻을 한 문장으로 정해요. 그 뜻에 안 맞는 예를 찾고, 뜻을 고쳐 말해요.',
+  h:[[0,'"~는 ~이다" 한 문장'],[12,'그런데 이 뜻에 안 맞는 예는…'],[28,'그래서 뜻을 이렇게 고칠래요']],c:['한 문장으로 뜻을 말했어요','안 맞는 예를 찾았어요','뜻을 고쳐 말했어요']},
+ 7:{n:'내 경험 이야기',l:3,think:20,speak:45,how:'있었던 일을 짧게 말하고, 그 일로 무엇이 달라졌는지 말해요.',
+  h:[[0,'있었던 일 한 문장'],[12,'그때 느낀 점'],[25,'그래서 지금은 이렇게 해요']],c:['있었던 일을 짧게 말했어요','느낀 점을 말했어요','지금 달라진 점을 말했어요']},
+ 3:{n:'다른 편 맡기',l:4,think:20,speak:45,how:'내 생각은 잠깐 접어 두고, 내 생각과 다른 편의 가장 좋은 이유를 말해요. 끝나면 생각이 바뀐 곳이 있는지 말해요.',
+  h:[[0,'저는 ~편을 맡아요'],[8,'첫째 이유…'],[22,'둘째 이유… 예를 들면…'],[38,'해 보니 생각이 바뀐 곳은?']],c:['내 생각과 다른 편의 이유를 말했어요','이유를 두 개 말했어요','예를 하나 들었어요']},
+ 4:{n:'같은 기준 대 보기',l:4,think:20,speak:45,how:'첫 번째 일의 이유(기준)를 찾아 두 번째 일에도 똑같이 대 봐요. 정답은 없어요. 체크는 스스로 해요.',
+  h:[[0,'첫 번째 일의 이유(기준)는…'],[12,'그 기준을 두 번째 일에 대 보면…'],[28,'같게 볼까, 다르게 볼까? 이유는…']],c:['기준을 찾아 말했어요','두 일에 똑같이 대 봤어요','같게·다르게 볼 이유를 말했어요']},
+ 5:{n:'두 말 비교하기',l:5,think:25,speak:50,how:'두 사람의 말을 한 문장씩 줄이고, 같은 점과 다른 점을 말해요. 그다음 한 사람 입장에서 다른 사람에게 질문을 하나 해요.',
+  h:[[0,'두 말을 한 문장씩 줄여요'],[15,'같은 점 하나, 다른 점 하나'],[30,'~의 입장에서 ~에게 묻고 싶은 것'],[42,'질문에 대한 내 생각 한 줄']],c:['두 말을 각각 줄여 말했어요','같은 점·다른 점을 말했어요','한쪽 입장에서 질문을 만들었어요']},
+ 6:{n:'자료 읽고 제안하기',l:6,think:30,speak:50,how:'표를 보고 확실히 알 수 있는 것과 알 수 없는 것을 나눠요. 그다음 자료를 근거로 제안해요.',
+  h:[[0,'자료에서 확실한 것 하나'],[15,'자료로는 알 수 없는 것 하나'],[30,'그래서 제 제안은… 왜냐하면 표에서…']],c:['자료에서 확실한 것을 말했어요','알 수 없는 것을 구분했어요','자료를 근거로 제안했어요']},
+ 8:{n:'정답 없는 질문',l:6,think:25,speak:50,how:'정답이 없는 질문이에요. 내 대답과 이유를 말하고, 가장 센 반론을 하나 만나 봐요. 체크는 스스로 해요.',
+  h:[[0,'질문을 내 말로 다시 말해요'],[12,'대답 두 가지: 그렇다 / 아니다'],[25,'내 대답과 이유'],[38,'가장 센 반론 하나와 내 답']],c:['내 대답에 이유가 있었어요','반론을 하나 만났어요','생각이 바뀔 수도 있다고 말했어요']}};
+const ESS=[
+ {y:1,g:0,t:'점심시간에 교실에서 책을 읽어도 될까?'},
+ {y:1,g:0,t:'방학 숙제는 학생이 고르게 하면 좋을까?'},
+ {y:1,g:1,t:'학급 회의에서 다수결로 정한 일은 모두 따라야 할까?'},
+ {y:1,g:1,t:'모둠은 선생님이 정하는 게 좋을까, 학생이 정하는 게 좋을까?'},
+ {y:1,g:2,t:'수업이 끝난 쉬는 시간에도 스마트기기를 걷어 두어야 할까?'},
+ {y:1,g:2,t:'학교 축제 공연은 오디션으로 뽑아야 할까, 원하는 사람 모두 나가야 할까?'},
+ {y:2,g:0,t:'친구는 뭘까? 같이 노는 사람이면 다 친구일까?'},
+ {y:2,g:0,t:'용감하다는 건 뭘까? 무서운 게 하나도 없는 걸까?'},
+ {y:2,g:1,t:'공정하다는 건 모두에게 똑같이 나눠 주는 걸까?'},
+ {y:2,g:1,t:'규칙은 뭘까? 어른이 정한 것만 규칙일까?'},
+ {y:2,g:2,t:'자유란 무엇일까? 규칙이 있으면 자유가 줄어들까?'},
+ {y:2,g:2,t:'잘한다는 건 뭘까? 1등을 해야만 잘한 걸까?'},
+ {y:7,g:0,t:'처음엔 어려웠는데 해 보니 된 일이 있나요?'},
+ {y:7,g:0,t:'누군가에게 고마웠던 일을 하나 말해 볼까요?'},
+ {y:7,g:1,t:'내 생각이 바뀐 적이 있나요? 왜 바뀌었나요?'},
+ {y:7,g:1,t:'친구와 의견이 달랐는데 잘 풀린 적이 있나요?'},
+ {y:7,g:2,t:'내가 틀렸던 순간과 그다음에 한 일을 말해 볼까요?'},
+ {y:3,g:0,t:'놀이터가 더 좋은 사람도, 도서관이 더 좋다는 편이 되어 이유를 말해 봐요.'},
+ {y:3,g:1,t:'급식 반찬 가짓수를 줄이고 맛있는 반찬을 하나 더 늘리자는 편의 가장 좋은 이유는?'},
+ {y:3,g:1,t:'방학을 짧게 하고 쉬는 날을 학기 중에 나눠 주자는 편의 가장 좋은 이유는?'},
+ {y:3,g:2,t:'학교에 휴대폰을 아예 가져오지 말자는 편과 가져와도 된다는 편 중, 내 생각과 다른 편을 맡아 봐요.'},
+ {y:3,g:2,t:'숙제를 모두 없애자는 편과 꼭 있어야 한다는 편 중, 내 생각과 다른 편을 맡아 봐요.'},
+ {y:4,g:1,t:'숙제를 안 해 오면 쉬는 시간에 해야 해요. 그런데 준비물을 안 가져오면 아무 일도 없어요. 두 일을 같은 기준으로 봐야 할까?'},
+ {y:4,g:1,t:'동생이 내 물건을 쓰면 꼭 물어보라고 해요. 그럼 나도 가족 물건을 쓸 때 꼭 물어봐야 할까?'},
+ {y:4,g:2,t:'건강을 위해 게임 시간을 줄여야 한다면, 늦게까지 공부하는 시간도 건강을 위해 줄여야 할까?'},
+ {y:4,g:2,t:'수업 중에 떠들면 안 된다면, 수업 중에 혼자 딴생각하는 것도 안 되는 걸까?'},
+ {y:5,g:1,a:'규칙은 지켜야 모두가 안전해.',b:'규칙이 너무 많으면 불편하고 재미가 없어.',t:'교실 규칙'},
+ {y:5,g:1,a:'용돈은 받는 대로 바로 쓰는 게 즐거워.',b:'용돈은 모아서 큰 걸 사는 게 더 좋아.',t:'용돈 쓰기'},
+ {y:5,g:2,a:'AI가 숙제를 도와주면 모르는 걸 빨리 배울 수 있어.',b:'AI가 숙제를 대신하면 내 머리로 생각할 기회가 줄어.',t:'AI와 숙제'},
+ {y:5,g:2,a:'경쟁이 있어야 더 열심히 하게 돼.',b:'경쟁보다 함께하면 더 많이 배울 수 있어.',t:'경쟁과 협력'},
+ {y:6,g:1,t:'우리 반 점심 메뉴 투표',d:[['메뉴','표'],['카레','9'],['짜장','8'],['비빔밥','7'],['돈가스','4']],q:'금요일 메뉴를 어떻게 정하면 좋을지 제안해 봐요.'},
+ {y:6,g:1,t:'쉬는 시간에 하는 일 (한 반 조사)',d:[['하는 일','학생 수'],['운동장 놀이','11'],['교실에서 이야기','8'],['책 읽기','5'],['그림 그리기','4']],q:'쉬는 시간 규칙을 하나 만든다면 무엇이 좋을지 제안해 봐요.'},
+ {y:6,g:2,t:'학년별 하루 스마트폰 사용 시간 (가상)',d:[['학년','평균 시간'],['4학년','1시간'],['5학년','1시간 30분'],['6학년','2시간 20분']],q:'가족 스마트폰 규칙을 만든다면 어떤 규칙을, 왜?'},
+ {y:8,g:1,t:'말이 하나도 안 통하는 곳에서도 마음을 전할 수 있을까?'},
+ {y:8,g:1,t:'꿈에서 한 일은 진짜 내가 한 일일까?'},
+ {y:8,g:2,t:'아직 태어나지 않은 사람들을 위해서도 지금 물건과 자원을 아껴야 할까?'},
+ {y:8,g:2,t:'모든 사람이 똑같이 생각하는 세상은 좋은 세상일까?'}];
+const essLv=p=>{const L=LVL(p);return L<0?6:L+1};
+const essPool=p=>{const lv=essLv(p),dl=DLV(p),g=dl==='low'?[0,1]:dl==='high'?[1,2]:[0,1,2];return ESS.filter(x=>ESY[x.y].l<=lv&&g.includes(x.g))};
+function essDrill(){
+ let cur=null;const p=P();
+ const o={name:'생각 넓히기',
+  topic:()=>(cur=fresh('ess',essPool(p))),
+  get how(){return `[${ESY[cur.y].n}] ${ESY[cur.y].how}`},
+  get think(){return ESY[cur.y].think},get speak(){return ESY[cur.y].speak},
+  get hints(){return ESY[cur.y].h},get checks(){return ESY[cur.y].c},
+  say:t=>t.y===5?`${t.t}. 첫째 친구: ${t.a} 둘째 친구: ${t.b}`:t.y===6?`${t.t}. ${t.q}`:t.t,
+  show:t=>{const ty=`<small class="note">${esc(ESY[t.y].n)}</small><br>`;
+   if(t.y===5)return `<div class="topic">${ty}주제: ${esc(t.t)}<br>🙂 가: “${esc(t.a)}”<br>🙂 나: “${esc(t.b)}”</div>`;
+   if(t.y===6)return `<div class="topic">${ty}${esc(t.t)}<table class="esst">${t.d.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table><small class="note">연습용 가상 자료예요.</small><br>${esc(t.q)}</div>`;
+   return `<div class="topic">${ty}${esc(t.t)}</div>`}};
+ speakDrill(o);
+}
+DRILLS.push({id:'ess',lv:3,name:'생각 넓히기',sub:'대학 논술 8유형을 말로 · 레벨이 오르면 유형이 늘어요',ex:'"공정하다는 건 똑같이 나누는 걸까?" → 뜻 정하기 → 안 맞는 예 → 고친 뜻',run:()=>essDrill()});
+DMETA.ess=['💭'];
+INTRO.ess={why:'대학 입시 논술도 결국 "입장 + 이유 + 반론 만나기"예요. 여러 질문 모양으로 미리 연습해요.',steps:['질문 모양 알기','틀대로 말하기','스스로 체크']};
 
 DRILLS.forEach(d=>{const r=d.run;d.run=()=>{CURD=d.id;intro(d,r)}});
 home();tabsUpdate();
