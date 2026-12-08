@@ -745,6 +745,7 @@ body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left
 .x9strip .x9n{width:22px;height:22px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.x9strip li.now{transform:none}}
 .btn.spk{background:var(--sun);color:#3a2300;box-shadow:0 4px 0 #c97800}.esst{margin:8px auto;border-collapse:collapse;font-size:14px}.esst th,.esst td{border:1px solid rgba(0,0,0,.15);padding:4px 10px}.esst th{background:rgba(0,0,0,.05)}
+body.hastabs #app,body.bsky.hastabs #app{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -938,7 +939,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v64 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v65 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
