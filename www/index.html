@@ -746,13 +746,21 @@ body.bsky .opt.cg{border-left:10px solid var(--ok)}body.bsky .opt.co{border-left
 @media(prefers-reduced-motion:reduce){.x9strip li.now{transform:none}}
 .btn.spk{background:var(--sun);color:#3a2300;box-shadow:0 4px 0 #c97800}.esst{margin:8px auto;border-collapse:collapse;font-size:14px}.esst th,.esst td{border:1px solid rgba(0,0,0,.15);padding:4px 10px}.esst th{background:rgba(0,0,0,.05)}
 body.hastabs #app,body.bsky.hastabs #app{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+
+body[data-mode] #app>section.band:not([data-tab])::before{display:block;margin:0 0 12px;padding:9px 14px;border-radius:14px;font-weight:800;font-size:15px;line-height:1.35}
+body[data-mode=prac] #app>section.band:not([data-tab])::before{content:'🏋️ 연습 중 · 틀려도 괜찮아요. 몇 번이든 다시 해요';background:#E7F8EF;color:#0B6B3A;border:2px dashed #34C77B}
+body[data-mode=test] #app>section.band:not([data-tab])::before{content:'🎯 실전 · 승급 시험 · 한 번에 진지하게! 끝나면 부모님이 확인해요';background:#FFE4E8;color:#9F1239;border:2px solid #E11D48}
+body[data-mode=match] #app>section.band:not([data-tab])::before{content:'🎯 실전 · 토론 경기 · 어른이 심판이에요';background:#FFE4E8;color:#9F1239;border:2px solid #E11D48}
+.rtag,.ptag{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;vertical-align:2px;white-space:nowrap}
+.rtag{background:#FFE4E8;color:#9F1239}.ptag{background:#E7F8EF;color:#0B6B3A}
+:root[data-theme=dark] body[data-mode=prac] #app>section.band:not([data-tab])::before{background:#0F3524;color:#A7F3C9}:root[data-theme=dark] body[data-mode=test] #app>section.band:not([data-tab])::before,:root[data-theme=dark] body[data-mode=match] #app>section.band:not([data-tab])::before{background:#4A1020;color:#FFC2CE}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body[data-mode=prac] #app>section.band:not([data-tab])::before{background:#0F3524;color:#A7F3C9}:root:not([data-theme=light]) body[data-mode=test] #app>section.band:not([data-tab])::before,:root:not([data-theme=light]) body[data-mode=match] #app>section.band:not([data-tab])::before{background:#4A1020;color:#FFC2CE}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <div id="toast" role="status"></div>
 <div id="upd" role="status"><span></span><button class="ug" type="button"></button><button class="un" type="button">나중에</button></div>
-<nav id="tabs" aria-label="주 메뉴" hidden><button data-t="home"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>홈</button><button data-t="menu"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>연습</button><button data-t="rec"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-7"/></svg>기록</button><button data-t="set"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button></nav>
+<nav id="tabs" aria-label="주 메뉴" hidden><button data-t="home"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>홈</button><button data-t="menu"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>연습 길</button><button data-t="rec"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-7"/></svg>기록</button><button data-t="set"><svg class="ti" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button></nav>
 <script>
 {
 const KEY='malssiat-v1', GOAL=15;
@@ -939,7 +947,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v65 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v66 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -965,7 +973,7 @@ function pathHome(o){
  const all=UNITS.flatMap(u=>u.ids.map(id=>DRILLS.find(x=>x.id===id)));
  const cur=all.find(d=>!why(d)&&!doneOf(d))||recommend(p,d=>!!why(d),open)||all[0];
  const pop=(d,x,L,dn)=>{const t2=d.id!=='test'&&tDone(p,d);
-  return `<div class="pop${L?' lk':''}" style="--x:${x}px"><b>${d.name}</b><span>${d.sub}</span>${L?`<em>🔒 ${L}</em>`:t2?'<em>이미 통과했어요!</em>':`<small>예) ${d.ex}</small><button class="gb" data-a="go" data-id="${d.id}">${dn?'다시 연습하기':'시작!'}</button>`}</div>`};
+  return `<div class="pop${L?' lk':''}" style="--x:${x}px"><b>${d.name}${TESTF[d.id]?' <em class="rtag">🎯 실전</em>':' <em class="ptag">🏋️ 연습</em>'}</b><span>${d.sub}</span>${L?`<em>🔒 ${L}</em>`:t2?'<em>이미 통과했어요!</em>':`<small>예) ${d.ex}</small><button class="gb" data-a="go" data-id="${d.id}">${dn?'다시 연습하기':'시작!'}</button>`}</div>`};
  const body=UNITS.map((u,ui)=>{
   const ds=u.ids.map(id=>DRILLS.find(x=>x.id===id)),ul=why(ds[0]),udone=ds.filter(doneOf).length;
   const rows=ds.map((d,k)=>{
@@ -992,7 +1000,7 @@ function pathHome(o){
 
 /* ===== 처음 화면(기본): 오늘의 연습 하나만 ===== */
 /* homeOne은 v57에서 새로 정의 */
-const seg=m=>`<div class="seg" role="group" aria-label="연습 방식">${[['solo','🧍 혼자'],['tog','👨‍👩‍👦 함께'],['path','🛤️ 연습의 길']].map(([k,t])=>`<button type="button" data-a="sgo" data-m="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>`;
+const seg=m=>`<div class="seg" role="group" aria-label="연습 방식">${[['path','🛤️ 연습의 길'],['solo','📋 혼자 목록'],['tog','👨‍👩‍👦 함께']].map(([k,t])=>`<button type="button" data-a="sgo" data-m="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>`;
 const sgo=b=>{sfx('ok');({solo:()=>menu(),tog:()=>together(),path:()=>pathHome()})[b.dataset.m]()};
 const home0=o=>{CURD=null;return S.hv==='lob'?lobby(o):homeOne(o)};
 const finGate=()=>{const p=P(),k=dayKey(Date.now());if(todayN(p)>=dayp(p)&&p.fd!==k){p.fd=k;save();dayDone(p);return true}return false};
@@ -1146,7 +1154,7 @@ function menu(){
  if(finGate())return;stop();CURD=null;const p=P(),open=p.stars>=GOAL||p.passed;
  const locked=d=>!!lockWhy(p,d);
  const rec=recommend(p,locked,open);
- const card=d=>{const L=locked(d);return `<button class="dr${L?' lock':''}" data-a="go" data-id="${d.id}"${L?' aria-disabled="true"':''}><span class="ic" aria-hidden="true">${L?'🔒':DMETA[d.id][0]}</span><span class="tx"><b>${d.name}</b><span>${d.sub}</span><small class="ex">예) ${d.ex}</small></span></button>`};
+ const card=d=>{const L=locked(d);return `<button class="dr${L?' lock':''}" data-a="go" data-id="${d.id}"${L?' aria-disabled="true"':''}><span class="ic" aria-hidden="true">${L?'🔒':DMETA[d.id][0]}</span><span class="tx"><b>${d.name}${TESTF[d.id]?' <em class="rtag">🎯 실전</em>':''}</b><span>${d.sub}</span><small class="ex">예) ${d.ex}</small></span></button>`};
  const secs=[['🗓️ 이달의 주제 · 한 달 준비',['mon'],'L3 말나무가 되면 열려요'],['💭 생각 넓히기 · 논술 8유형',['ess'],'L3 말나무가 되면 열려요'],['🎤 말하기 근육',['ele','two','grp'],''],['🧠 생각 근육',['gen','rea','evi','qmk','map','foul'],''],['🏅 승급 시험 · L1',['test'],''],['🤝 우군 만들기 · L2',['sum','rst','ally','test2'],'승급 시험을 통과하면 열려요'],['🌳 말나무 · L3',['reb','evd','src','test3'],'L2 승급 시험을 통과하면 열려요'],['🍎 말열매 · L4',['rbt','flow','newc','test4'],'L3 승급 시험을 통과하면 열려요'],['🌲 말숲 · L5',['flip','prep','test5'],'L4 승급 시험을 통과하면 열려요'],['🤝 우군 메이커 · L6',['stl','cons','test6'],'L5 승급 시험을 통과하면 열려요']];
  app.innerHTML=`<section class="band" data-tab="menu">${seg('solo')}
  <div class="me"><div>${seed(p.stars,p.passed)}</div><div><h2>${esc(kreal(p.name))}의 화분</h2>
@@ -2454,7 +2462,7 @@ function homeOne(){
 
  <div class="h6-quick">
   <button data-a="mon"><span aria-hidden="true">🗓️</span><b>이달의 주제</b><small>${esc(mt.t)}<br>${p.passed2?monSub():'L3부터 한 달 준비가 열려요'}</small></button>
-  <button data-a="menu2"><span aria-hidden="true">🧭</span><b>다른 연습</b><small>혼자 · 함께 · 토론 경기</small></button>
+  <button data-a="path"><span aria-hidden="true">🛤️</span><b>연습의 길</b><small>한 칸씩 따라가기<br>목록 · 함께 · 토론 경기도 여기서</small></button>
  </div>
  <p class="h6-week">이번 주 ${wd}일 연습 · 별 ${ws}개</p>
  </section>`;
@@ -2613,6 +2621,12 @@ updEl.querySelector('.ug').addEventListener('click',()=>{
 updEl.querySelector('.un').addEventListener('click',()=>{try{sessionStorage.setItem('mss-upd-skip',String(updWant))}catch(e){}updEl.classList.remove('on');document.body.classList.remove('hasupd')});
 chkUpd();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 
+/* ===== v66: 연습 vs 실전 표시 + 연습의 길을 탭으로 ===== */
+const setMode=m=>{if(m)document.body.dataset.mode=m;else delete document.body.dataset.mode};
+DRILLS.forEach(d=>{const r=d.run;d.run=(...a)=>{setMode(TESTF[d.id]?'test':'prac');return r(...a)}});
+{const dm=debateMatch;debateMatch=function(...a){setMode('match');return dm.apply(this,a)}}
+try{new MutationObserver(()=>{if(app.querySelector('[data-tab]'))setMode('')}).observe(app,{childList:true})}catch(e){}
+tabGo.menu=()=>pathHome();
 }
 </script>
 </body>
