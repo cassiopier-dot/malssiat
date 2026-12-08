@@ -763,6 +763,7 @@ body[data-mode=match] #app>section.band:not([data-tab])::before{content:'🎯 �
 .exl li em{display:block;font-style:normal;font-size:11px;font-weight:800;opacity:.75}
 .exl .s0,.frm .s0{border-color:#4F46E5;background:rgba(79,70,229,.08)}.exl .s1,.frm .s1{border-color:#10B964;background:rgba(16,185,100,.08)}.exl .s2,.frm .s2{border-color:#F59E0B;background:rgba(245,158,11,.10)}.exl .s3,.frm .s3{border-color:#E11D48;background:rgba(225,29,72,.07)}
 .frm{margin:10px 0;text-align:left}.frm b{font-size:13px}.frm li{font-weight:700}
+.exq{margin:4px 0 2px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.05);font-weight:700;line-height:1.45;text-align:left}.exa{margin:6px 0 0;font-size:13px;font-weight:700;opacity:.75;text-align:left}
 </style>
 </head>
 <body>
@@ -956,7 +957,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v67 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v68 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1055,7 +1056,7 @@ function intro(d,go){
  app.innerHTML=`<section class="band intro" data-intro="1"><div class="ihead"><span class="ic" aria-hidden="true">${DMETA[d.id][0]}</span><div><small>${seen?'다시 보는 설명':'이렇게 해요'}</small><h2>${esc(d.name)}</h2></div></div>
  <p class="iwhy"><b>왜 해요?</b> ${esc(I.why)}</p>
  <ol class="istep" aria-label="순서">${I.steps.map((t,i)=>`<li class="x9c${i}"><span class="x9n">${i+1}</span><b>${esc(t)}</b></li>`).join('')}</ol>
- ${n?`<div class="idemo"><p class="ilab"><b>본보기</b><button type="button" class="isay" data-a="isay" aria-label="본보기 들려주기">🔊 들려주기</button></p><p class="x9b">${parts.map((x,i)=>`<span class="x9p x9c${x[1]}" data-p="${i}"><i class="x9n">${x[1]+1}</i>${esc(x[0])}</span>`).join(' ')}</p></div>`:''}
+ ${n?`<div class="idemo"><p class="ilab"><b>본보기</b><button type="button" class="isay" data-a="isay" aria-label="본보기 들려주기">🔊 들려주기</button></p>${I.q?`<p class="exq">💬 ${esc(I.q)}</p>`:''}<p class="x9b">${parts.map((x,i)=>`<span class="x9p x9c${x[1]}" data-p="${i}"><i class="x9n">${x[1]+1}</i>${esc(x[0])}</span>`).join(' ')}</p></div>`:''}
  ${n?(first?tryH:`<details class="itrd"><summary>순서 맞춰 보기 (골라서 해요)</summary>${tryH}</details>`):''}
  <div class="row"><button class="btn x9go" data-a="ist"${first?' disabled aria-disabled="true"':''}>${first?'순서를 맞추면 열려요':'시작!'}</button></div>
  ${first?'<p class="note"><button type="button" class="lnk" data-a="isk">건너뛰고 바로 시작</button></p>':''}</section>`;
@@ -1150,12 +1151,12 @@ const REBS=[
 {c:'책을 읽고 나면 한 줄 느낌을 적어 보자.',r:'읽는 것만 해도 힘든데 쓰기까지 하면 재미없어.'}];
 const REB={name:'반박 받아치기',how:'상대가 내 주장에 반박했어요. 이기려 하지 말고 "맞아 → 그런데" 순서로 답해요. 사람 말고 생각만 이야기해요.',think:15,speak:40,
  topic:()=>fresh('reb',REBS),say:t=>`내 주장은 ${t.c} 상대의 반박은 ${t.r}`,
- show:t=>`<div class="topic">내 주장: “${esc(t.c)}”<br>상대의 반박: “${esc(t.r)}”<div class="note" style="margin-top:6px">예) 맞아, 재밌긴 해. 그런데 오래 하면 눈이 아파. 그래서 30분이 좋아.</div></div>`,
+ show:t=>`<div class="topic">내 주장: “${esc(t.c)}”<br>상대의 반박: “${esc(t.r)}”</div>`,
  hints:[[0,'맞아: 상대 말 중 맞는 부분'],[10,'그런데: 내 이유 하나'],[25,'그래서: 내 주장을 다시 한 번 말해요'],[33,'"어떻게 생각해?" 물어봐도 좋아요']],
  checks:['"맞아"로 상대 말 중 맞는 부분을 인정했다','"그런데"로 내 이유를 말했다','사람이 아니라 생각만 이야기했다','끝에 내 주장을 다시 말했다']};
 const OPPO=['게임은 평일에도 해도 돼.','쉬는 시간에는 운동장에 꼭 나가야 해.','용돈은 필요할 때마다 받는 게 좋아.','숙제는 없어지면 좋겠어.','급식은 먹기 싫은 건 안 먹어도 돼.','주말 늦잠은 하루 종일 자도 돼.'];
 const ALLY={name:'우군 만들기',how:'반대 의견을 이기려 하지 말고 우군으로 만들어요. 들었어 → 맞아 → 그런데 → 그럼 같이.',think:15,speak:40,
- topic:()=>fresh('ally',OPPO),show:t=>`<div class="topic">상대: "${esc(t)}"<div class="note" style="margin-top:6px">예) 네 말은 쉬고 싶다는 거지? 맞아, 쉬는 건 중요해. 그런데 오래 하면 눈이 아파. 그럼 30분만 같이 할까?</div></div>`,
+ topic:()=>fresh('ally',OPPO),show:t=>`<div class="topic">상대: "${esc(t)}"</div>`,
  hints:[[0,'들었어: 네 말은 ~라는 거지?'],[10,'맞아: 맞는 부분을 인정해요'],[20,'그런데: 내 생각 하나'],[30,'그럼 같이: 함께 정할 방법']],
  checks:['상대 말을 먼저 바꿔 말했다','상대 말에서 맞는 부분을 인정했다','"그런데"로 내 생각을 말했다','"그럼 같이"로 함께 정할 방법을 말했다']};
 
@@ -1187,7 +1188,7 @@ function speakDrill(o,fin){
   ${shown(topic)}
   <div class="row"><button class="btn ghost" data-a="tts">읽어 주기</button>${fin?'':'<button class="btn ghost" data-a="nxt">다른 질문</button>'}<button class="btn" data-a="start">시작 · 생각 ${o.think}초</button></div></section>`;
   H={menu,tts:()=>say(o.say?o.say(topic):topic),nxt:()=>{topic=o.topic();show()},
-   exs:()=>say(e.demo.map(x=>x[0]).join(' ')),
+   exs:()=>say((e.q?e.q+'. ':'')+e.demo.map(x=>x[0]).join(' ')),
    exr:()=>count(15,'예시 따라 읽기',null,`<div class="exc">${exHtml(e)}</div><p class="note">예시를 소리 내어 따라 읽어요. 다 읽으면 "바로 말할래요"를 눌러요.</p>`,show),
    start:()=>count(o.think,'생각하는 시간',null,shown(topic),()=>{skipLock=.5;count(o.speak,'말하는 시간',o.hints,shown(topic),()=>check(o.checks,n=>fin?fin(n):result(n,o.name,()=>speakDrill(o))))})};
  };
@@ -2655,9 +2656,22 @@ const EXTRA={
 const exOf=(o,fin)=>{if(fin)return null;const p=P();if(p.passed3)return null;
  const d=DRILLS.find(x=>x.name===o.name);if(!d||(d.lv||1)>3)return null;
  const k=d.id==='ess'?(o.exKey||''):d.id,src=EXTRA[k]||INTRO[k];
- if(!src||!src.demo||!FRAMES[k])return null;return {steps:src.steps,demo:src.demo,frame:FRAMES[k]}};
-const exHtml=e=>`<ol class="exl">${e.demo.map(([t,i])=>`<li class="s${i%4}"><em>${esc(e.steps[i]||'')}</em>${esc(t)}</li>`).join('')}</ol>`;
+ if(!src||!src.demo||!FRAMES[k])return null;return {q:src.q,steps:src.steps,demo:src.demo,frame:FRAMES[k]}};
+const exHtml=e=>`${e.q?`<p class="exq">💬 ${esc(e.q)}</p><p class="exa">👇 이렇게 대답했어요</p>`:''}<ol class="exl">${e.demo.map(([t,i])=>`<li class="s${i%4}"><em>${esc(e.steps[i]||'')}</em>${esc(t)}</li>`).join('')}</ol>`;
 const frameHtml=e=>`<div class="frm"><b>말하기 틀</b><ol>${e.frame.map((t,i)=>`<li class="s${i%4}">${esc(t)}</li>`).join('')}</ol></div>`;
+
+/* ===== v68: 예시 검수 — 상황(질문) 붙이기, 앞뒤가 맞게 고치기, 문제 은행과 겹치지 않게 ===== */
+Object.assign(INTRO.ele,{q:'질문: 제일 좋아하는 간식은?',demo:[['떡볶이!',0],['매콤하고 쫄깃해서 좋아.',1],['그래서 떡볶이가 최고야.',2]]});
+Object.assign(INTRO.two,{q:'질문: 아침에 빵과 밥 중 뭐가 더 좋아?',demo:[['나는 밥이 좋아.',0],['이유는 두 가지야.',1],['첫째, 든든해서 점심까지 배가 안 고파. 둘째, 반찬을 골라 먹을 수 있어.',2]]});
+Object.assign(INTRO.grp,{q:'낱말 9개: 사과, 당근, 고등어, 포도, 오이, 연어, 바나나, 배추, 오징어',demo:[['크게 세 종류야.',0],['첫째는 과일 묶음이야. 사과, 포도, 바나나.',1],['둘째는 채소 묶음, 당근·오이·배추. 셋째는 바다 음식 묶음, 고등어·연어·오징어야.',2]]});
+Object.assign(INTRO.rst,{q:'동생이 말했어요: "나는 학교까지 걸어가는 게 좋아. 걸으면 친구랑 이야기할 수 있거든."',steps:['네 말은 (주장)','이유도 바꿔 말하기','맞는지 묻기'],demo:[['네 말은 학교까지 걸어가는 게 좋다는 거지?',0],['걸으면 친구랑 이야기할 수 있어서 그렇다는 거지?',1],['내가 맞게 들었어?',2]]});
+Object.assign(INTRO.ally,{q:'동생이 말했어요: "숙제하기 싫어. 그냥 쉬고 싶어."',demo:[['네 말은 쉬고 싶다는 거지? 맞아, 쉬는 것도 중요해.',0],['그런데 숙제를 안 하면 내일 낼 게 없어.',1],['그럼 같이 10분 쉬고 숙제할까?',2]]});
+Object.assign(INTRO.reb,{q:'내 주장: "게임은 하루 30분만 하자." · 친구의 반박: "게임은 재밌잖아. 더 하고 싶어."',demo:[['맞아, 게임이 재밌긴 해.',0],['그런데 오래 하면 눈이 아프고 숙제할 시간이 줄어.',1],['그래서 나는 30분이 좋다고 생각해.',2]]});
+FRAMES.rst=['네 말은 ___라는 거지?','___ 때문에 그렇다는 거지?','내가 맞게 들었어?'];
+FRAMES.ally=['네 말은 ___라는 거지? 맞아, ___도 중요해.','그런데 ___.','그럼 같이 ___ 할까?'];
+EXTRA.ess1={q:'질문: 교실에서 화분을 키우면 좋을까?',steps:['내 생각','이유','반대쪽 말','그래도 내 생각'],demo:[['저는 교실에서 화분을 키우면 좋다고 생각해요.',0],['왜냐하면 물을 주면서 책임감이 생기거든요.',1],['반대쪽은 방학 때 돌볼 사람이 없다고 할 수도 있어요.',2],['그래도 저는 당번을 정하면 키울 수 있다고 생각해요.',3]]};
+EXTRA.ess2={q:'질문: 선물이란 뭘까? 가게에서 산 물건만 선물일까?',steps:['뜻 한 문장','안 맞는 예','고친 뜻'],demo:[['선물은 가게에서 산 물건이에요.',0],['그런데 친구가 직접 쓴 편지도 받으면 선물 같아요.',1],['그래서 선물은 상대를 생각하며 주는 것이라고 고칠래요.',2]]};
+EXTRA.ess7={q:'질문: 실수했지만 배운 일이 있나요?',steps:['있었던 일','느낀 점','달라진 점'],demo:[['발표할 때 너무 빨리 말해서 친구들이 못 알아들었어요.',0],['그때 부끄러웠지만 어떻게 고칠지 생각했어요.',1],['그래서 지금은 발표 전에 천천히 한 번 읽어 봐요.',2]]};
 /* ===== v66: 연습 vs 실전 표시 + 연습의 길을 탭으로 ===== */
 const setMode=m=>{if(m)document.body.dataset.mode=m;else delete document.body.dataset.mode};
 DRILLS.forEach(d=>{const r=d.run;d.run=(...a)=>{setMode(TESTF[d.id]?'test':'prac');return r(...a)}});
