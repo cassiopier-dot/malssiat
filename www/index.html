@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>말씨앗 토론 연습</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="말씨앗"><meta name="theme-color" content="#0E7490"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="말씨앗"><meta name="theme-color" content="#D9467F"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -753,7 +753,6 @@ body[data-mode=test] #app>section.band:not([data-tab])::before{content:'🎯 실
 body[data-mode=match] #app>section.band:not([data-tab])::before{content:'🎯 실전 · 토론 경기 · 어른이 심판이에요';background:#FFE4E8;color:#9F1239;border:2px solid #E11D48}
 .rtag,.ptag{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;vertical-align:2px;white-space:nowrap}
 .rtag{background:#FFE4E8;color:#9F1239}.ptag{background:#E7F8EF;color:#0B6B3A}
-:root[data-theme=dark] body[data-mode=prac] #app>section.band:not([data-tab])::before{background:#0F3524;color:#A7F3C9}:root[data-theme=dark] body[data-mode=test] #app>section.band:not([data-tab])::before,:root[data-theme=dark] body[data-mode=match] #app>section.band:not([data-tab])::before{background:#4A1020;color:#FFC2CE}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body[data-mode=prac] #app>section.band:not([data-tab])::before{background:#0F3524;color:#A7F3C9}:root:not([data-theme=light]) body[data-mode=test] #app>section.band:not([data-tab])::before,:root:not([data-theme=light]) body[data-mode=match] #app>section.band:not([data-tab])::before{background:#4A1020;color:#FFC2CE}}
 
 .exc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
 .exc summary{font-weight:800;cursor:pointer}
@@ -765,16 +764,16 @@ body[data-mode=match] #app>section.band:not([data-tab])::before{content:'🎯 �
 .frm{margin:10px 0;text-align:left}.frm b{font-size:13px}.frm li{font-weight:700}
 .exq{margin:4px 0 2px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.05);font-weight:700;line-height:1.45;text-align:left}.exa{margin:6px 0 0;font-size:13px;font-weight:700;opacity:.75;text-align:left}
 
-/* ===== v69 색 정리: 한 가지 체계 (잎 초록 + 금잔화 노랑 + 실전 산딸기) ===== */
-:root{--bg:light-dark(#F4F7F1,#0F1511);--card:light-dark(#FFFFFF,#172019);--ink:light-dark(#17231B,#E6EEE7);--mut:light-dark(#5B6A5F,#9BAA9F);--line:light-dark(#DCE4D8,#2A362D);
- --leaf:light-dark(#2E7D4F,#5BC48A);--leaf2:light-dark(#2E7D4F,#5BC48A);--leaf3:light-dark(#1F5A37,#2E7D4F);--on:light-dark(#FFFFFF,#0F1511);
- --sun:#F2B705;--star:light-dark(#946500,#F5C842);--tint:light-dark(#EAF2E6,#1C2A20);--tint2:light-dark(#EEF4EA,#1A261E);
- --real:light-dark(#B8325F,#F27BA4);--realt:light-dark(#FBE8EF,#3A1724);--hero:var(--leaf)}
+/* ===== v70 색 정리: 딸기우유 핑크(연습) + 민트(실전) + 금잔화 노랑 ===== */
+:root{--bg:light-dark(#FFF5F9,#1A1016);--card:light-dark(#FFFFFF,#26171F);--ink:light-dark(#2C1824,#F7E8EF);--mut:light-dark(#775A6A,#C9A9B9);--line:light-dark(#F7D8E6,#432A38);
+ --leaf:light-dark(#D9467F,#F27BAA);--leaf2:light-dark(#D9467F,#F27BAA);--leaf3:light-dark(#A52E5F,#B8456F);--on:light-dark(#FFFFFF,#2A0F1C);
+ --sun:#F2B705;--star:light-dark(#946500,#F5C842);--tint:light-dark(#FDE3EE,#3A1D2C);--tint2:light-dark(#FEEDF4,#2F1A25);
+ --real:light-dark(#0F7F6E,#4FD1B8);--realt:light-dark(#DDF3EF,#10312C);--hero:var(--leaf)}
 body{background:var(--bg)}
 body.bsky,body.lob,body.pth{background:var(--bg)}
-.h6{--br:light-dark(#2E7D4F,#3E9E68);--brd:light-dark(#1F5A37,#8FDDB0)}
+.h6{--br:light-dark(#D9467F,#C2467D);--brd:light-dark(#A52E5F,#F7A8C6)}
 body.bsky #app>.band{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 2px light-dark(rgba(23,35,27,.06),rgba(0,0,0,.3))}
-body.bsky .sh{background:var(--tint);color:light-dark(#1F5A37,#8FDDB0);border:0;box-shadow:none}
+body.bsky .sh{background:var(--tint);color:light-dark(#A52E5F,#F7A8C6);border:0;box-shadow:none}
 body.bsky .topic{background:var(--tint2)}
 .btn{background:var(--leaf);color:var(--on);box-shadow:0 4px 0 var(--leaf3)}
 .btn:active{box-shadow:0 1px 0 var(--leaf3)}
@@ -782,13 +781,13 @@ body.bsky .topic{background:var(--tint2)}
 .opt,.chk,.dr,.pl{border-width:1.5px}
 #tabs{background:var(--card);border-top:1px solid var(--line)}
 #tabs button[aria-current=page]{color:var(--leaf);background:var(--tint)}
-body[data-mode=prac] #app>section.band:not([data-tab])::before{background:var(--tint);color:light-dark(#1F5A37,#A7E8C3);border:1.5px dashed light-dark(#5FA77C,#3E9E68)}
+body[data-mode=prac] #app>section.band:not([data-tab])::before{background:var(--tint);color:light-dark(#A52E5F,#F7B8CF);border:1.5px dashed light-dark(#E58BB0,#C2467D)}
 body[data-mode=test] #app>section.band:not([data-tab])::before,body[data-mode=match] #app>section.band:not([data-tab])::before{background:var(--realt);color:var(--real);border:1.5px solid var(--real)}
-.rtag{background:var(--realt);color:var(--real)}.ptag{background:var(--tint);color:light-dark(#1F5A37,#A7E8C3)}
-.exl .s0,.frm .s0{border-color:#2E7D4F;background:light-dark(rgba(46,125,79,.08),rgba(91,196,138,.12))}
+.rtag{background:var(--realt);color:var(--real)}.ptag{background:var(--tint);color:light-dark(#A52E5F,#F7B8CF)}
+.exl .s0,.frm .s0{border-color:#D9467F;background:light-dark(rgba(217,70,127,.08),rgba(242,123,170,.14))}
 .exl .s1,.frm .s1{border-color:#2A7FA8;background:light-dark(rgba(42,127,168,.08),rgba(42,127,168,.18))}
 .exl .s2,.frm .s2{border-color:#C98A00;background:light-dark(rgba(242,183,5,.12),rgba(242,183,5,.14))}
-.exl .s3,.frm .s3{border-color:#B8325F;background:light-dark(rgba(184,50,95,.07),rgba(242,123,164,.14))}
+.exl .s3,.frm .s3{border-color:#0F7F6E;background:light-dark(rgba(15,127,110,.08),rgba(79,209,184,.14))}
 .exc{border:1px solid var(--line)}
 :focus-visible{outline:3px solid light-dark(#2A7FA8,#7CC4E6);outline-offset:2px}
 </style>
@@ -984,16 +983,16 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v69 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v70 · 2026-12-08';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
- {t:'말하기 근육',n:'L1',c:'#2E7D4F',d:'#1F5A37',ids:['ele','two','grp'],s:'결론부터, 이유와 함께 또박또박'},
+ {t:'말하기 근육',n:'L1',c:'#D9467F',d:'#A52E5F',ids:['ele','two','grp'],s:'결론부터, 이유와 함께 또박또박'},
  {t:'생각 근육',n:'L1',c:'#2A7FA8',d:'#1D5E7E',ids:['gen','rea','evi','qmk','map','foul','test'],s:'토론거리·이유·증거를 알아보고 승급'},
- {t:'우군 만들기',n:'L2',c:'#B8325F',d:'#8A2347',ids:['sum','rst','ally','test2'],s:'들어 주고 인정하며 내 편 만들기'},
+ {t:'우군 만들기',n:'L2',c:'#D9742A',d:'#A4551A',ids:['sum','rst','ally','test2'],s:'들어 주고 인정하며 내 편 만들기'},
  {t:'말나무',n:'L3',c:'#4D8F2A',d:'#376B1D',ids:['reb','evd','src','test3'],s:'근거와 출처를 대고 받아치기'},
  {t:'말열매',n:'L4',c:'#B07800',d:'#7E5600',ids:['rbt','flow','newc','test4'],s:'상대 이유를 듣고 정확히 반론하기'},
- {t:'말숲',n:'L5',c:'#3F6E5E',d:'#2B4E42',ids:['flip','prep','test5'],s:'짧게 준비하고 양쪽 다 말하기'},
+ {t:'말숲',n:'L5',c:'#0F7F6E',d:'#0A5C50',ids:['flip','prep','test5'],s:'짧게 준비하고 양쪽 다 말하기'},
  {t:'우군 메이커',n:'L6',c:'#6B4FA0',d:'#4E3878',ids:['stl','cons','test6'],s:'상대 편을 먼저 세우고 함께 정하기'}];
 const XS=[0,46,72,46,0,-46,-72,-46];
 const LREQ={2:'passed',3:'passed2',4:'passed3',5:'passed4',6:'passed5'};
