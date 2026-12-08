@@ -954,8 +954,8 @@ const weekInfo=()=>{
  const cur=wk(Date.now()),done=set.has(cur);let n=0,k=done?cur:cur-1;while(set.has(k)){n++;k--}
  return {n,done,msg:done?'이번 주에도 씨앗이 자랐어요! 더 해도 좋아요.':n?`${n}주째 이어 오고 있어요. 이번 주 한 걸음만 해 볼까요?`:'말할수록 씨앗이 자라요. 오늘은 누가 연습할까요?'};
 };
-const DMETA={ele:['🛗'],two:['2️⃣'],grp:['🧺'],gen:['🔍'],rea:['⚖️'],evi:['🗂️'],qmk:['❓'],map:['🌿'],foul:['🔔'],sum:['📝'],rst:['👂'],ally:['🤝'],test2:['🎖️'],reb:['🛡️'],evd:['📚'],test:['🏅']};
-const TMETA={sw:'🔄',al:'📖',pr:'📜',tk:'💬',rf:'🪞',vt:'🗳️',sp:'✂️',bk:'🙈',tn:'🤝',as:'📏'};
+const DMETA={ele:['🏢'],two:['2️⃣'],grp:['🧺'],gen:['🔍'],rea:['⚖️'],evi:['🗂️'],qmk:['❓'],map:['🌿'],foul:['🔔'],sum:['📝'],rst:['👂'],ally:['🤝'],test2:['🎖️'],reb:['🛡️'],evd:['📚'],test:['🏅']};
+const TMETA={sw:'🔄',al:'📖',pr:'📜',tk:'💬',rf:'🔁',vt:'🗳️',sp:'✂️',bk:'🙈',tn:'🤝',as:'📏'};
 const lastDone=(p,d)=>{const i=p.log.findIndex(l=>l.drill===d.name);return i<0?1e9:i};
 const recommend=(p,locked,open)=>{
  if(open&&!p.passed)return DRILLS.find(d=>d.id==='test');
@@ -983,7 +983,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v72 · 2026-12-08';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v73 · 2026-12-09';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
