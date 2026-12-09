@@ -813,6 +813,14 @@ body[data-mode=test] #app>section.band:not([data-tab])::before,body[data-mode=ma
 .setbar b{background:var(--leaf);color:var(--on);border-radius:99px;padding:3px 12px;font-size:15px}
 .sdots{letter-spacing:3px;color:var(--leaf);font-size:18px}
 .center .setbar{justify-content:center}
+
+/* ===== v80: 게이지 ===== */
+.sgauge{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.sgb{flex:1;height:16px;border-radius:99px;background:var(--realt);border:2px solid var(--leaf);overflow:hidden}
+.sgb i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--real));border-radius:99px;transition:width .6s cubic-bezier(.2,.9,.3,1)}
+.sgauge span{font-weight:700;font-size:14px;color:var(--leaf3);white-space:nowrap}
+.tinyl{text-align:center;margin:10px 0 0}
+.tinyl button{background:none;border:0;color:var(--ink2,#7a5b69);font-size:13px;text-decoration:underline;padding:8px 14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1006,7 +1014,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v79 · 2026-12-09';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v80 · 2026-12-09';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1227,7 +1235,8 @@ function menu(){
 }
 
 let SS=null;const SETLEN=5;
-const SETN=()=>DRILLS.filter(d=>['ele','two','grp','rst','ally','reb','ess'].includes(d.id)).map(d=>d.name);
+const SETN=()=>DRILLS.filter(d=>['ele','two','grp','rst','ally','reb','ess','map'].includes(d.id)).map(d=>d.name);
+const setGauge=(k,txt)=>{const n=Math.min(k,SETLEN);return `<div class="sgauge" role="progressbar" aria-valuemin="0" aria-valuemax="${SETLEN}" aria-valuenow="${n}"><div class="sgb"><i style="width:${n/SETLEN*100}%"></i></div><span>${txt||n+'/'+SETLEN}</span></div>`};
 const setDots=k=>{const n=Math.min(k,SETLEN);return `<span class="sdots" aria-hidden="true">${'●'.repeat(n)}${'○'.repeat(SETLEN-n)}</span>`};
 function speakDrill(o,fin,cont){
  const sm=!fin&&SETN().includes(o.name);if(sm&&(!cont||!SS||SS.name!==o.name))SS={name:o.name,k:0};
@@ -1237,7 +1246,7 @@ function speakDrill(o,fin,cont){
  const shown=t=>{const e=ex();return shown0(t)+(e?frameHtml(e):'')};
  const show=()=>{
   stop();const e=ex(),n=e?P().log.filter(l=>l.drill===o.name).length:0;
-  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(o.name)}</h2>${sm?`<p class="setbar">${SS.k<SETLEN?`<b>${SS.k+1}/${SETLEN}번째 문제</b> ${setDots(SS.k)}`:`<b>보너스 ${SS.k-SETLEN+1}번째</b> ${setDots(SETLEN)}`}</p>`:''}<p class="how">${esc(o.how)}</p>${strip(-1)}
+  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(o.name)}</h2>${sm?(SS.k<SETLEN?setGauge(SS.k,`${SS.k+1}번째 문제 · ${SS.k}/${SETLEN}`):setGauge(SETLEN,`보너스 ${SS.k-SETLEN+1}번째`)):''}<p class="how">${esc(o.how)}</p>${strip(-1)}
   ${e?(n>=3?`<details class="exc"><summary>👀 예시 다시 보기</summary>${exHtml(e)}</details>`:`<div class="exc"><p class="exh">👀 1. 먼저 예시를 봐요 <small>(다른 주제)</small></p>${exHtml(e)}<div class="row"><button class="btn ghost" data-a="exs">🔊 예시 듣기</button><button class="btn ghost" data-a="exr">🗣️ 예시 따라 읽기</button></div></div>`)+'<p class="exh">✏️ '+(n>=3?'':'2. ')+'이제 내 차례: 이 주제로 틀에 넣어 말해요</p>':''}
   ${shown(topic)}
   <div class="row"><button class="btn ghost" data-a="tts">읽어 주기</button>${fin?'':'<button class="btn ghost" data-a="nxt">다른 질문</button>'}<button class="btn" data-a="start">시작 · 생각 ${o.think}초</button></div></section>`;
@@ -1283,12 +1292,12 @@ function result(n,name,again,sm){
  n=Math.min(3,n);const p=P(),b4=stg(p);award(n,name);const up=stg(p)>b4;
  const ss=sm&&SS&&SS.name===name?(SS.k++,SS.k):0,fin5=ss===SETLEN,bonus=ss>SETLEN;
  const msg=['괜찮아, 다음엔 더 잘할 수 있어!','좋아, 하나씩 늘려 가자!','거의 다 왔어!','완벽해!'][n];
- app.innerHTML=`<section class="band center">${n===3||up?confetti():''}<div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h2>${fin5?'5문제 끝! 👏':msg}</h2>${ss?`<p class="setbar">${bonus?`<b>보너스 ${ss-SETLEN}번째 끝</b>`:`<b>${Math.min(ss,SETLEN)}/${SETLEN}</b> ${setDots(ss)}`}</p>`:''}${mascotSay(up?'우와, 화분이 한 단계 자랐어요!':n?'오늘도 말씨앗이 쑥 자랐어요!':'쉬어 가도 괜찮아요. 다시 하면 돼요!',true)}<div class="mid${n?' grow':''}${up?' lvup':''}">${seed(p.stars,p.passed)}</div>${up?`<p class="lvmsg" role="status">🌱 ${STG[b4]} → ${STG[stg(p)]}</p>`:''}
+ app.innerHTML=`<section class="band center">${n===3||up?confetti():''}<div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h2>${fin5?'🎉 5문제 완료!':msg}</h2>${ss?setGauge(Math.min(ss,SETLEN),bonus?`보너스 ${ss-SETLEN}번째 끝`:`${Math.min(ss,SETLEN)}/${SETLEN}`):''}${mascotSay(up?'우와, 화분이 한 단계 자랐어요!':n?'오늘도 말씨앗이 쑥 자랐어요!':'쉬어 가도 괜찮아요. 다시 하면 돼요!',true)}<div class="mid${n?' grow':''}${up?' lvup':''}">${seed(p.stars,p.passed)}</div>${up?`<p class="lvmsg" role="status">🌱 ${STG[b4]} → ${STG[stg(p)]}</p>`:''}
  <p>모은 별 ${p.stars}개${p.stars>=GOAL&&!p.passed?' · 승급 시험이 열렸어요!':''}</p>
  ${(()=>{const c=p.log.filter(l=>l.drill===name).length;return c&&!ss?`<p class="note">🔁 「${esc(name)}」 ${c}번째 · 한 번 더 누르면 새 문제가 나와요</p>`:''})()}
- ${fin5?'<p class="note">여기서 끝내도 돼요. 더 하고 싶으면 보너스로 계속해요.</p>':''}
- <div class="row">${ss?(ss>=SETLEN?`<button class="btn" data-a="menu">끝내기</button><button class="btn ghost" data-a="again">${bonus?'하나 더':'더 하기 (보너스)'}</button>`:`<button class="btn ghost" data-a="menu">그만하기</button><button class="btn" data-a="again">다음 문제 (${ss+1}/${SETLEN})</button>`):'<button class="btn ghost" data-a="menu">메뉴</button><button class="btn" data-a="again">한 번 더</button>'}</div></section>`;
- H={menu,again};
+ <div class="row">${ss?(ss>=SETLEN?`<button class="btn" data-a="hm">끝내기 · 다음 학습으로</button>`:`<button class="btn" data-a="again">다음 문제 (${ss+1}/${SETLEN})</button>`):'<button class="btn ghost" data-a="menu">메뉴</button><button class="btn" data-a="again">한 번 더</button>'}</div>
+ ${ss?(ss>=SETLEN?`<p class="tinyl"><button data-a="again">${bonus?'하나 더 하기':'더하기'}</button></p>`:`<p class="tinyl"><button data-a="hm">그만하기</button></p>`):''}</section>`;
+ H={menu,again,hm:()=>home()};
 }
 
 function quiz(){
@@ -1770,11 +1779,12 @@ function qmake(){
 }
 
 /* ===== 논증 지도 ===== */
-function amap(tp){
+function amap(tp,cont){
  stop();
+ if(!cont||!SS||SS.name!=='논증 지도')SS={name:'논증 지도',k:0};
  tp=tp||pickT();
  const F=[['c','내 주장은?','예) 탄산음료는 가끔 마셔도 돼요'],['r1','이유 1','예) 가끔은 몸에 큰 문제가 없어요'],['r2','이유 2 (선택)','예) 친구들과 함께하는 즐거움이 있어요'],['o','상대는 뭐라고 반박할까?','예) 자주 마시게 될 수 있어'],['a','그 반박에 내 답은?','예) 횟수를 정해 두면 괜찮아']];
- app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>논증 지도</h2><p class="how">주장 하나에 이유를 달고, 상대의 반박과 내 답까지 가지로 이어 봐요.</p>
+ app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>논증 지도</h2>${SS.k<SETLEN?setGauge(SS.k,`${SS.k+1}번째 지도 · ${SS.k}/${SETLEN}`):setGauge(SETLEN,`보너스 ${SS.k-SETLEN+1}번째`)}<p class="how">주장 하나에 이유를 달고, 상대의 반박과 내 답까지 가지로 이어 봐요.</p>
  <div class="topic">${esc(tp)}</div><div class="row"><button class="btn ghost" data-a="nt">🔄 다른 주제</button></div>
  <div class="recard">${F.map(f=>`<label>${f[1]}<input id="mp_${f[0]}" maxlength="60" placeholder="${esc(f[2])}" style="width:100%;margin:6px 0 10px"></label>`).join('')}</div>
  <div class="row"><button class="btn" data-a="mk">지도 만들기</button></div>
@@ -1786,18 +1796,18 @@ function amap(tp){
   app.innerHTML=`<section class="band"><h2>우리 지도가 완성됐어요</h2>
   <div class="tree"><div><small>주장</small>${fld(v.c)}</div><div class="l1"><small>이유 1</small>${fld(v.r1)}</div>${v.r2?`<div class="l1"><small>이유 2</small>${esc(v.r2)}</div>`:''}<div class="l2"><small>상대의 반박</small>${fld(v.o)}</div><div class="l3"><small>내 답</small>${fld(v.a)}</div></div>
   <p class="center stars" style="margin-top:14px">${'★'.repeat(n)}</p><p class="center">별 ${p.stars}개 · 이 지도를 보고 말로 한 번 해 봐요.</p>
-  <div class="row"><button class="btn ghost" data-a="menu">메뉴</button><button class="btn" data-a="again">새 지도</button></div></section>`;
-  H={menu,again:()=>amap()}};
+  ${(()=>{const k=++SS.k,f5=k===SETLEN,bn=k>SETLEN;return setGauge(Math.min(k,SETLEN),bn?`보너스 ${k-SETLEN}번째 끝`:`${k}/${SETLEN}`)+`<div class="row">${k>=SETLEN?'<button class="btn" data-a="hm">끝내기 · 다음 학습으로</button>':`<button class="btn" data-a="again">다음 지도 (${k+1}/${SETLEN})</button>`}</div><p class="tinyl"><button data-a="${k>=SETLEN?'again':'hm'}">${k>=SETLEN?(bn?'하나 더 하기':'더하기'):'그만하기'}</button></p>`})()}</section>`;
+  H={menu,again:()=>amap(undefined,true),hm:()=>home()}};
  /* 말로 한 경우: 옆 사람이 듣고 한 것만 눌러 준다(점검만) */
  const CK=['주장을 말했어요','이유를 말했어요','이유를 하나 더 말했어요 (보너스)','상대의 반박을 생각했어요','반박에 내 답을 말했어요'];
  const side=t=>{const on=CK.map(()=>false);
   app.innerHTML=`<section class="band"><button class="back" data-a="bk">← 다시</button><h2>옆에서 확인해 줘요</h2><p class="how">말하는 사람이 혼자 말했어요. 옆 사람은 <b>들은 것만 눌러요.</b> 다 눌러야 하는 건 아니에요. 별은 말한 만큼 올라가요.</p>
   <div class="checks">${CK.map((c,i)=>`<button class="chk" data-a="tg" data-i="${i}" aria-pressed="false">${c}</button>`).join('')}</div>
   <div class="row"><button class="btn" data-a="ok">확인 끝 → 넘어가기</button></div></section>`;
-  H={menu,bk:()=>amap(tp),tg:b=>{const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]))},
+  H={menu,bk:()=>amap(tp,true),tg:b=>{const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]))},
    ok:()=>{const core=[0,1,3,4].every(i=>on[i]),n=(core?2:1)+((on[2]||t.r2)?1:0);
     S.fam.maps.push({d:Date.now(),name:P().name,c:t.c||'(말로 한 지도)',r1:t.r1||'',r2:t.r2||'',o:t.o||'',a:t.a||'',spoken:true});S.fam.maps=S.fam.maps.slice(-20);save();finish(t,n)}}};
- H={menu,nt:()=>amap(),spk:()=>side(read()),mk:()=>{
+ H={menu,nt:()=>amap(undefined,true),spk:()=>side(read()),mk:()=>{
   const v=read();
   if(!v.c||!v.r1||!v.o||!v.a){toast('주장, 이유 1, 반박, 내 답을 써요. 말로 했으면 아래 버튼을 눌러요');return}
   const n=v.r2?3:2;
@@ -2752,6 +2762,7 @@ const EXV={
 /* ===== v75: 새 문제 은행 대폭 확대 (같은 문제가 한참 뒤에야 다시 나오게) ===== */
 TOPICS.push('방학에 학원을 하나도 안 다니면 좋을까?','친구 생일에 직접 만든 선물과 산 선물 중 뭐가 좋을까?','학교에 반려동물을 데려와도 될까?','소풍은 가까운 곳과 먼 곳 중 어디가 좋을까?','교실에서 음악을 틀어 놓고 공부해도 될까?','점심시간에 먼저 먹은 친구는 먼저 놀러 가도 될까?','하루에 게임 대신 책을 읽으면 뭐가 좋을까?','우리 반 이름을 투표로 정하면 어떨까?','비 오는 날에도 운동장에서 놀 수 있게 해야 할까?','수학과 국어 중 더 중요한 과목은?','숙제를 아침에 하는 것과 저녁에 하는 것 중 뭐가 좋을까?','가족 여행은 산과 바다 중 어디가 좋을까?','학교에 일찍 가는 것과 딱 맞게 가는 것 중 뭐가 좋을까?','친구와 싸웠을 때 먼저 사과해야 할까?','용돈은 모으는 게 좋을까, 쓰는 게 좋을까?','교실 청소는 학생이 해야 할까?','쉬는 시간에 책 읽기와 운동 중 뭐가 더 좋을까?','내 방은 혼자 쓰는 게 좋을까, 형제와 같이 쓰는 게 좋을까?','생일 파티는 크게 하는 게 좋을까, 작게 하는 게 좋을까?','아침에 운동을 하면 좋을까?','시험은 없는 게 좋을까?','학교 급식에 디저트가 매일 나오면 좋을까?','방과 후에는 집에 바로 가는 게 좋을까, 친구와 놀다 가는 게 좋을까?','하루 중 가장 좋은 시간은 아침일까, 저녁일까?','우리 가족 저녁 메뉴는 아이도 정해야 할까?','교실에 화분이 있으면 좋을까?');
 TOPICS_H.push('학교 시험을 없애고 발표로 평가하면 좋을까?','숙제 검사는 선생님이 꼭 해야 할까?','학교에서 휴대폰을 쓰는 시간을 정해 주어야 할까?','모둠 활동에서 점수는 모두 같게 줘야 할까?','교실 CCTV가 있으면 좋을까?','학생도 선생님을 평가해도 될까?','수업 시간에 AI를 써도 될까?','학년마다 교복을 바꿔 입어도 될까?','학교 앞 놀이터에서 늦게까지 놀아도 될까?','쉬는 시간을 줄이고 수업을 늘려도 될까?','학급 규칙은 선생님이 정하는 게 좋을까, 학생이 정하는 게 좋을까?','용돈 기록은 꼭 써야 할까?','친구 사이에서 비밀을 지키는 것은 언제나 옳을까?','학교에 지각하면 벌을 꼭 줘야 할까?');
+TOPICS.push('친구가 비밀을 말했는데 부모님께 말해야 할까?','용돈은 정해진 날에 주는 게 좋을까, 심부름하고 받는 게 좋을까?','동물원은 없어져야 할까?','학교 급식에서 먹기 싫은 반찬은 안 먹어도 될까?','게임에서 이기려고 반칙을 쓴 친구와 계속 놀아야 할까?','플라스틱 빨대를 못 쓰게 하는 게 옳을까?','우리 동네에 놀이터와 도서관 중 하나만 짓는다면?','거짓말을 해도 되는 때가 있을까?','운동회에서 달리기 순위를 매기지 않으면 좋을까?','방 청소는 내가 알아서 할 때가 좋을까, 정해 두는 게 좋을까?','나중에 사는 곳은 도시와 시골 중 어디가 좋을까?','로봇이 선생님이 되면 좋을까?','새 학기에 짝은 내가 고르는 게 좋을까, 뽑기가 좋을까?','친구가 틀린 답을 말하면 바로 알려 줘야 할까?','가족 여행지는 아이가 정하는 게 좋을까?','쓰레기를 줍는 일을 학교 당번으로 해야 할까?','유튜브를 하루에 30분만 보는 규칙은 좋을까?','내가 번 돈은 저금과 쓰기 중 무엇이 먼저일까?','반 대표는 잘하는 친구가 계속해도 될까?','길고양이에게 먹이를 주어도 될까?','시험 점수는 친구들에게 알려 줘도 될까?','핸드폰은 몇 학년부터 가지면 좋을까?','학교에 놀이 시간을 더 늘리면 공부에 도움이 될까?','잘못한 친구를 선생님께 말하는 것은 고자질일까?','한 가지 운동만 오래 하는 게 좋을까, 여러 가지를 해 보는 게 좋을까?','가게에서 거스름돈을 더 받았다면 말해야 할까?','교복이 있으면 좋을까, 없으면 좋을까?','미래에는 책이 없어도 될까?','우리 반 규칙은 선생님이 정하는 게 좋을까, 우리가 정하는 게 좋을까?');TOPICS_H.push('청소년에게도 투표권을 주어야 할까?','동물 실험은 계속되어야 할까?','유명한 사람이 한 말은 더 믿어도 될까?','가짜 뉴스를 퍼뜨린 사람은 처벌해야 할까?','시험에서 AI 도구를 쓰는 것을 허용해야 할까?','점수 경쟁이 없는 학교가 더 좋은 학교일까?','환경을 위해 고기 먹는 양을 줄여야 할까?','잘못을 사과하면 모두 용서해야 할까?','게임 시간을 나라가 제한해야 할까?','SNS에 친구 사진을 올릴 때는 꼭 허락을 받아야 할까?','돈을 많이 버는 직업이 좋은 직업일까?','규칙을 어기는 친구를 말리는 것과 모른 척하는 것 중 무엇이 맞을까?','다수결로 정하면 항상 공정할까?','편리함과 개인정보 보호 중 무엇이 더 중요할까?','학교 숙제는 선택 과제로 바꾸는 게 좋을까?');
 HEARD.push('나는 아침에 빵을 먹는 게 좋아. 빨리 먹을 수 있거든.','나는 겨울이 좋아. 눈이 오면 눈싸움을 할 수 있어.','나는 혼자 노는 게 좋아. 조용하고 마음이 편하거든.','나는 수영이 좋아. 물속에 있으면 시원하거든.','나는 줄넘기를 매일 하고 싶어. 하면 기분이 좋아지거든.','나는 방 청소를 주말에 하는 게 좋아. 시간이 많으니까.','나는 여행은 가까운 곳이 좋아. 차에서 오래 앉아 있기 힘들거든.','나는 라면보다 밥이 좋아. 든든하니까.','나는 영화는 집에서 보는 게 좋아. 편하게 볼 수 있거든.','나는 친구랑 같이 숙제하는 게 좋아. 모르는 걸 물어볼 수 있어.','나는 저녁에 산책하는 게 좋아. 시원하고 조용하거든.','나는 수학이 재밌어. 문제를 풀면 뿌듯하거든.','나는 아침에 일찍 일어나면 하루가 길어서 좋아.','나는 책은 도서관에서 읽는 게 좋아. 조용해서 집중이 잘 돼.','나는 비 오는 날 집에 있는 게 좋아. 따뜻한 차를 마실 수 있거든.','나는 생일 선물로 책을 받고 싶어. 오래 읽을 수 있으니까.','나는 놀이터보다 운동장이 좋아. 넓어서 마음껏 뛸 수 있어.','나는 간식은 과일이 좋아. 먹고 나면 몸이 가벼워.','나는 발표하는 게 조금 좋아. 친구들이 내 얘기를 들어 주거든.','나는 동생과 같이 노는 게 좋아. 둘이 하면 게임이 더 재밌어.','나는 새 학년이 되는 게 설레. 새 친구를 만날 수 있어.','나는 가을 소풍이 좋아. 덥지도 춥지도 않거든.','나는 숙제를 먼저 하고 놀고 싶어. 그래야 마음이 편해.','나는 학교에서 도시락이 좋아. 내가 좋아하는 반찬을 가져올 수 있거든.');
 OPPO.push('방학에는 숙제가 하나도 없어야 해.','학교는 일주일에 4일만 가면 좋아.','용돈은 한 번에 다 써도 돼.','급식 시간은 한 시간이 되어야 해.','시험은 없애야 해.','게임은 밤늦게까지 해도 돼.','반 친구들은 번호 대신 키 순서로 앉아야 해.','우리 집 규칙은 어른이 정해야 해.','쉬는 시간에는 교실에서 뛰어도 돼.','아침에는 늦게까지 자도 괜찮아.','생일에는 하고 싶은 걸 다 해도 돼.','간식은 언제든 먹어도 돼.','청소는 안 해도 되는 날이 있어야 해.','학교 규칙은 모두 없어도 돼.','동생은 내 물건을 빌리면 안 돼.','집에 오면 숙제 전에 먼저 놀아야 해.');
 REBS.push({c:'학교에 올 때 걸어오는 게 좋아.',r:'버스가 훨씬 빠르고 편하잖아.'},{c:'점심시간에 책을 읽는 시간이 있으면 좋겠어.',r:'점심시간은 밖에서 노는 시간이야. 책은 집에서 읽으면 돼.'},{c:'용돈은 일부는 모으는 게 좋아.',r:'모으면 뭐 해. 사고 싶은 건 지금 사야 재밌지.'},{c:'교실에서는 작은 목소리로 말하자.',r:'큰 소리로 말해야 다 알아듣잖아.'},{c:'발표는 번호 순서대로 하자.',r:'하고 싶은 사람이 먼저 하는 게 더 좋아.'},{c:'숙제는 집에 가자마자 하는 게 좋아.',r:'조금 쉬고 나서 해야 집중이 잘돼.'},{c:'수업 시간에는 휴대폰을 가방에 넣어 두자.',r:'급할 때 연락해야 할 수도 있잖아.'},{c:'동아리는 한 가지만 하는 게 좋아.',r:'여러 개 해 봐야 뭘 좋아하는지 알 수 있어.'},{c:'친구가 틀려도 바로 말하지 말고 기다려 주자.',r:'바로 알려 줘야 빨리 고치지.'},{c:'우리 반 게시판은 돌아가며 꾸미자.',r:'잘 꾸미는 사람이 하는 게 더 예쁘잖아.'},{c:'주말 아침은 가족과 같이 먹자.',r:'주말 아침엔 늦잠 자고 싶어.'},{c:'학교 도서관에 만화책도 있으면 좋겠어.',r:'도서관에는 공부가 되는 책만 있어야 해.'},{c:'체육 시간에는 편을 번갈아 정하자.',r:'잘하는 사람끼리 하면 더 재밌어.'},{c:'자기 전에는 화면을 끄자.',r:'조금만 보는 건 괜찮아. 잠이 올 때 자면 돼.'});
