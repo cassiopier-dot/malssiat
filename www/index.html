@@ -790,6 +790,23 @@ body[data-mode=test] #app>section.band:not([data-tab])::before,body[data-mode=ma
 .exl .s3,.frm .s3{border-color:#0F7F6E;background:light-dark(rgba(15,127,110,.08),rgba(79,209,184,.14))}
 .exc{border:1px solid var(--line)}
 :focus-visible{outline:3px solid light-dark(#2A7FA8,#7CC4E6);outline-offset:2px}
+
+/* ===== v74: 설명 · 예시 · 직접 해 보기 세 칸으로 나눠서 한눈에 ===== */
+.intro{--s1:#2A7FA8;--s2:#C98A00;--s3:var(--leaf)}
+.stg{display:flex;align-items:center;gap:6px;margin:4px 0 12px;position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0}
+.stg a{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:15px;border-radius:99px;padding:9px 6px;min-height:44px;cursor:pointer;color:#fff;white-space:nowrap}
+.stg a i{font-style:normal}.stg b{color:var(--mut)}
+.stg1{background:var(--s1)}.stg2{background:var(--s2);color:#fff}.stg3{background:var(--s3);color:var(--on)}
+.sc{border:2px solid var(--c);border-radius:22px;background:var(--card);padding:0 12px 12px;margin:0 0 14px;overflow:hidden;scroll-margin-top:64px}
+.sc1{--c:var(--s1)}.sc2{--c:var(--s2)}.sc3{--c:var(--s3)}
+.sch{display:flex;align-items:center;gap:10px;margin:0 -12px 10px;padding:10px 14px;background:var(--c);color:#fff;font-size:20px;font-weight:800}
+.sc3 .sch{color:var(--on)}
+.sch i{font-style:normal;font-size:26px}.sch span{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.sch small{font-size:14px;font-weight:600;opacity:.92}
+.sch .isay{background:#fff;color:var(--c);border:0;min-height:40px;padding:4px 12px}
+.sc .iwhy{margin-top:0}.sc .istep{margin-bottom:0}.sc .x9b{margin:0}.sc .exq{margin:0 0 8px}
+.sc .itry{border:0;padding:0;margin:0;background:none}
+.sc .itrd summary{font-weight:700;padding:8px 0}
 </style>
 </head>
 <body>
@@ -983,7 +1000,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v73 · 2026-12-09';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v74 · 2026-12-09';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1078,12 +1095,12 @@ function intro(d,go){
  const seen=p.intro[d.id]||0,parts=I.demo||[],first=!seen&&parts.length>0;
  const n=parts.length,id=[...Array(n).keys()],order=id.slice().sort(()=>Math.random()-.5);
  if(n>1&&order.join()===id.join())order.reverse();
- const tryH=n?`<div class="itry"><p class="ilab"><b>같이 해 보기</b> · 말하는 순서대로 눌러요</p><div class="islots">${parts.map((x,i)=>`<div class="x9sl" data-s="${i}"><span class="x9n">${i+1}</span><em>?</em></div>`).join('')}</div><div class="ichips">${order.map(i=>`<button type="button" class="ichip" data-a="ic" data-i="${i}">${esc(parts[i][0])}</button>`).join('')}</div></div>`:'';
+ const tryH=n?`<div class="itry"><div class="islots">${parts.map((x,i)=>`<div class="x9sl" data-s="${i}"><span class="x9n">${i+1}</span><em>?</em></div>`).join('')}</div><div class="ichips">${order.map(i=>`<button type="button" class="ichip" data-a="ic" data-i="${i}">${esc(parts[i][0])}</button>`).join('')}</div></div>`:'';
  app.innerHTML=`<section class="band intro" data-intro="1"><div class="ihead"><span class="ic" aria-hidden="true">${DMETA[d.id][0]}</span><div><small>${seen?'다시 보는 설명':'이렇게 해요'}</small><h2>${esc(d.name)}</h2></div></div>
- <p class="iwhy"><b>왜 해요?</b> ${esc(I.why)}</p>
- <ol class="istep" aria-label="순서">${I.steps.map((t,i)=>`<li class="x9c${i}"><span class="x9n">${i+1}</span><b>${esc(t)}</b></li>`).join('')}</ol>
- ${n?`<div class="idemo"><p class="ilab"><b>본보기</b><button type="button" class="isay" data-a="isay" aria-label="본보기 들려주기">🔊 들려주기</button></p>${I.q?`<p class="exq">💬 ${esc(I.q)}</p>`:''}<p class="x9b">${parts.map((x,i)=>`<span class="x9p x9c${x[1]}" data-p="${i}"><i class="x9n">${x[1]+1}</i>${esc(x[0])}</span>`).join(' ')}</p></div>`:''}
- ${n?(first?tryH:`<details class="itrd"><summary>순서 맞춰 보기 (골라서 해요)</summary>${tryH}</details>`):''}
+ <nav class="stg" aria-label="세 단계"><a data-a="sgo" data-t="1" class="stg1"><i>📘</i>설명</a><b aria-hidden="true">›</b><a data-a="sgo" data-t="2" class="stg2"><i>👀</i>예시</a><b aria-hidden="true">›</b><a data-a="sgo" data-t="3" class="stg3"><i>✋</i>직접 해 보기</a></nav>
+ <section class="sc sc1" id="sc1"><h3 class="sch"><i aria-hidden="true">📘</i><span>설명<small>이렇게 말해요</small></span></h3><p class="iwhy"><b>왜 해요?</b> ${esc(I.why)}</p><ol class="istep" aria-label="말하는 순서">${I.steps.map((t,i)=>`<li class="x9c${i}"><span class="x9n">${i+1}</span><b>${esc(t)}</b></li>`).join('')}</ol></section>
+ ${n?`<section class="sc sc2" id="sc2"><h3 class="sch"><i aria-hidden="true">👀</i><span>예시<small>이렇게 말했어요</small></span><button type="button" class="isay" data-a="isay" aria-label="예시 들려주기">🔊 들려주기</button></h3>${I.q?`<p class="exq">💬 ${esc(I.q)}</p>`:''}<p class="x9b">${parts.map((x,i)=>`<span class="x9p x9c${x[1]}" data-p="${i}"><i class="x9n">${x[1]+1}</i>${esc(x[0])}</span>`).join(' ')}</p></section>`:''}
+ ${n?`<section class="sc sc3" id="sc3"><h3 class="sch"><i aria-hidden="true">✋</i><span>직접 해 보기<small>${first?'말하는 순서대로 눌러 보세요':'골라서 해 봐요'}</small></span></h3>${first?tryH:`<details class="itrd"><summary>순서 맞춰 보기</summary>${tryH}</details>`}</section>`:''}
  <div class="row"><button class="btn x9go" data-a="ist"${first?' disabled aria-disabled="true"':''}>${first?'순서를 맞추면 열려요':'시작!'}</button></div>
  ${first?'<p class="note"><button type="button" class="lnk" data-a="isk">건너뛰고 바로 시작</button></p>':''}</section>`;
  let k=0;
@@ -1093,6 +1110,7 @@ function intro(d,go){
    if(i===k){const sl=app.querySelector(`.x9sl[data-s="${k}"]`);sl.className='x9sl on x9c'+parts[i][1];sl.querySelector('em').textContent=parts[i][0];b.classList.add('gone');b.disabled=true;k++;sfx('ok');
     if(k===n){const bt=app.querySelector('.x9go');bt.disabled=false;bt.removeAttribute('aria-disabled');bt.textContent='잘했어요! 시작!';bt.classList.add('rdy');sfx('win');const sk=app.querySelector('.lnk');if(sk)sk.parentNode.hidden=true}}
    else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');toast(`${k+1}번째는 "${I.steps[parts[k][1]]}" 부분이에요`)}},
+  sgo:b=>{const e=document.getElementById('sc'+b.dataset.t);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},
   isay:()=>{const my=++IREAD,ps=[...app.querySelectorAll('.x9p')];let i=0;
    const mark=j=>ps.forEach((e,x)=>e.classList.toggle('hl',x===j));
    const nx=()=>{if(my!==IREAD||!app.querySelector('[data-intro]')){mark(-1);return}
