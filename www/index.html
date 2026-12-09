@@ -1006,7 +1006,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v78 · 2026-12-09';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v79 · 2026-12-09';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1770,10 +1770,12 @@ function qmake(){
 }
 
 /* ===== 논증 지도 ===== */
-function amap(){
+function amap(tp){
  stop();
+ tp=tp||pickT();
  const F=[['c','내 주장은?','예) 탄산음료는 가끔 마셔도 돼요'],['r1','이유 1','예) 가끔은 몸에 큰 문제가 없어요'],['r2','이유 2 (선택)','예) 친구들과 함께하는 즐거움이 있어요'],['o','상대는 뭐라고 반박할까?','예) 자주 마시게 될 수 있어'],['a','그 반박에 내 답은?','예) 횟수를 정해 두면 괜찮아']];
  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>논증 지도</h2><p class="how">주장 하나에 이유를 달고, 상대의 반박과 내 답까지 가지로 이어 봐요.</p>
+ <div class="topic">${esc(tp)}</div><div class="row"><button class="btn ghost" data-a="nt">🔄 다른 주제</button></div>
  <div class="recard">${F.map(f=>`<label>${f[1]}<input id="mp_${f[0]}" maxlength="60" placeholder="${esc(f[2])}" style="width:100%;margin:6px 0 10px"></label>`).join('')}</div>
  <div class="row"><button class="btn" data-a="mk">지도 만들기</button></div>
  <div class="row"><button class="btn spk" data-a="spk">🗣️ 말로 했어요 → 넘어가기</button></div>
@@ -1785,17 +1787,17 @@ function amap(){
   <div class="tree"><div><small>주장</small>${fld(v.c)}</div><div class="l1"><small>이유 1</small>${fld(v.r1)}</div>${v.r2?`<div class="l1"><small>이유 2</small>${esc(v.r2)}</div>`:''}<div class="l2"><small>상대의 반박</small>${fld(v.o)}</div><div class="l3"><small>내 답</small>${fld(v.a)}</div></div>
   <p class="center stars" style="margin-top:14px">${'★'.repeat(n)}</p><p class="center">별 ${p.stars}개 · 이 지도를 보고 말로 한 번 해 봐요.</p>
   <div class="row"><button class="btn ghost" data-a="menu">메뉴</button><button class="btn" data-a="again">새 지도</button></div></section>`;
-  H={menu,again:amap}};
+  H={menu,again:()=>amap()}};
  /* 말로 한 경우: 옆 사람이 듣고 한 것만 눌러 준다(점검만) */
  const CK=['주장을 말했어요','이유를 말했어요','이유를 하나 더 말했어요 (보너스)','상대의 반박을 생각했어요','반박에 내 답을 말했어요'];
  const side=t=>{const on=CK.map(()=>false);
   app.innerHTML=`<section class="band"><button class="back" data-a="bk">← 다시</button><h2>옆에서 확인해 줘요</h2><p class="how">말하는 사람이 혼자 말했어요. 옆 사람은 <b>들은 것만 눌러요.</b> 다 눌러야 하는 건 아니에요. 별은 말한 만큼 올라가요.</p>
   <div class="checks">${CK.map((c,i)=>`<button class="chk" data-a="tg" data-i="${i}" aria-pressed="false">${c}</button>`).join('')}</div>
   <div class="row"><button class="btn" data-a="ok">확인 끝 → 넘어가기</button></div></section>`;
-  H={menu,bk:amap,tg:b=>{const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]))},
+  H={menu,bk:()=>amap(tp),tg:b=>{const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]))},
    ok:()=>{const core=[0,1,3,4].every(i=>on[i]),n=(core?2:1)+((on[2]||t.r2)?1:0);
     S.fam.maps.push({d:Date.now(),name:P().name,c:t.c||'(말로 한 지도)',r1:t.r1||'',r2:t.r2||'',o:t.o||'',a:t.a||'',spoken:true});S.fam.maps=S.fam.maps.slice(-20);save();finish(t,n)}}};
- H={menu,spk:()=>side(read()),mk:()=>{
+ H={menu,nt:()=>amap(),spk:()=>side(read()),mk:()=>{
   const v=read();
   if(!v.c||!v.r1||!v.o||!v.a){toast('주장, 이유 1, 반박, 내 답을 써요. 말로 했으면 아래 버튼을 눌러요');return}
   const n=v.r2?3:2;
