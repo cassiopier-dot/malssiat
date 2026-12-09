@@ -821,6 +821,13 @@ body[data-mode=test] #app>section.band:not([data-tab])::before,body[data-mode=ma
 .sgauge span{font-weight:700;font-size:14px;color:var(--leaf3);white-space:nowrap}
 .tinyl{text-align:center;margin:10px 0 0}
 .tinyl button{background:none;border:0;color:var(--ink2,#7a5b69);font-size:13px;text-decoration:underline;padding:8px 14px;cursor:pointer}
+
+/* ===== v81: MECE 점검 ===== */
+.mece{background:var(--realt);border-radius:14px;padding:10px 12px;margin:8px 0 12px;font-size:14px}
+.mece b{display:block;margin-bottom:6px;color:var(--real)}
+.mece label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;line-height:1.4}
+.mece input{margin-top:3px;width:20px;height:20px;flex:none}
+.mece small{display:block;color:var(--ink2,#7a5b69)}
 </style>
 </head>
 <body>
@@ -953,14 +960,14 @@ FOULS.push(
 const ELE={name:'엘리베이터 30초',how:'결론 단어를 먼저! → 왜냐하면 → 다시 결론. 예) "떡볶이! 매콤해서 좋아. 그래서 떡볶이가 최고야."',think:10,speak:30,
  topic:pickT,hints:[[0,'결론 단어 먼저!'],[9,'왜냐하면…'],[21,'그래서 다시 결론!']],
  checks:['결론 단어를 먼저 말했다','이유를 하나 말했다','끝에 다시 결론을 말했다']};
-const TWO={name:'이유 숫자 붙이기',how:'"이유는 두 가지야. 첫째… 둘째…" 이렇게 숫자를 먼저 말해요.',think:15,speak:40,
+const TWO={name:'이유 숫자 붙이기',how:'"이유는 두 가지야. 첫째… 둘째…" 숫자를 먼저 말하고, 두 이유는 서로 다른 이야기로 해요. ("비싸다"와 "돈이 많이 든다"는 같은 말이라 겹쳐요)',think:15,speak:40,
  topic:pickT,hints:[[0,'결론 단어 먼저!'],[6,'이유는 두 가지야'],[12,'첫째…'],[24,'둘째…'],[34,'그래서…']],
- checks:['이유 개수를 먼저 말했다','첫째, 둘째로 나눠 말했다','결론으로 끝냈다']};
-const GRP={name:'묶어 말하기',how:'낱말 9개를 세 묶음으로 나눠 소개해요. "크게 세 종류가 있어. 첫째는 ○○ 묶음이야."',think:20,speak:40,
+ checks:['이유 개수를 먼저 말했다','첫째, 둘째로 나눠 말했다','두 이유가 서로 다른 이야기였다 (겹치지 않았다)','결론으로 끝냈다']};
+const GRP={name:'묶어 말하기',how:'낱말 9개를 세 묶음으로 나눠 소개해요. "크게 세 종류가 있어. 첫째는 ○○ 묶음이야." 빠진 낱말도, 두 번 들어간 낱말도 없게 나눠요.',think:20,speak:40,
  topic:()=>{const cats=shuffle(Object.keys(POOLS)).slice(0,3);return shuffle(cats.flatMap(c=>shuffle(POOLS[c]).slice(0,3)))},
  show:t=>`<div class="chips">${t.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div>`,
  say:t=>t.join(', '),hints:[[0,'"크게 세 종류가 있어"'],[8,'첫째 묶음은…'],[19,'둘째 묶음은…'],[30,'셋째 묶음은…']],
- checks:['묶음 개수를 먼저 말했다','묶음마다 이름을 붙였다','낱말을 모두 넣었다']};
+ checks:['묶음 개수를 먼저 말했다','묶음마다 이름을 붙였다','빠진 낱말이 없었다','한 낱말이 두 묶음에 겹치지 않았다']};
 
 function seed(stars,passed){
  const g=Math.min(stars,GOAL)/GOAL,h=14+g*86,top=148-h,n=Math.min(4,Math.floor(g*5));
@@ -1014,7 +1021,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v80 · 2026-12-09';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v81 · 2026-12-09';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1084,8 +1091,8 @@ function dayDone(p){
 /* ===== v49: 연습 시작 전 "이렇게 해요" 설명 화면 ===== */
 const INTRO={
  ele:{why:'결론을 먼저 말하면 듣는 사람이 길을 잃지 않아요.',steps:['결론 먼저','왜냐하면','다시 결론'],demo:[['떡볶이!',0],['매콤해서 좋아.',1],['그래서 떡볶이가 최고야.',2]]},
- two:{why:'숫자를 먼저 말하면 듣는 사람이 몇 개를 들을지 알 수 있어요.',steps:['내 생각','"이유는 두 가지야"','첫째 · 둘째'],demo:[['여름이 좋아.',0],['이유는 두 가지야.',1],['첫째 수영, 둘째 방학.',2]]},
- grp:{why:'여러 가지를 묶어서 말하면 듣는 사람이 기억하기 쉬워요.',steps:['몇 묶음인지','첫째 묶음','나머지 묶음'],demo:[['크게 세 종류야.',0],['첫째는 과일 묶음이야.',1],['둘째는 채소, 셋째는 고기야.',2]]},
+ two:{why:'숫자를 먼저 말하면 듣는 사람이 몇 개를 들을지 알 수 있어요. 두 이유가 같은 말이면 하나뿐이라, 서로 다른 이야기로 말해요.',steps:['내 생각','"이유는 두 가지야"','첫째 · 둘째'],demo:[['여름이 좋아.',0],['이유는 두 가지야.',1],['첫째 수영, 둘째 방학.',2]]},
+ grp:{why:'여러 가지를 묶어서 말하면 듣는 사람이 기억하기 쉬워요. 빠진 것도 겹치는 것도 없게 나누는 걸 어른들은 MECE(미시)라고 해요.',steps:['몇 묶음인지','첫째 묶음','나머지 묶음'],demo:[['크게 세 종류야.',0],['첫째는 과일 묶음이야.',1],['둘째는 채소, 셋째는 고기야.',2]]},
  gen:{why:'토론할 수 있는 말과 아닌 말을 구분하면 쓸데없이 싸우지 않아요.',steps:['말을 읽어요','사실·취향·토론거리 고르기','왜 그런지 생각해요'],demo:[['"하루는 24시간이다."',0],['확인할 수 있으니 사실이에요.',1],['토론거리는 찬성·반대 모두 이유가 있어요.',2]]},
  rea:{why:'내 편이어도 이유가 약하면 약하다고 알아보는 힘이에요.',steps:['말을 들어요','이유가 있나 찾아요','좋은 이유인지 골라요'],demo:[['"게임은 30분만. 눈이 아프거든."',0],['이유가 있어요: 눈이 아파요.',1],['그래서 좋은 이유예요.',2]]},
  evi:{why:'증거는 어느 편에 도움이 되는지 알아야 쓸 수 있어요.',steps:['주장을 읽어요','증거 카드를 읽어요','어느 편에 도움인지 골라요'],demo:[['주장: 단 음료를 줄이자.',0],['증거: 단 음료는 이가 썩기 쉬워요.',1],['줄이자는 쪽에 도움이 돼요.',2]]},
@@ -1787,14 +1794,15 @@ function amap(tp,cont){
  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>논증 지도</h2>${SS.k<SETLEN?setGauge(SS.k,`${SS.k+1}번째 지도 · ${SS.k}/${SETLEN}`):setGauge(SETLEN,`보너스 ${SS.k-SETLEN+1}번째`)}<p class="how">주장 하나에 이유를 달고, 상대의 반박과 내 답까지 가지로 이어 봐요.</p>
  <div class="topic">${esc(tp)}</div><div class="row"><button class="btn ghost" data-a="nt">🔄 다른 주제</button></div>
  <div class="recard">${F.map(f=>`<label>${f[1]}<input id="mp_${f[0]}" maxlength="60" placeholder="${esc(f[2])}" style="width:100%;margin:6px 0 10px"></label>`).join('')}</div>
+ <div class="mece"><b>🔍 이유 점검 (빠짐없이 · 겹치지 않게)</b><label><input type="checkbox" id="mc1"> 이유 1과 2는 서로 다른 이야기예요 <small>("비싸요"와 "돈이 많이 들어요"는 겹쳐요)</small></label><label><input type="checkbox" id="mc2"> 중요한 이유가 빠지지 않았어요 <small>(돈 · 시간 · 건강 · 마음 중 빠진 건?)</small></label></div>
  <div class="row"><button class="btn" data-a="mk">지도 만들기</button></div>
  <div class="row"><button class="btn spk" data-a="spk">🗣️ 말로 했어요 → 넘어가기</button></div>
  <p class="note center">쓰기 힘들면 말로 해도 돼요. 옆 사람이 듣고 확인만 해 줘요.</p></section>`;
- const read=()=>{const v={};F.forEach(f=>v[f[0]]=document.getElementById('mp_'+f[0]).value.trim());return v};
+ const read=()=>{const v={};F.forEach(f=>v[f[0]]=document.getElementById('mp_'+f[0]).value.trim());v.m1=!!document.getElementById('mc1')?.checked;v.m2=!!document.getElementById('mc2')?.checked;return v};
  const fld=x=>x?esc(x):'<span class="note">🗣️ 말로 했어요</span>';
  const finish=(v,n)=>{award(n,'논증 지도');const p=P();
   app.innerHTML=`<section class="band"><h2>우리 지도가 완성됐어요</h2>
-  <div class="tree"><div><small>주장</small>${fld(v.c)}</div><div class="l1"><small>이유 1</small>${fld(v.r1)}</div>${v.r2?`<div class="l1"><small>이유 2</small>${esc(v.r2)}</div>`:''}<div class="l2"><small>상대의 반박</small>${fld(v.o)}</div><div class="l3"><small>내 답</small>${fld(v.a)}</div></div>
+  <div class="tree"><div><small>주장</small>${fld(v.c)}</div><div class="l1"><small>이유 1</small>${fld(v.r1)}</div>${v.r2?`<div class="l1"><small>이유 2</small>${esc(v.r2)}</div>`:''}${v.m1||v.m2?`<p class="note" style="margin:6px 0">🔍 ${v.m1?'이유가 겹치지 않아요':''}${v.m1&&v.m2?' · ':''}${v.m2?'빠진 이유가 없어요':''}</p>`:''}<div class="l2"><small>상대의 반박</small>${fld(v.o)}</div><div class="l3"><small>내 답</small>${fld(v.a)}</div></div>
   <p class="center stars" style="margin-top:14px">${'★'.repeat(n)}</p><p class="center">별 ${p.stars}개 · 이 지도를 보고 말로 한 번 해 봐요.</p>
   ${(()=>{const k=++SS.k,f5=k===SETLEN,bn=k>SETLEN;return setGauge(Math.min(k,SETLEN),bn?`보너스 ${k-SETLEN}번째 끝`:`${k}/${SETLEN}`)+`<div class="row">${k>=SETLEN?'<button class="btn" data-a="hm">끝내기 · 다음 학습으로</button>':`<button class="btn" data-a="again">다음 지도 (${k+1}/${SETLEN})</button>`}</div><p class="tinyl"><button data-a="${k>=SETLEN?'again':'hm'}">${k>=SETLEN?(bn?'하나 더 하기':'더하기'):'그만하기'}</button></p>`})()}</section>`;
   H={menu,again:()=>amap(undefined,true),hm:()=>home()}};
