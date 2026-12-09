@@ -807,6 +807,12 @@ body[data-mode=test] #app>section.band:not([data-tab])::before,body[data-mode=ma
 .sc .iwhy{margin-top:0}.sc .istep{margin-bottom:0}.sc .x9b{margin:0}.sc .exq{margin:0 0 8px}
 .sc .itry{border:0;padding:0;margin:0;background:none}
 .sc .itrd summary{font-weight:700;padding:8px 0}
+
+/* ===== v78: 5문제 세트 ===== */
+.setbar{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px}
+.setbar b{background:var(--leaf);color:var(--on);border-radius:99px;padding:3px 12px;font-size:15px}
+.sdots{letter-spacing:3px;color:var(--leaf);font-size:18px}
+.center .setbar{justify-content:center}
 </style>
 </head>
 <body>
@@ -1000,7 +1006,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v77 · 2026-12-09';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v78 · 2026-12-09';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1220,21 +1226,25 @@ function menu(){
  H={home,sgo,swh:soloHub,go:b=>{const d=DRILLS.find(x=>x.id===b.dataset.id),L=lockWhy(p,d);if(L){toast(L);return}if(d.id!=='test'&&tDone(p,d)){toast('이미 통과한 시험이에요!');return}d.run()}};
 }
 
-function speakDrill(o,fin){
+let SS=null;const SETLEN=5;
+const SETN=()=>DRILLS.filter(d=>['ele','two','grp','rst','ally','reb','ess'].includes(d.id)).map(d=>d.name);
+const setDots=k=>{const n=Math.min(k,SETLEN);return `<span class="sdots" aria-hidden="true">${'●'.repeat(n)}${'○'.repeat(SETLEN-n)}</span>`};
+function speakDrill(o,fin,cont){
+ const sm=!fin&&SETN().includes(o.name);if(sm&&(!cont||!SS||SS.name!==o.name))SS={name:o.name,k:0};
  let topic=o.topic();
  const ex=()=>exOf(o,fin);
  const shown0=t=>o.show?o.show(t):`<div class="topic">${esc(t)}</div>`;
  const shown=t=>{const e=ex();return shown0(t)+(e?frameHtml(e):'')};
  const show=()=>{
   stop();const e=ex(),n=e?P().log.filter(l=>l.drill===o.name).length:0;
-  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(o.name)}</h2><p class="how">${esc(o.how)}</p>${strip(-1)}
+  app.innerHTML=`<section class="band"><button class="back" data-a="menu">← 메뉴</button><h2>${esc(o.name)}</h2>${sm?`<p class="setbar">${SS.k<SETLEN?`<b>${SS.k+1}/${SETLEN}번째 문제</b> ${setDots(SS.k)}`:`<b>보너스 ${SS.k-SETLEN+1}번째</b> ${setDots(SETLEN)}`}</p>`:''}<p class="how">${esc(o.how)}</p>${strip(-1)}
   ${e?(n>=3?`<details class="exc"><summary>👀 예시 다시 보기</summary>${exHtml(e)}</details>`:`<div class="exc"><p class="exh">👀 1. 먼저 예시를 봐요 <small>(다른 주제)</small></p>${exHtml(e)}<div class="row"><button class="btn ghost" data-a="exs">🔊 예시 듣기</button><button class="btn ghost" data-a="exr">🗣️ 예시 따라 읽기</button></div></div>`)+'<p class="exh">✏️ '+(n>=3?'':'2. ')+'이제 내 차례: 이 주제로 틀에 넣어 말해요</p>':''}
   ${shown(topic)}
   <div class="row"><button class="btn ghost" data-a="tts">읽어 주기</button>${fin?'':'<button class="btn ghost" data-a="nxt">다른 질문</button>'}<button class="btn" data-a="start">시작 · 생각 ${o.think}초</button></div></section>`;
   H={menu,tts:()=>say(o.say?o.say(topic):topic),nxt:()=>{topic=o.topic();show()},
    exs:()=>say((e.q?e.q+'. ':'')+e.demo.map(x=>x[0]).join(' ')),
    exr:()=>count(15,'예시 따라 읽기',null,`<div class="exc">${exHtml(e)}</div><p class="note">예시를 소리 내어 따라 읽어요. 다 읽으면 "바로 말할래요"를 눌러요.</p>`,show),
-   start:()=>count(o.think,'생각하는 시간',null,shown(topic),()=>{skipLock=.5;count(o.speak,'말하는 시간',o.hints,shown(topic),()=>check(o.checks,n=>fin?fin(n):result(n,o.name,()=>speakDrill(o))))})};
+   start:()=>count(o.think,'생각하는 시간',null,shown(topic),()=>{skipLock=.5;count(o.speak,'말하는 시간',o.hints,shown(topic),()=>check(o.checks,n=>fin?fin(n):result(n,o.name,()=>speakDrill(o,undefined,true),sm)))})};
  };
  show();
 }
@@ -1269,13 +1279,15 @@ function check(checks,done){
 
 const STG=['씨앗','작은 싹','자라는 줄기','잎이 난 줄기','튼튼한 줄기'];
 const stg=p=>Math.max(0,Math.min(4,Math.floor(Math.min(p.stars,GOAL)/GOAL*5)));
-function result(n,name,again){
+function result(n,name,again,sm){
  n=Math.min(3,n);const p=P(),b4=stg(p);award(n,name);const up=stg(p)>b4;
+ const ss=sm&&SS&&SS.name===name?(SS.k++,SS.k):0,fin5=ss===SETLEN,bonus=ss>SETLEN;
  const msg=['괜찮아, 다음엔 더 잘할 수 있어!','좋아, 하나씩 늘려 가자!','거의 다 왔어!','완벽해!'][n];
- app.innerHTML=`<section class="band center">${n===3||up?confetti():''}<div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h2>${msg}</h2>${mascotSay(up?'우와, 화분이 한 단계 자랐어요!':n?'오늘도 말씨앗이 쑥 자랐어요!':'쉬어 가도 괜찮아요. 다시 하면 돼요!',true)}<div class="mid${n?' grow':''}${up?' lvup':''}">${seed(p.stars,p.passed)}</div>${up?`<p class="lvmsg" role="status">🌱 ${STG[b4]} → ${STG[stg(p)]}</p>`:''}
+ app.innerHTML=`<section class="band center">${n===3||up?confetti():''}<div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><h2>${fin5?'5문제 끝! 👏':msg}</h2>${ss?`<p class="setbar">${bonus?`<b>보너스 ${ss-SETLEN}번째 끝</b>`:`<b>${Math.min(ss,SETLEN)}/${SETLEN}</b> ${setDots(ss)}`}</p>`:''}${mascotSay(up?'우와, 화분이 한 단계 자랐어요!':n?'오늘도 말씨앗이 쑥 자랐어요!':'쉬어 가도 괜찮아요. 다시 하면 돼요!',true)}<div class="mid${n?' grow':''}${up?' lvup':''}">${seed(p.stars,p.passed)}</div>${up?`<p class="lvmsg" role="status">🌱 ${STG[b4]} → ${STG[stg(p)]}</p>`:''}
  <p>모은 별 ${p.stars}개${p.stars>=GOAL&&!p.passed?' · 승급 시험이 열렸어요!':''}</p>
- ${(()=>{const c=p.log.filter(l=>l.drill===name).length;return c?`<p class="note">🔁 「${esc(name)}」 ${c}번째 · 한 번 더 누르면 새 문제가 나와요</p>`:''})()}
- <div class="row"><button class="btn ghost" data-a="menu">메뉴</button><button class="btn" data-a="again">한 번 더</button></div></section>`;
+ ${(()=>{const c=p.log.filter(l=>l.drill===name).length;return c&&!ss?`<p class="note">🔁 「${esc(name)}」 ${c}번째 · 한 번 더 누르면 새 문제가 나와요</p>`:''})()}
+ ${fin5?'<p class="note">여기서 끝내도 돼요. 더 하고 싶으면 보너스로 계속해요.</p>':''}
+ <div class="row">${ss?(ss>=SETLEN?`<button class="btn" data-a="menu">끝내기</button><button class="btn ghost" data-a="again">${bonus?'하나 더':'더 하기 (보너스)'}</button>`:`<button class="btn ghost" data-a="menu">그만하기</button><button class="btn" data-a="again">다음 문제 (${ss+1}/${SETLEN})</button>`):'<button class="btn ghost" data-a="menu">메뉴</button><button class="btn" data-a="again">한 번 더</button>'}</div></section>`;
  H={menu,again};
 }
 
@@ -2091,7 +2103,7 @@ function tourney(){
 const dayKey=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const dayp=p=>{if(!S.d7){S.d7=1;S.players.forEach(x=>{x.dayN=7});save()}if(!S.d2){S.d2=1;S.players.forEach(x=>{x.dayN=2;x.plan=null});save()}if(!Array.isArray(p.ds))p.ds=[];if(![1,2,3,4,5,6,7,8,10].includes(p.dayN))p.dayN=2;return p.dayN};
 let CURD=null;
-const doneToday=p=>{const k=dayKey(Date.now()),st=[];p.log.forEach(l=>{if(l.d&&dayKey(l.d)===k&&!st.includes(l.drill))st.push(l.drill)});return st};
+const doneToday=p=>{const k=dayKey(Date.now()),st=[],cn={},sn=SETN();p.log.forEach(l=>{if(l.d&&dayKey(l.d)===k){cn[l.drill]=(cn[l.drill]||0)+1;if(!st.includes(l.drill)&&(!sn.includes(l.drill)||cn[l.drill]>=SETLEN))st.push(l.drill)}});sn.forEach(nm=>{if(cn[nm]>=SETLEN&&!st.includes(nm))st.push(nm)});return st};
 const planOf=p=>{const k=dayKey(Date.now()),n=dayp(p);
  if(p.plan&&p.plan.k===k&&p.plan.n===n&&Array.isArray(p.plan.ids)&&p.plan.m===!!p.passed2)return p.plan;
  const dt=doneToday(p),all=UNITS.flatMap(u=>u.ids).filter(id=>!TESTF[id]).map(id=>DRILLS.find(x=>x.id===id)).filter(d=>d&&!lockWhy(p,d));
