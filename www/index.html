@@ -924,7 +924,17 @@ const mk3=(t,c,w1,w2,b,h)=>{const o=shuffle([[c,1],[w1,0],[w2,0]]),f={t,x:o[0][0
 let timer=null, H={}, armed=false, skipLock=0;
 const stop=()=>{if(timer){clearInterval(timer);timer=null}};
 const toast=t=>{toastEl.textContent=t;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),2200)};
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;speechSynthesis.speak(u)}catch(e){toast('이 기기에서는 읽어 주기가 안 돼요')}};
+/* v83: 읽어 주기 - 앱(APK)에서는 기기 TTS 플러그인, 웹에서는 브라우저 음성 */
+const NTTS=()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.TextToSpeech}catch(e){return null}};
+let KOV=null;const pickKo=()=>{try{const v=speechSynthesis.getVoices();KOV=v.find(x=>/^ko/i.test(x.lang))||null}catch(e){}};
+try{pickKo();speechSynthesis.onvoiceschanged=pickKo}catch(e){}
+const ttsStop=()=>{const N=NTTS();if(N){try{N.stop()}catch(e){}}try{speechSynthesis.cancel()}catch(e){}};
+const ttsOne=(t,end)=>{const fin=()=>{if(end){const f=end;end=null;f()}};const N=NTTS();
+ if(N){N.speak({text:t,lang:'ko-KR',rate:.95,pitch:1,volume:1,category:'playback'}).then(fin,e=>{toast('읽어 주기가 안 돼요. 기기 설정 > 텍스트 음성 변환에서 한국어를 설치해 주세요');fin()});return}
+ if(!('speechSynthesis' in window)){toast('이 기기에서는 읽어 주기가 안 돼요');fin();return}
+ const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;if(KOV)u.voice=KOV;let st=false;u.onstart=()=>{st=true};u.onend=fin;u.onerror=fin;
+ speechSynthesis.speak(u);setTimeout(()=>{if(!st&&!speechSynthesis.speaking)toast('소리가 안 나면 기기 음량과 한국어 음성을 확인해 주세요')},2500)};
+const say=t=>{ttsStop();ttsOne(t)};
 
 /* 접근성: 화면이 바뀌면 제목으로 포커스를 옮기고, 별 모양 글자에 읽을 이름을 붙인다 */
 let firstPaint=true;
@@ -1036,7 +1046,7 @@ function lobby(o){
 
 
 /* ===== 길 홈: 세로 길 + 단원 머리글 + 지금 할 차례 하나 (듀오링고 홈 개편의 설계 원리를 참고, 그림·캐릭터는 말씨앗 고유 것) ===== */
-const APP_VER='말씨앗 토론 연습 v82 · 2026-12-11';const KEEP={};let popId=null;
+const APP_VER='말씨앗 토론 연습 v83 · 2026-12-12';const KEEP={};let popId=null;
 const lastTs=(p,d)=>{let t=(p.dn&&p.dn[d.name])||0;p.log.forEach(l=>{if(l.drill===d.name&&l.d>t)t=l.d});return t};
 
 const UNITS=[
@@ -1126,7 +1136,7 @@ let IREAD=0;
 const strip=hi=>{const I=CURD&&INTRO[CURD];return I?`<ol class="x9strip" aria-label="말하는 순서">${I.steps.map((t,i)=>`<li class="x9c${i}${i===hi?' now':''}"><i class="x9n">${i+1}</i>${esc(t)}</li>`).join('')}</ol>`:''};
 function intro(d,go){
  const I=INTRO[d.id];if(!I){go();return}
- stop();try{speechSynthesis.cancel()}catch(e){}
+ stop();ttsStop();
  const p=P();if(!p.intro||typeof p.intro!=='object')p.intro={};
  const seen=p.intro[d.id]||0,parts=I.demo||[],first=!seen&&parts.length>0;
  const n=parts.length,id=[...Array(n).keys()],order=id.slice().sort(()=>Math.random()-.5);
@@ -1140,7 +1150,7 @@ function intro(d,go){
  <div class="row"><button class="btn x9go" data-a="ist"${first?' disabled aria-disabled="true"':''}>${first?'순서를 맞추면 열려요':'시작!'}</button></div>
  ${first?'<p class="note"><button type="button" class="lnk" data-a="isk">건너뛰고 바로 시작</button></p>':''}</section>`;
  let k=0;
- const start=()=>{p.intro[d.id]=(p.intro[d.id]||0)+1;save();IREAD++;try{speechSynthesis.cancel()}catch(e){}go()};
+ const start=()=>{p.intro[d.id]=(p.intro[d.id]||0)+1;save();IREAD++;ttsStop();go()};
  H={ist:start,isk:start,
   ic:b=>{const i=+b.dataset.i;
    if(i===k){const sl=app.querySelector(`.x9sl[data-s="${k}"]`);sl.className='x9sl on x9c'+parts[i][1];sl.querySelector('em').textContent=parts[i][0];b.classList.add('gone');b.disabled=true;k++;sfx('ok');
@@ -1152,7 +1162,7 @@ function intro(d,go){
    const nx=()=>{if(my!==IREAD||!app.querySelector('[data-intro]')){mark(-1);return}
     if(i>=parts.length){mark(-1);return}
     const j=i++;mark(j);let fin=false;const done=()=>{if(fin)return;fin=true;setTimeout(nx,180)};
-    try{const u=new SpeechSynthesisUtterance(parts[j][0].replace(/^(동생|나):\s*/,'').replace(/^(주장|증거|이유|내 답|이야기|종류):\s*/,''));u.lang='ko-KR';u.rate=.95;u.onend=done;u.onerror=done;if(j===0)speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(done,6000)}catch(e){setTimeout(done,1400)}};
+    try{if(j===0)ttsStop();ttsOne(parts[j][0].replace(/^(동생|나):\s*/,'').replace(/^(주장|증거|이유|내 답|이야기|종류):\s*/,''),done);setTimeout(done,6000)}catch(e){setTimeout(done,1400)}};
    nx()}};
 }
 

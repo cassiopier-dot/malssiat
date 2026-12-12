@@ -52,7 +52,7 @@ function Publish-Web([int]$apkVer) {
 # 5) APK 만들기 (-Apk 일 때만)
 function Build-Apk {
   Step 'APK 만들기'
-  if (-not (Test-Path (Join-Path $PSScriptRoot 'node_modules'))) { Run 'npm.cmd' @('ci') }
+  Run 'npm.cmd' @('install', '--no-audit', '--no-fund')
   # 자바 21
   if (-not $env:JAVA_HOME -or -not (Test-Path (Join-Path $env:JAVA_HOME 'bin\java.exe'))) {
     $jdk = Get-ChildItem (Join-Path $env:USERPROFILE '.jdks') -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '21' } | Select-Object -First 1
